@@ -1,3 +1,4 @@
+import csv
 import os
 import re
 import sys
@@ -14,6 +15,8 @@ from part2 import DAYS_61_125
 from part3 import DAYS_126_END
 
 OUTPUT_XLSX = os.path.join(BASE_DIR, "Save_Soil_Reel_Content_Plan.xlsx")
+OUTPUT_CSV = os.path.join(BASE_DIR, "Save_Soil_Reel_Content_Plan.csv")
+OUTPUT_MD = os.path.join(BASE_DIR, "Save_Soil_Reel_Content_Plan.md")
 
 
 def clean_xml_text(text: str) -> str:
@@ -239,22 +242,22 @@ def main():
     # ---------------- SHEET 1: Content Calendar ----------------
     headers_s1 = [
         "Day",
-        "Phase / Batch",
+        "Prompt",
+        "Caption",
         "Theme / Concept",
+        "Phase / Batch",
         "Sarcastic Comic Hook / Uplifting Twist",
         "Visual Style / Format",
         "Tone / Angle",
         "Core Save Soil Pillar",
         "Region / Context",
-        "Prompt",
         "On-Screen Text Overlay",
         "Key Stat / Fact",
-        "Caption",
         "Hashtags",
         "Production Status",
         "Notes",
     ]
-    widths_s1 = [10, 28, 28, 38, 24, 22, 24, 18, 62, 34, 26, 56, 30, 16, 28]
+    widths_s1 = [10, 64, 58, 28, 28, 38, 24, 22, 24, 18, 34, 26, 30, 16, 28]
 
     s1_rows = [
         {
@@ -262,6 +265,7 @@ def main():
             "height": 34.0,
         }
     ]
+    calendar_records = []
 
     for idx, item in enumerate(ordered_items):
         is_bonus = not isinstance(item["day"], int)
@@ -278,23 +282,48 @@ def main():
         overlay = extract_text_overlay(item)
         hashtags = extract_hashtags(item["caption"])
         notes = item.get("notes", "") or "—"
+        stat = item.get("stat", "—") or "—"
+        status = item.get("status", "Not Started") or "Not Started"
 
+        record = [
+            item["day"],
+            item["prompt"],
+            item["caption"],
+            item["theme"],
+            item["phase"],
+            item["hook"],
+            item["style"],
+            item["tone"],
+            item["pillar"],
+            item["region"],
+            overlay,
+            stat,
+            hashtags,
+            status,
+            notes,
+        ]
+        calendar_records.append(record)
+
+        row_styles = [
+            (s_center_bold, is_bonus),  # Day
+            (s_left, True),             # Prompt
+            (s_left, True),             # Caption
+            (s_left, True),             # Theme / Concept
+            (s_left, True),             # Phase / Batch
+            (s_left, True),             # Hook
+            (s_left, True),             # Visual Style
+            (s_left, True),             # Tone
+            (s_left, True),             # Core Pillar
+            (s_center, True),           # Region
+            (s_left, True),             # Text Overlay
+            (s_left, True),             # Key Stat
+            (s_left, True),             # Hashtags
+            (s_center, True),           # Production Status
+            (s_left, True),             # Notes
+        ]
         row_cells = [
-            (item["day"], s_center_bold, is_bonus),
-            (item["phase"], s_left, True),
-            (item["theme"], s_left, True),
-            (item["hook"], s_left, True),
-            (item["style"], s_left, True),
-            (item["tone"], s_left, True),
-            (item["pillar"], s_left, True),
-            (item["region"], s_center, True),
-            (item["prompt"], s_left, True),
-            (overlay, s_left, True),
-            (item.get("stat", "—"), s_left, True),
-            (item["caption"], s_left, True),
-            (hashtags, s_left, True),
-            ("Not Started", s_center, True),
-            (notes, s_left, True),
+            (val, st, force_str)
+            for val, (st, force_str) in zip(record, row_styles)
         ]
         s1_rows.append({"cells": row_cells})
 
@@ -409,6 +438,9 @@ def main():
         }
     )
 
+    pillar_col = col_letter(headers_s1.index("Core Save Soil Pillar") + 1)
+    overlay_col = col_letter(headers_s1.index("On-Screen Text Overlay") + 1)
+
     pillar_counts = Counter(x["pillar"] for x in ordered_items)
     for i, (pillar, cnt) in enumerate(pillar_counts.most_common()):
         st_l = 3 if i % 2 == 1 else 2
@@ -420,7 +452,7 @@ def main():
                     (pillar, st_l, True),
                     (cnt, st_c, False),
                     (pct, st_c, True),
-                    ("Filterable in 'Content Calendar' column G", st_l, True),
+                    (f"Filterable in 'Content Calendar' column {pillar_col}", st_l, True),
                 ]
             }
         )
@@ -524,7 +556,7 @@ def main():
         (
             "AI Video Production Tips",
             "Text Overlays",
-            "If AI video generators struggle to render text overlays cleanly, add the extracted 'On-Screen Text Overlay' (Column J) separately in CapCut or Premiere for sharp typography.",
+            f"If AI video generators struggle to render text overlays cleanly, add the extracted 'On-Screen Text Overlay' (Column {overlay_col}) separately in CapCut or Premiere for sharp typography.",
         ),
         (
             "Virality Tips",
@@ -595,7 +627,8 @@ def main():
     styles_xml = build_styles_xml()
 
     os.makedirs(os.path.dirname(OUTPUT_XLSX), exist_ok=True)
-    with zipfile.ZipFile(OUTPUT_XLSX, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+    tmp_xlsx = OUTPUT_XLSX + ".tmp"
+    with zipfile.ZipFile(tmp_xlsx, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         zf.writestr("[Content_Types].xml", content_types_xml.encode("utf-8"))
         zf.writestr("_rels/.rels", root_rels_xml.encode("utf-8"))
         zf.writestr("xl/workbook.xml", workbook_xml.encode("utf-8"))
@@ -605,20 +638,183 @@ def main():
         zf.writestr("xl/worksheets/sheet2.xml", sheet2_xml.encode("utf-8"))
         zf.writestr("xl/worksheets/sheet3.xml", sheet3_xml.encode("utf-8"))
 
-    # Validate XML inside the generated .xlsx
-    with zipfile.ZipFile(OUTPUT_XLSX, "r") as zf:
+    # Validate XML inside the generated .xlsx before replacing target
+    with zipfile.ZipFile(tmp_xlsx, "r") as zf:
         for name in zf.namelist():
             data = zf.read(name)
             ET.fromstring(data)
-
-    # Verify row count in sheet1
-    with zipfile.ZipFile(OUTPUT_XLSX, "r") as zf:
         s1_tree = ET.fromstring(zf.read("xl/worksheets/sheet1.xml"))
         ns = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
         rows_found = s1_tree.findall(".//m:sheetData/m:row", ns)
+
+    try:
+        os.replace(tmp_xlsx, OUTPUT_XLSX)
         print(f"Created {OUTPUT_XLSX} ({os.path.getsize(OUTPUT_XLSX)} bytes)")
         print(f"Sheet 1 ('Content Calendar') total rows (incl. header): {len(rows_found)}")
-        print(f"Total items exported: {len(ordered_items)}")
+    except PermissionError:
+        if os.path.exists(tmp_xlsx):
+            os.remove(tmp_xlsx)
+        print(
+            f"[WARNING] Could not overwrite {OUTPUT_XLSX} because it is open in another program. "
+            "Close it and rerun to refresh the .xlsx file."
+        )
+    print(f"Total items exported: {len(ordered_items)}")
+
+    # ---------------- Export CSV & Markdown Mirrors ----------------
+    write_csv(OUTPUT_CSV, headers_s1, calendar_records)
+    print(f"Created {OUTPUT_CSV} ({os.path.getsize(OUTPUT_CSV)} bytes)")
+
+    write_markdown(
+        OUTPUT_MD,
+        headers_s1=headers_s1,
+        ordered_items=ordered_items,
+        calendar_records=calendar_records,
+        phase_order=phase_order,
+        phase_counts=phase_counts,
+        phase_descriptions=phase_descriptions,
+        phase_styles=phase_styles,
+        pillar_counts=pillar_counts,
+        audit_notes=audit_notes,
+        guide_rows=guide_rows,
+    )
+    print(f"Created {OUTPUT_MD} ({os.path.getsize(OUTPUT_MD)} bytes)")
+
+
+def md_cell(value) -> str:
+    """Escape pipes and preserve newlines via <br> for clean Markdown table cells."""
+    s = str(value if value is not None else "—")
+    return s.replace("|", "\\|").replace("\r\n", "<br>").replace("\n", "<br>")
+
+
+def write_csv(path: str, headers: list, rows: list) -> None:
+    """Write the Content Calendar table as UTF-8-SIG CSV for Excel, IDE CSV viewers, and agents."""
+    with open(path, "w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(headers)
+        writer.writerows(rows)
+
+
+def write_markdown(
+    path: str,
+    headers_s1: list,
+    ordered_items: list,
+    calendar_records: list,
+    phase_order: list,
+    phase_counts: Counter,
+    phase_descriptions: dict,
+    phase_styles: dict,
+    pillar_counts: Counter,
+    audit_notes: list,
+    guide_rows: list,
+) -> None:
+    """Write a readable Markdown mirror of all 3 workbook sheets with Day, Prompt, Caption first."""
+    total = len(ordered_items)
+    lines = [
+        "# Save Soil Reel Content Plan (Readable Table & Prompt Catalog)",
+        "",
+        "> Auto-generated by `build_excel.py` alongside `Save_Soil_Reel_Content_Plan.xlsx` and `Save_Soil_Reel_Content_Plan.csv`.",
+        f"> **Total Entries:** {total} (185 Numbered Days: 1–155 & 161–190 + 2 Bonus 9:16 Viral Production Packages)",
+        "> **Primary Columns:** `Day`, `Prompt`, and `Caption` are placed first (Columns 1–3) across `.xlsx`, `.csv`, and `.md`, preserved verbatim from the source.",
+        "",
+        "---",
+        "",
+        "## 1. Phase / Batch Overview",
+        "",
+        "| Phase / Batch | Reel Count | Day Range | Primary Style & Focus |",
+        "| --- | ---: | --- | --- |",
+    ]
+
+    for p in phase_order:
+        rng = p.split("(")[-1].rstrip(")") if "(" in p else p
+        desc = phase_descriptions.get(p, phase_styles[p])
+        lines.append(f"| {md_cell(p)} | {phase_counts[p]} | {md_cell(rng)} | {md_cell(desc)} |")
+
+    lines.extend([
+        f"| **TOTAL** | **{total}** | **Days 1–190 + 2 Bonus** | **Consolidated calendar from structured Python datasets** |",
+        "",
+        "## 2. Core Save Soil Pillar Breakdown",
+        "",
+        "| Core Save Soil Pillar | Reel Count | % Share |",
+        "| --- | ---: | ---: |",
+    ])
+
+    for pillar, cnt in pillar_counts.most_common():
+        pct = f"{cnt / total * 100:.1f}%"
+        lines.append(f"| {md_cell(pillar)} | {cnt} | {pct} |")
+
+    lines.extend([
+        "",
+        "## 3. Source Document Audit & Gaps",
+        "",
+        "| Issue / Note | Affected Days | Handling | Details |",
+        "| --- | --- | --- | --- |",
+    ])
+
+    for title, days_ref, handling, detail in audit_notes:
+        lines.append(
+            f"| {md_cell(title)} | {md_cell(days_ref)} | {md_cell(handling)} | {md_cell(detail)} |"
+        )
+
+    lines.extend([
+        "",
+        "## 4. System Prompt & Production Guidelines",
+        "",
+    ])
+    for cat, sec, body in guide_rows:
+        lines.append(f"### {cat} — {sec}")
+        lines.append("")
+        lines.append(body)
+        lines.append("")
+
+    lines.extend([
+        "---",
+        "",
+        "## 5. Content Calendar Table (`Day`, `Prompt`, `Caption` First)",
+        "",
+        "| " + " | ".join(md_cell(h) for h in headers_s1) + " |",
+        "| " + " | ".join("---" for _ in headers_s1) + " |",
+    ])
+
+    for rec in calendar_records:
+        lines.append("| " + " | ".join(md_cell(val) for val in rec) + " |")
+
+    lines.extend([
+        "",
+        "---",
+        "",
+        "## 6. Copy-Paste Per-Day Cards (Raw Multiline View)",
+        "",
+    ])
+
+    for rec in calendar_records:
+        day, prompt, caption, theme, phase, hook, style, tone, pillar, region, overlay, stat, hashtags, status, notes = rec
+        heading = f"Day {day}" if isinstance(day, int) else str(day)
+        lines.extend([
+            f"### {heading}: {theme}",
+            "",
+            f"- **Phase:** {phase}",
+            f"- **Hook:** {hook}",
+            f"- **Visual Style:** {style} | **Tone:** {tone} | **Pillar:** {pillar} | **Region:** {region}",
+            f"- **Key Stat / Fact:** {stat} | **Production Status:** {status}",
+            f"- **On-Screen Text Overlay:** {overlay}",
+            "",
+            "**Prompt:**",
+            "",
+            prompt,
+            "",
+            "**Caption:**",
+            "",
+            caption,
+            "",
+            f"**Hashtags:** {hashtags}",
+            "",
+        ])
+        if notes and notes != "—":
+            lines.extend([f"**Notes:** {notes}", ""])
+        lines.extend(["---", ""])
+
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
 
 
 if __name__ == "__main__":
