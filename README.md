@@ -9,8 +9,8 @@ This project transforms an 84-message Gemini ideation transcript into structured
 ## Project Overview
 
 - **Core Mission:** Create viral, educational, and authentic reels centered on the **Save Soil** movement—connecting soil health (specifically the **3–6% Soil Organic Matter / Soil Organic Carbon** target) to climate change, food security, water retention, river revitalization, desertification, and agricultural policy.
-- **Current Content Inventory:** **187 total reel entries** across **17 phases/batches**:
-  - **185 numbered days:** Days `1–155` and Days `161–190` (*Days `156–160` were skipped in the original Gemini export*).
+- **Current Content Inventory:** **197 total reel entries** across **18 phases/batches**:
+  - **195 numbered days:** Days `1–155` and Days `161–200` (*Days `156–160` were skipped in the original Gemini export*).
   - **2 bonus viral packages:** `Bonus 1` (*Soil Is a Bank Account*) and `Bonus 2` (*The 1,000-Year Terra Preta & Biochar Secret*), including 9:16 multi-scene prompts and voiceover scripts.
 - **Zero External Dependencies:** `build_excel.py` generates and validates OpenXML (`.xlsx`) files directly using Python's built-in `zipfile` and `xml.etree.ElementTree` modules.
 
@@ -23,7 +23,7 @@ This project transforms an 84-message Gemini ideation transcript into structured
 | [`Save Soil Reel Content Plan - Copy.md`](Save%20Soil%20Reel%20Content%20Plan%20-%20Copy.md) | Original 84-message exported Gemini brainstorming transcript (1,956 lines) containing raw prompts, captions, strategy notes, and system prompts. |
 | [`part1.py`](part1.py) | Structured Python list `DAYS_1_60` (**60 entries**: Days 1–60 — AI video foundations, 2026 urgency hooks, non-AI POV/sensory experiments, and start of satirical newspaper comics). |
 | [`part2.py`](part2.py) | Structured Python list `DAYS_61_125` (**65 entries**: Days 61–125 — satirical & uplifting newspaper comics, global traditional practices, river/water sponge series, and India-specific agriculture & policy). |
-| [`part3.py`](part3.py) | Structured Python list `DAYS_126_END` (**62 entries**: Days 126–155, Days 161–190, plus `Bonus 1` and `Bonus 2`). |
+| [`part3.py`](part3.py) | Structured Python list `DAYS_126_END` (**72 entries**: Days 126–155, Days 161–200, plus `Bonus 1` and `Bonus 2`). |
 | [`build_excel.py`](build_excel.py) | Consolidates `part1.py`, `part2.py`, and `part3.py`, sorts entries, extracts text overlays and hashtags, and builds + XML-validates `Save_Soil_Reel_Content_Plan.xlsx`, `Save_Soil_Reel_Content_Plan.csv`, and `Save_Soil_Reel_Content_Plan.md`. |
 | [`Save_Soil_Reel_Content_Plan.xlsx`](Save_Soil_Reel_Content_Plan.xlsx) | Compiled 3-sheet Excel workbook ready for production tracking and filtering. |
 | [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) | UTF-8-SIG CSV export of the full 15-column `Content Calendar` table (for spreadsheet viewers, CSV IDE extensions, and agents). |

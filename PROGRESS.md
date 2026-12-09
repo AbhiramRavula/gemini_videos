@@ -7,16 +7,16 @@ Update this file at the end of every work session so no context or progress is l
 
 ## 1. Current Baseline & Inventory
 
-- **Last Updated:** 2026-12-01
-- **Total Structured Entries:** **187** (`185` numbered days + `2` Bonus 9:16 packages)
+- **Last Updated:** 2026-12-09
+- **Total Structured Entries:** **197** (`195` numbered days + `2` Bonus 9:16 packages)
   - [`part1.py`](part1.py): `60` entries (Days `1–60`)
   - [`part2.py`](part2.py): `65` entries (Days `61–125`)
-  - [`part3.py`](part3.py): `62` entries (Days `126–155`, Days `161–190`, `Bonus 1`, `Bonus 2`)
+  - [`part3.py`](part3.py): `72` entries (Days `126–155`, Days `161–200`, `Bonus 1`, `Bonus 2`)
 - **Compiled Outputs:**
-  - [`Save_Soil_Reel_Content_Plan.xlsx`](Save_Soil_Reel_Content_Plan.xlsx) (`88,392` bytes, 3 sheets: `Content Calendar`, `Overview & Gaps`, `System Prompt & Tips`; `Day`, `Prompt`, `Caption` in Columns A–C)
-  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`206,220` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
-  - [`Save_Soil_Reel_Content_Plan.md`](Save_Soil_Reel_Content_Plan.md) (`468,948` bytes, Markdown mirror with overview tables, full 15-column `Content Calendar` table with `Day`, `Prompt`, `Caption` first, and raw copy-paste cards)
-- **Production Status (Reels Filmed/Generated):** `0 / 187` produced (`Production Status` defaults to `"Not Started"` unless `"status"` is set on entries in `part*.py`).
+  - [`Save_Soil_Reel_Content_Plan.xlsx`](Save_Soil_Reel_Content_Plan.xlsx) (`93,054` bytes, 3 sheets: `Content Calendar`, `Overview & Gaps`, `System Prompt & Tips`; `Day`, `Prompt`, `Caption` in Columns A–C)
+  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`217,949` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
+  - [`Save_Soil_Reel_Content_Plan.md`](Save_Soil_Reel_Content_Plan.md) (`495,105` bytes, Markdown mirror with overview tables, full 15-column `Content Calendar` table with `Day`, `Prompt`, `Caption` first, and raw copy-paste cards)
+- **Production Status (Reels Filmed/Generated):** `0 / 197` produced (`Production Status` defaults to `"Not Started"` unless `"status"` is set on entries in `part*.py`).
 
 ---
 
@@ -41,6 +41,7 @@ Update this file at the end of every work session so no context or progress is l
 | *Days 156–160* | *0 (Gap)* | *Missing in source* | *Documented in Overview* | — |
 | Global Policy, Carbon & Micro-Heroes (Days 161–180) | 20 | `part3.py` | Yes | Not Started |
 | Untapped Science & Policy Narratives (Days 181–190) | 10 | `part3.py` | Yes | Not Started |
+| Untapped Soil, Food & Policy Angles (Days 191–200) | 10 | `part3.py` | Yes | Not Started |
 | Bonus Production Reels (Viral 9:16 Packages) | 2 | `part3.py` | Yes | Not Started |
 
 ---
@@ -56,6 +57,16 @@ Update this file at the end of every work session so no context or progress is l
 ---
 
 ## 4. Session Log
+
+### 2026-12-09 (Session 4) — Added Days 191–200 Newspaper Comic Concepts Across All Tables
+- **Summary:** Added 10 new newspaper comic / editorial cartoon concepts (Days `191–200`: soil-derived medicines, 60-year topsoil clock, mulching vs. sunburn, future of farming, millets & dryland resilience, cheap food receipt, deep-rooted time capsule, soil-to-plate mineral relay, flood-vs.-drought seesaw, and national soil budget line) into `part3.py` under the new phase `Untapped Soil, Food & Policy Angles (Days 191–200)` (Days `186–190` were already present in `part3.py`). Updated `build_excel.py` summary strings dynamically and rebuilt `.xlsx`, `.csv`, and `.md` exports.
+- **Files Modified:**
+  - `part3.py` — Added Days `191–200` (`72` total entries in `DAYS_126_END`).
+  - `build_excel.py` — Added phase description for Days `191–200` and dynamic total-entry / max-day labels in Sheet 2 and Markdown output.
+  - `Save_Soil_Reel_Content_Plan.xlsx` (`93,054` bytes), `Save_Soil_Reel_Content_Plan.csv` (`217,949` bytes), `Save_Soil_Reel_Content_Plan.md` (`495,105` bytes) — Rebuilt.
+  - `README.md`, `AGENT.md`, `PROGRESS.md` — Updated inventory counts and session log.
+- **Verification:** Ran `python build_excel.py` (`198` rows in `Content Calendar`, `197` items exported, zero XML validation errors) and verified all 10 new entries across `.csv` and `.xlsx`.
+- **Next Steps:** Fill missing Days `156–160` or begin reel production and track `"status"` in `part1.py`–`part3.py`.
 
 ### 2026-12-01 (Session 3) — Prioritized `Day`, `Prompt`, `Caption` Column Order Across All Tables
 - **Summary:** Reordered all Content Calendar tables (`.xlsx`, `.csv`, and `.md`) so `Day`, `Prompt`, and `Caption` appear as the first three columns with verbatim text preserved from the original source. Updated Sheet 2 (`I`) and Sheet 3 (`K`) column-letter references dynamically in `build_excel.py`, and expanded Section 5 of `Save_Soil_Reel_Content_Plan.md` into the full 15-column Markdown table matching `.xlsx` and `.csv`.
