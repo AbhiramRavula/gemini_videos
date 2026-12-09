@@ -15,14 +15,16 @@ Save Soil Reel Content Plan - Copy.md   (Raw 84-message Gemini brainstorming exp
         │
         ├──► part1.py  (DAYS_1_60:    60 entries — Days 1–60)
         ├──► part2.py  (DAYS_61_125:  65 entries — Days 61–125)
-        └──► part3.py  (DAYS_126_END: 72 entries — Days 126–155, 161–200, Bonus 1–2)
+        ├──► part3.py  (DAYS_126_END: 72 entries — Days 126–155, 161–200, Bonus 1–2)
+        └──► part4.py  (DAYS_201_220: 20 entries — Days 201–220 9:16 animated policy cartoons)
                 │
                 ▼
           build_excel.py  (Python stdlib OpenXML, CSV & Markdown generator + XML validator)
                 │
                 ├──► Save_Soil_Reel_Content_Plan.xlsx  (3 sheets: Content Calendar, Overview & Gaps, System Prompt & Tips)
                 ├──► Save_Soil_Reel_Content_Plan.csv   (15-column Content Calendar table, UTF-8-SIG)
-                └──► Save_Soil_Reel_Content_Plan.md    (Readable Markdown mirror of all 3 sheets + full prompt cards)
+                ├──► Save_Soil_Reel_Content_Plan.md    (Readable Markdown mirror of all 3 sheets + full prompt cards)
+                └──► scripts/generate_reels.py -> outputs/ready_to_post/ -> scripts/publish_instagram.py
 ```
 
 ---
@@ -32,11 +34,13 @@ Save Soil Reel Content Plan - Copy.md   (Raw 84-message Gemini brainstorming exp
 - [`Save Soil Reel Content Plan - Copy.md`](Save%20Soil%20Reel%20Content%20Plan%20-%20Copy.md): Source transcript (1,956 lines, exported Nov 30, 2026). Treat as historical source reference unless explicitly asked to append to it.
 - [`part1.py`](part1.py): Exports `DAYS_1_60` (60 dicts).
 - [`part2.py`](part2.py): Exports `DAYS_61_125` (65 dicts).
-- [`part3.py`](part3.py): Exports `DAYS_126_END` (72 dicts).
-- [`build_excel.py`](build_excel.py): Reads the three lists, validates uniqueness of `day`, sorts numeric days (`1..200`) followed by non-integer bonus entries, extracts `On-Screen Text Overlay` and `Hashtags`, builds 3 worksheets, writes `Save_Soil_Reel_Content_Plan.xlsx`, parses every internal XML file to verify integrity, and exports synchronized `Save_Soil_Reel_Content_Plan.csv` and `Save_Soil_Reel_Content_Plan.md` mirrors.
-- [`Save_Soil_Reel_Content_Plan.xlsx`](Save_Soil_Reel_Content_Plan.xlsx): Generated 3-sheet Excel deliverable (`93,054` bytes).
-- [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv): Generated UTF-8-SIG CSV mirror of the `Content Calendar` sheet (`217,949` bytes) with `Day`, `Prompt`, `Caption` as Columns 1–3.
-- [`Save_Soil_Reel_Content_Plan.md`](Save_Soil_Reel_Content_Plan.md): Generated Markdown mirror of all 3 sheets with a full 15-column Content Calendar table (`Day`, `Prompt`, `Caption` first) and copy-paste per-day cards (`495,105` bytes). Read this file (or `.csv` / `part*.py`) instead of trying to read `.xlsx` directly.
+- [`part3.py`](part3.py): Exports `DAYS_126_END` (72 dicts; Days `161–200` marked `"Posted"`).
+- [`part4.py`](part4.py): Exports `DAYS_201_220` (20 dicts; 9:16 animated editorial cartoons sourced from `Source_documents/`, marked `"Script Ready"`).
+- [`scripts/`](scripts/generate_reels.py): Automation scripts (`extract_pdf_facts.py`, `config.py`, `generate_reels.py`, `publish_instagram.py`) for PDF indexing, Veo 9:16 generation + `ffmpeg` overlay burn-in, and Instagram Graph API publishing.
+- [`build_excel.py`](build_excel.py): Reads all four data modules, validates uniqueness of `day`, sorts numeric days (`1..220`) followed by non-integer bonus entries, extracts `On-Screen Text Overlay` and `Hashtags`, builds 3 worksheets, writes `Save_Soil_Reel_Content_Plan.xlsx`, parses every internal XML file to verify integrity, and exports synchronized `Save_Soil_Reel_Content_Plan.csv` and `Save_Soil_Reel_Content_Plan.md` mirrors.
+- [`Save_Soil_Reel_Content_Plan.xlsx`](Save_Soil_Reel_Content_Plan.xlsx): Generated 3-sheet Excel deliverable (`107,498` bytes).
+- [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv): Generated UTF-8-SIG CSV mirror of the `Content Calendar` sheet (`254,968` bytes) with `Day`, `Prompt`, `Caption` as Columns 1–3.
+- [`Save_Soil_Reel_Content_Plan.md`](Save_Soil_Reel_Content_Plan.md): Generated Markdown mirror of all 3 sheets with a full 15-column Content Calendar table (`Day`, `Prompt`, `Caption` first) and copy-paste per-day cards (`574,588` bytes). Read this file (or `.csv` / `part*.py`) instead of trying to read `.xlsx` directly.
 - [`README.md`](README.md): Human-readable project overview and quick-start guide.
 - [`PROGRESS.md`](PROGRESS.md): Persistent progress tracker, backlog, and session log.
 
@@ -86,7 +90,7 @@ If asked to write new prompts, fill missing days, or extend the calendar past Da
 
 Keep these existing facts in mind before refactoring or editing:
 
-1. **Missing Days `156–160`:** The source markdown jumped directly from Day 155 (*The Urban Compost Alchemy*) to Day 161 (*The Bureaucratic Soil Red Tape*). Currently there are 195 numbered days (`1–155` and `161–200`) + 2 bonus packages = **197 entries**.
+1. **Missing Days `156–160`:** The source markdown jumped directly from Day 155 (*The Urban Compost Alchemy*) to Day 161 (*The Bureaucratic Soil Red Tape*). Currently there are 215 numbered days (`1–155` and `161–220`) + 2 bonus packages = **217 entries**. Days `1–155` and `161–200` are marked `"Posted"` as reference baseline; Days `201–220` are `"Script Ready"`.
 2. **Out-of-Order Source Batch (`141–150`):** Days `146–150` appeared before `141–145` in the source markdown; `build_excel.py` sorts all integer days numerically.
 3. **Intentional Overlapping Concepts:** `141/146` (350% ROI), `142/149` (0.041 Pg C Forest Memory), and `143/150` (56% River Runoff) exist as parallel variations in the source and are intentionally retained.
 4. **`Production Status` Field:** [`build_excel.py`](build_excel.py) reads `item.get("status", "Not Started")` for Column N (`Production Status`) across `.xlsx`, `.csv`, and `.md`. Set `"status"` on entries in `part1.py`–`part3.py` so status persists across rebuilds.

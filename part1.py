@@ -15,6 +15,7 @@ DAYS_1_60 = [
         "caption": "Every choice we make starts from the ground up. Literally. Without healthy soil, the life we know couldn't exist. It’s time we give back to the very thing that sustains us. Let’s start the movement today. 🌍🌱 #SaveSoil #ConsciousLiving #GroundUp",
         "stat": "—",
         "notes": "Replace [Visual Style] e.g. Cinematic, Documentary, Minimalist Animation.",
+        "status": "Posted",
     },
     {
         "day": 2,
@@ -29,6 +30,7 @@ DAYS_1_60 = [
         "caption": "Think the only way to fight climate change is through high-tech machines? Think again. The most powerful carbon sink is right beneath our feet. Healthy soil is our greatest ally in cooling the planet. ☁️🌍 #ClimateAction #SaveSoil #NatureBasedSolutions",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 3,
@@ -43,6 +45,7 @@ DAYS_1_60 = [
         "caption": 'Are we eating real food, or just "empty calories"? Nutrient density starts with the microbial life in our soil. If we want a healthy future, we have to start by feeding our soil first. 🥕🍎 #FoodSecurity #HealthySoil #OrganicLiving',
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 4,
@@ -57,6 +60,7 @@ DAYS_1_60 = [
         "caption": "Did you know soil is the world’s largest water reservoir? When we lose the quality of our soil, we lose our ability to hold water. It’s time to act before the sponge runs dry. 💧🌍 #SaveSoil #WaterConservation #Sustainability",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 5,
@@ -71,6 +75,7 @@ DAYS_1_60 = [
         "caption": "The transformation of our land from a desert back to a thriving ecosystem isn't a miracle—it’s a choice. We can turn the dust back into life if we commit to regenerative practices today. 🏜️➡️🌳 #RegenerativeAgriculture #SaveSoil #RestoreTheEarth",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 6,
@@ -85,6 +90,7 @@ DAYS_1_60 = [
         "caption": "There are more living organisms in a single teaspoon of healthy soil than there are people on this planet. We aren't just walking on dirt; we’re walking on a bustling, living world. Time to show some respect for the unseen! 🐜🔬 #SoilLife #Microbes #SaveSoil",
         "stat": "1 tsp healthy soil > Earth's human population in organisms",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 7,
@@ -99,6 +105,7 @@ DAYS_1_60 = [
         "caption": "Living in a concrete jungle? You still rely on soil for every breath you take and every meal you eat. You don't need a farm to be part of the solution—you just need to care about what supports your life. 🏙️🌱 #UrbanSaveSoil #Connection #SustainabilityEverywhere",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 8,
@@ -113,6 +120,7 @@ DAYS_1_60 = [
         "caption": "What will we leave for the next generation: a desert or a thriving green valley? The actions we take for our soil today are the legacy our children will eat tomorrow. Let's make it a healthy one. 👶🌿 #Legacy #FutureGenerations #SaveSoil",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 9,
@@ -127,6 +135,7 @@ DAYS_1_60 = [
         "caption": "Saving the world doesn't have to be complicated. Composting, mulching, planting, avoiding chemicals—the solutions are simple, practical, and start with us. Are you in? 🔄🌍 #SimpleSolutions #SaveSoil #ActionNow",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 10,
@@ -141,6 +150,7 @@ DAYS_1_60 = [
         "caption": "The solution is in the soil, and the movement is global. We have the power to turn this around, but we need everyone. Join the movement—check the link in my bio to see how you can make an impact today! 🌎✊ #SaveSoil #GlobalMovement #JoinTheCause",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     # Days 11-15: Data & Policy Deep-Dive
     {
@@ -156,6 +166,7 @@ DAYS_1_60 = [
         "caption": 'What does "healthy soil" actually look like? It’s all about the percentage of organic matter. Scientists agree: we need at least 3–6% organic content to keep our farms alive and productive. It’s not just dirt; it’s our survival insurance. #SaveSoil #SoilHealth #OrganicMatter',
         "stat": "3–6% organic content target in agricultural soil",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 12,
@@ -170,6 +181,7 @@ DAYS_1_60 = [
         "caption": "We talk a lot about carbon emissions, but what about carbon *sequestration*? Healthy soil is one of our most potent tools to mitigate greenhouse gases. If we restore the soil, we cool the planet. #ClimateCrisis #CarbonSink #SaveSoil",
         "stat": "Up to 27% of carbon needed to stay below 2°C",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 13,
@@ -184,6 +196,7 @@ DAYS_1_60 = [
         "caption": "From local villages to global summits, 3.91 billion people have heard the call. This isn't just a trend; it's a global consciousness shift. We are united by the ground we walk on. #GlobalMovement #SaveSoil #ConsciousPlanet",
         "stat": "3.91 billion people reached",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 14,
@@ -198,6 +211,7 @@ DAYS_1_60 = [
         "caption": "It’s easy to forget the life beneath our feet, but 40% of soil-dependent species are currently at risk. This is the foundation of our food system. Saving soil isn't just about farming—it's about saving life itself. #Biodiversity #SaveSoil #EcoAwareness",
         "stat": "40% of soil-dependent species at risk",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 15,
@@ -212,6 +226,7 @@ DAYS_1_60 = [
         "caption": "How do we change the world? By making soil health an election issue. Demand policies that incentivize organic practices like composting and mulching. Your vote is a tool for the earth. #PolicyChange #SaveSoil #CitizenAction",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     # Days 16-20: Viral Relatable Hooks
     {
@@ -227,6 +242,7 @@ DAYS_1_60 = [
         "caption": "Ever feel like produce doesn't taste the way it used to? That’s not in your head. Nutrient density is directly tied to the microbial life in our soil. If we don't fix the soil, we're eating empty shells. Who else wants real food back? 🍎📉 #SaveSoil #RealFood #FoodCrisis",
         "stat": "By 2050 food could lose nutrition",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 17,
@@ -241,6 +257,7 @@ DAYS_1_60 = [
         "caption": 'Stop calling it "dirt." Dirt is dead; soil is alive. There are more living organisms in one teaspoon of healthy soil than there are humans on Earth. Treat it like the living ecosystem it is! 🌍✨ #SoilNotDirt #SaveSoil #ConsciousPlanet',
         "stat": "1 tsp healthy soil > human population in living organisms",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 18,
@@ -255,6 +272,7 @@ DAYS_1_60 = [
         "caption": "Imagine looking back at 2026. Was this the year we let it all go, or the year we turned it around? The choice is ours, and it’s happening right now. Let’s make our future selves proud. ⏳🌱 #Legacy #FutureGenerations #SaveSoil",
         "stat": "2026 pivotal turning-point framing",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 19,
@@ -269,6 +287,7 @@ DAYS_1_60 = [
         "caption": "We’re spending billions on carbon capture tech, but the best technology is already under our feet. Soil can store up to 27% of the carbon needed to keep global warming below 2°C. Let’s stop over-complicating it. 🌍💨 #ClimateHack #SaveSoil #NatureBasedSolutions",
         "stat": "27% carbon needed to stay below 2°C",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 20,
@@ -283,6 +302,7 @@ DAYS_1_60 = [
         "caption": "40% of the species that depend on our soil are at risk of extinction. This tiny, overlooked world is the foundation of every meal you’ve ever eaten. 🐜🔬 It’s time to show some respect for the unseen. #SaveSoil #Biodiversity #MicroWorld",
         "stat": "40% of soil-dependent species at risk of extinction",
         "notes": "",
+        "status": "Posted",
     },
     # Days 21-25: 2026 Milestones & Urgency
     {
@@ -298,6 +318,7 @@ DAYS_1_60 = [
         "caption": 'Ever wonder what "healthy" soil actually requires? It’s not a mystery—it’s a target. To prevent soil extinction, we need agricultural soils to maintain at least 3–6% organic content. It’s our survival insurance. #SaveSoil #OrganicMatter #SustainableFarming',
         "stat": "3–6% organic content target",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 22,
@@ -312,6 +333,7 @@ DAYS_1_60 = [
         "caption": "The movement is hitting the ground level! 🌱 The 'Khet Bachao Abhiyan' launched in June 2026 is driving momentum by promoting natural farming and Soil Health Cards in India. Real change happens at the grassroots level. #KhetBachao #SaveSoil #NaturalFarming",
         "stat": "Khet Bachao Abhiyan launched June 2026 (India)",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 23,
@@ -326,6 +348,7 @@ DAYS_1_60 = [
         "caption": 'Talk about a narrative shift! 🔄 In less than 20 months, soil health went from being completely absent at COP26 to becoming the "superstar" topic at global climate summits. Never underestimate the power of collective voices. #ClimateChange #SaveSoil #GlobalImpact',
         "stat": "Less than 20 months from COP26 absence to superstar topic",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 24,
@@ -340,6 +363,7 @@ DAYS_1_60 = [
         "caption": "We are currently losing soil carbon while ignoring our best asset. Soil has the potential to store up to 27% of the carbon needed to keep global warming below 2°C. Why build a machine when the earth already has the technology? 🌍💨 #ClimateHack #SaveSoil #NatureBasedSolutions",
         "stat": "Up to 27% of carbon needed to stay below 2°C",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 25,
@@ -354,6 +378,7 @@ DAYS_1_60 = [
         "caption": "This is the foundation of our food system, and it's under threat. As of April 2026, over 40% of soil-dependent species are at risk of extinction or are data-deficient. When the soil dies, the life above it follows. Let’s protect the unseen. 🐜🔬 #Biodiversity #SaveSoil #EcoAwareness",
         "stat": "Over 40% of soil-dependent species at risk / data-deficient (Apr 2026)",
         "notes": "",
+        "status": "Posted",
     },
     # Days 26-30: Real-World Solutions & Trends
     {
@@ -369,6 +394,7 @@ DAYS_1_60 = [
         "caption": "We are obsessed with the look of our food, but we’re ignoring the source. If the soil lacks organic matter, your produce lacks the essential nutrients your body needs to thrive. Time to demand more than just aesthetic food—demand soil-rich food. #SaveSoil #NutrientDense #HealthyEating #ConsciousPlanet",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 27,
@@ -383,6 +409,7 @@ DAYS_1_60 = [
         "caption": "Forget high-tech fixes; the most effective climate technology is a layer of mulch. By covering the soil, we protect it from the sun, keep it cool, and feed the microbes that restore life. It’s simple, effective, and works on any scale! #SoilHealth #RegenerativeAg #SaveSoil #FarmerSecrets",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 28,
@@ -397,6 +424,7 @@ DAYS_1_60 = [
         "caption": "The cycle of deforestation is actually a cycle of soil depletion. Because we ignore soil health, we have to keep expanding into wild forests just to keep our food production alive. Stop the cycle—start by restoring the soil we already have. #SaveSoil #EndDeforestation #ClimateAction #Sustainability",
         "stat": "Soil depleted in ~5 years forcing new deforestation",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 29,
@@ -411,6 +439,7 @@ DAYS_1_60 = [
         "caption": "Composting is the ultimate urban superpower. Every scrap you turn into compost is organic matter that helps bring our planet’s soil back to life. It’s not 'trash'—it’s the medicine our earth is begging for. 🌍✨ #UrbanGardening #Composting #SaveSoil #SustainableLiving",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 30,
@@ -425,6 +454,7 @@ DAYS_1_60 = [
         "caption": "When was the last time you actually touched the soil? If we don't know the health of the ground beneath us, how can we expect to protect it? Take the 'Soil Check'—go outside, look at your ground, and ask yourself: is it alive? #SaveSoil #SoilCheck #NatureConnection #EarthHealth",
         "stat": "3–6% organic content target noted in wrap-up",
         "notes": "",
+        "status": "Posted",
     },
     # Days 31-50: Non-AI Human POV & Experiments
     {
@@ -440,6 +470,7 @@ DAYS_1_60 = [
         "caption": "I did a blind taste test today and… wow. 🥕 Supermarket carrots vs. ones grown in healthy, rich soil. You can actually taste the difference. When soil is dead, the flavor disappears. Are we just eating empty fiber? #TasteTheTruth #SaveSoil #RealFood",
         "stat": "—",
         "notes": "Real-life filming: use natural kitchen light and unscripted commentary.",
+        "status": "Posted",
     },
     {
         "day": 32,
@@ -454,6 +485,7 @@ DAYS_1_60 = [
         "caption": "Let’s be real: Composting isn't always 'aesthetic.' It’s messy, sometimes it smells, and you’ll definitely make mistakes. But every time I turn this, I know I’m keeping food out of the landfill and giving back to the earth. ♻️ It doesn't have to be perfect; it just has to be consistent. #RealCompost #SaveSoilJourney #ImperfectEnvironmentalist",
         "stat": "—",
         "notes": "Leave in real imperfections to build trust.",
+        "status": "Posted",
     },
     {
         "day": 33,
@@ -468,6 +500,7 @@ DAYS_1_60 = [
         "caption": "I walked around my neighborhood today and started looking at the ground differently. Some of these spots are completely dead—just packed, grey dust. We have to stop thinking of 'nature' as something far away in the forest. It’s right here under our feet. 👣 #NeighborhoodWalk #KnowYourSoil #SaveSoil",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 34,
@@ -482,6 +515,7 @@ DAYS_1_60 = [
         "caption": "I just spent 10 minutes staring at a teaspoon of dirt through this cheap magnifying glass. I thought it would be boring, but I actually saw a tiny mite moving. 🔍 There is an entire civilization under my sneakers right now. We are walking on a skyscraper of life. #RespectTheUnseen #Microbes #SoilLife",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 35,
@@ -496,6 +530,7 @@ DAYS_1_60 = [
         "caption": "We need 3–6% organic matter to stop soil from turning into sand. It sounds like a big scientific number, but for me, it just means: buy local, compost more, and talk about it. What’s one tiny thing you did for the soil this week? Let’s keep it real in the comments. 👇 #SaveSoil #ActionableChange #SoilExtinction",
         "stat": "3–6% organic matter target",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 36,
@@ -510,6 +545,7 @@ DAYS_1_60 = [
         "caption": "This is the difference between a flood and a water source. 💧 One of these is a natural sponge; the other is a slip-n-slide. We talk about water scarcity, but it’s really a *soil* scarcity problem. If the ground can’t hold the rain, where does it go? #SaveSoil #WaterRetention #SoilSponge",
         "stat": "—",
         "notes": "Keep original audio of water pouring.",
+        "status": "Posted",
     },
     {
         "day": 37,
@@ -524,6 +560,7 @@ DAYS_1_60 = [
         "caption": "Life is constantly trying to reclaim the ground. Even in a city full of concrete, these little roots are searching for real soil. It’s a reminder that beneath all this cement, the earth is still waiting to breathe. 🌿 #UrbanNature #ResilientSoil #SaveSoil",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 38,
@@ -538,6 +575,7 @@ DAYS_1_60 = [
         "caption": "Every piece of produce that actually has a bit of soil left on it is like a little time capsule. That 'dirt' isn't just mess—it’s the trace of the ecosystem that fed that vegetable. Why are we so obsessed with washing away the very thing that gives us nutrients? 🥔✨ #KnowYourFood #SoilMicrobiome #SaveSoil",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 39,
@@ -552,6 +590,7 @@ DAYS_1_60 = [
         "caption": "Have you ever smelled the difference between living soil and dead dirt? That earthy, fresh scent after rain (petrichor) is actually the smell of active, living microbes. Dead dirt? It smells like nothing. 👃🌍 The earth has a voice, and sometimes it’s a scent. #Petrichor #LivingSoil #SoilSmell",
         "stat": "—",
         "notes": "Keep natural ambient sound.",
+        "status": "Posted",
     },
     {
         "day": 40,
@@ -566,6 +605,7 @@ DAYS_1_60 = [
         "caption": "Day 7 of my 'trash' experiment. One of these is becoming life; the other is becoming pollution. It takes 7 days to see that your food scraps aren't garbage—they are the literal food for the soil. Stop burying our future in plastic. 🍌♻️ #CompostExperiment #SaveSoil #StopTheWaste",
         "stat": "7-day real-time comparison",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 41,
@@ -580,6 +620,7 @@ DAYS_1_60 = [
         "caption": 'They say the ground is "hard" because of the weather, but it\'s actually hard because it\'s dead. 🧱 Healthy soil has structure—it’s full of air and life. When we kill the microbes, the ground turns to concrete. #SoilStructure #SaveSoil #LivingEarth',
         "stat": "—",
         "notes": "Show the failure to break the hard dirt—that failure is the point.",
+        "status": "Posted",
     },
     {
         "day": 42,
@@ -594,6 +635,7 @@ DAYS_1_60 = [
         "caption": "Sometimes you have to change the environment to see growth. 🪴 This little guy was stuck in dead, nutrient-depleted ground. Moving it to living soil is the difference between surviving and thriving. #SaveSoil #GrowthMindset #SeedlingRescue",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 43,
@@ -608,6 +650,7 @@ DAYS_1_60 = [
         "caption": "Puddles are a sign that the soil has given up. 🌧️ If water can’t get *into* the ground, it just sits there or runs off, carrying pollutants with it. Healthy soil acts like a massive underground sponge. #WaterRetention #NatureBasedSolutions #SaveSoil",
         "stat": "—",
         "notes": "Use real rain audio via phone mic.",
+        "status": "Posted",
     },
     {
         "day": 44,
@@ -622,6 +665,7 @@ DAYS_1_60 = [
         "caption": "Did you know soil gets heatstroke too? 🌡️ Bare ground is like a sunburned landscape. Covering the soil with mulch keeps the microbes cool and protects the moisture. It’s the simplest way to cool the earth. #ClimateAction #Mulching #SaveSoil",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 45,
@@ -636,6 +680,7 @@ DAYS_1_60 = [
         "caption": "We ignore 50% of the plant because it's underground. 🌿 These roots are the highways of the soil, trading sugars for nutrients with the microbes. The world beneath our feet is more complex than the one above it. #RespectTheRoots #SoilScience #SaveSoil",
         "stat": "~50% of plant architecture is underground",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 46,
@@ -650,6 +695,7 @@ DAYS_1_60 = [
         "caption": "Ever listen to the ground you walk on? Dead soil crunches; living soil muffles your footsteps. 👣 That sound is the difference between a desert and a sponge. #SoilSounds #LivingEarth #SaveSoil",
         "stat": "—",
         "notes": "Rely on natural phone mic audio.",
+        "status": "Posted",
     },
     {
         "day": 47,
@@ -664,6 +710,7 @@ DAYS_1_60 = [
         "caption": "Don't throw away that compost—brew it! ☕️ 'Compost tea' is a quick, liquid injection of life for your plants. It’s like a superfood smoothie for the ground. #CompostTea #UrbanGardener #SaveSoil #LivingNutrients",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 48,
@@ -678,6 +725,7 @@ DAYS_1_60 = [
         "caption": "You can tell a plant’s story just by looking at its roots. 🌿 The plant in compacted soil is stunted; the one in healthy soil is deep and sprawling. We are only seeing the half of it. #RootArchitecture #SoilHealth #SaveSoil",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 49,
@@ -692,6 +740,7 @@ DAYS_1_60 = [
         "caption": "Mulch is literally a sunblock for the earth. ☀️ Bare soil gets hot, dries out, and loses its microbial life. Covering it keeps it cool, moist, and alive. It’s so simple, why aren't we all doing it? #Mulching #RegenerativeLiving #SaveSoil #NatureHacks",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 50,
@@ -706,6 +755,7 @@ DAYS_1_60 = [
         "caption": "If you want to know if your soil is healthy, look for the worms. 🪱 I’m setting up a small 'sanctuary' with some organic matter to invite them in. When you feed the worms, you feed the soil. #WormSanctuary #SoilHeroes #SaveSoil #GardeningTips",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     # Days 51-60: Satirical Newspaper Comic
     {
@@ -721,6 +771,7 @@ DAYS_1_60 = [
         "caption": "Ah, nothing beats the refreshing taste of crushed concrete in the morning. 🏙️🥤 If we keep treating soil like an inconvenient carpet to pave over, our menu options are going to look a little... grey. Let's save the earth before our breakfast becomes a construction site. #SaveSoil #Satire #FutureMenu #CartoonLogic",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 52,
@@ -735,6 +786,7 @@ DAYS_1_60 = [
         "caption": "Billionaires spending billions on air-cleaning gadgets while mother nature’s original tech (a literal earthworm) is sitting right there, unemployed and underpaid. 🐛💸 Stop overcomplicating a biological crisis. The solution is already in the ground! #ClimateTech #SaveSoil #WormPower #SatireDaily",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 53,
@@ -749,6 +801,7 @@ DAYS_1_60 = [
         "caption": "Pretending soil degradation isn't happening because we can't see it on our phone screens is a bold strategy. 📉 Until the grocery store shelves look like a ghost town. Time to open our eyes before the ground beneath us clocks out for good. #SoilExtinction #WakeUpCall #SaveSoil #ComicStrip",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 54,
@@ -763,6 +816,7 @@ DAYS_1_60 = [
         "caption": "Sure, our grocery store produce looks like it belongs in an art museum, but try finding actual vitamins in a chemically forced, soil-depleted tomato. 🍅✨ If the soil lacks organic matter, your food is just colorful water and empty calories. Demand real food—demand Save Soil! #NutrientCrisis #SaveSoil #FoodIllusion #EatRealFood",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 55,
@@ -777,6 +831,7 @@ DAYS_1_60 = [
         "caption": "'This is fine'—us, watching 60-70% of the world's soils turn into unhealthy, depleted dust while we argue about everything else. 🔥🌍 The countdown to soil extinction isn't a sci-fi movie plot; it's a 2026 reality check. Let’s change the ending. #SaveSoil #TheCountdown #EcoSatire #ActNow",
         "stat": "60–70% of soils turning depleted; 2050 Dust Bowl risk",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 56,
@@ -791,6 +846,7 @@ DAYS_1_60 = [
         "caption": "Sure, let’s turn every square inch of open land into concrete and heavy industry. Who needs food or water storage anyway? 🏗️ When 60% of the world's habitable land is managed like a construction site instead of a living ecosystem, we aren't developing—we're excavating our own grave. Time to prioritize agricultural soil health! #SaveSoil #LandUse #ComicSatire #UrbanPlanning",
         "stat": "60% of habitable land under agriculture",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 57,
@@ -805,6 +861,7 @@ DAYS_1_60 = [
         "caption": "Pouring more chemical fertilizers onto dead soil is like giving energy drinks to a skeleton. 🧪💀 If we don't bring back organic matter and the soil food web, we're just burning money to poison our own plates. Let’s bring back biological farming! #ChemicalFarming #SaveSoil #Satire #AgriHumor",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 58,
@@ -819,6 +876,7 @@ DAYS_1_60 = [
         "caption": "Watching global climate summits obsess over multi-billion-dollar tech toys while spending less than 1% on actual soil and agriculture is peak comedy. 🏛️💸 Soil can store massive amounts of carbon, but guess what? It doesn't come with a corporate patent. Protect the soil sponge! #ClimateSummit #SaveSoil #PolicyChange #PoliticalSatire",
         "stat": "<1% climate spending on soil vs. 27% carbon solution",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 59,
@@ -833,6 +891,7 @@ DAYS_1_60 = [
         "caption": "Fast food culture relies on fast-depleting soil. 🍔📉 When crops are forced to grow in dead dirt, what you're actually paying for is flavored cardboard wrapped in plastic. Real nutrition begins with organic matter in the ground. Eat real, save the soil! #FastFoodCulture #NutrientDeficiency #SaveSoil #CartoonLogic",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 60,
@@ -847,5 +906,6 @@ DAYS_1_60 = [
         "caption": "You can plate it with tweezers and charge a fortune, but if the soil is dead, your Michelin-star meal is just expensive dust. 🍽️✨ Culinary art means nothing if the earth beneath our food system collapses. Time to wake up and respect the dirt. #ChefLife #FoodSecurity #SaveSoil #SatiricalArt",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
 ]

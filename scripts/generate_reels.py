@@ -1,0 +1,465 @@
+"""Automated 9:16 Save Soil Cartoon Reel Generator (Google GenAI Veo + ffmpeg safe-zone overlay)."""
+
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import textwrap
+import time
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.dirname(SCRIPT_DIR)
+if BASE_DIR not in sys.path:
+    sys.path.insert(0, BASE_DIR)
+
+from build_excel import extract_hashtags, extract_text_overlay
+from scripts.config import (
+    RAW_VIDEO_DIR,
+    READY_DIR,
+    get_settings,
+    load_all_items,
+    parse_day_selection,
+    update_entry_status,
+)
+
+DEFAULT_NEGATIVE_PROMPT = (
+    "blurry text, garbled letters, illegible words, watermarks, logos, "
+    "static frozen image, low resolution, cropped portrait, horizontal letterboxing"
+)
+
+
+def strip_text_overlay_directive(prompt: str) -> str:
+    """Remove trailing Text overlay directive so Veo doesn't render garbled text inside frames."""
+    cleaned = re.sub(r'\s*Text overlay\s*:\s*"[^"]*"\s*$', "", prompt, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\s*Text overlay\s*:\s*.+$", "", cleaned, flags=re.IGNORECASE)
+    return cleaned.strip()
+
+
+def parse_platform_copies(item: dict) -> dict[str, str]:
+    notes = item.get("notes", "") or ""
+    yt_match = re.search(r"YT Title:\s*([^|]+)", notes)
+    x_match = re.search(r"X Post:\s*(.+)$", notes)
+
+    yt_title = yt_match.group(1).strip() if yt_match else f"{item['theme']} #Shorts"
+    x_post = x_match.group(1).strip() if x_match else item["caption"][:275]
+
+    return {
+        "instagram": item["caption"],
+        "youtube_shorts": f"{yt_title}\n\n{item['caption']}",
+        "x": x_post,
+    }
+
+
+def _find_fontfile() -> str:
+    candidates = [
+        r"C:\Windows\Fonts\arialbd.ttf",
+        r"C:\Windows\Fonts\segoeuib.ttf",
+        r"C:\Windows\Fonts\calibrib.ttf",
+    ]
+    for path in candidates:
+        if os.path.exists(path):
+            return path
+    return ""
+
+
+def _escape_ffmpeg_filter_path(path: str) -> str:
+    # Escape backslashes/drive colon for ffmpeg filter option values on Windows
+    fwd = os.path.abspath(path).replace("\\", "/")
+    return fwd.replace(":", "\\:")
+
+
+def create_synthetic_test_clip(raw_path: str, duration: int = 4) -> None:
+    """Generate a synthetic 1080x1920 9:16 clip with audio via ffmpeg for offline dry-run checks."""
+    os.makedirs(os.path.dirname(raw_path), exist_ok=True)
+    cmd = [
+        "ffmpeg",
+        "-y",
+        "-f",
+        "lavfi",
+        "-i",
+        f"color=c=#F4EBD9:s=1080x1920:r=30:d={duration}",
+        "-f",
+        "lavfi",
+        "-i",
+        f"sine=frequency=440:duration={duration}",
+        "-c:v",
+        "libx264",
+        "-pix_fmt",
+        "yuv420p",
+        "-c:a",
+        "aac",
+        "-shortest",
+        raw_path,
+    ]
+    res = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+    if res.returncode != 0:
+        raise RuntimeError(f"ffmpeg postprocess failed ({res.returncode}):\n{res.stderr}")
+
+
+def list_ai_studio_models(api_key: str) -> list[dict]:
+    """Return all models visible to this Google AI Studio API key."""
+    import requests
+
+    models: list[dict] = []
+    page_token = ""
+    while True:
+        params = {"pageSize": 100}
+        if page_token:
+            params["pageToken"] = page_token
+        res = requests.get(
+            "https://generativelanguage.googleapis.com/v1beta/models",
+            headers={"x-goog-api-key": api_key},
+            params=params,
+            timeout=30,
+        )
+        if not res.ok:
+            raise RuntimeError(f"ListModels failed ({res.status_code}): {res.text}")
+        data = res.json()
+        models.extend(data.get("models", []))
+        page_token = data.get("nextPageToken", "")
+        if not page_token:
+            break
+    return models
+
+
+def _pick_available_veo_model(api_key: str) -> tuple[str | None, list[str]]:
+    all_models = list_ai_studio_models(api_key)
+    video_models = [
+        m.get("name", "").removeprefix("models/")
+        for m in all_models
+        if "predictLongRunning" in m.get("supportedGenerationMethods", [])
+        or "veo" in m.get("name", "").lower()
+    ]
+    preferred_order = [
+        "veo-3.1-generate-preview",
+        "veo-3.1-fast-generate-preview",
+        "veo-3.0-generate-preview",
+        "veo-3.0-fast-generate-001",
+        "veo-3.0-generate-001",
+        "veo-2.0-generate-001",
+    ]
+    for candidate in preferred_order:
+        if candidate in video_models:
+            return candidate, video_models
+    return (video_models[0] if video_models else None), video_models
+
+
+def _generate_veo_via_ai_studio_rest(prompt_for_veo: str, raw_path: str, settings: dict) -> None:
+    """Call Gemini Developer API Veo REST endpoint using a Google AI Studio API key."""
+    import requests
+
+    api_key = settings["gemini_api_key"]
+    model = settings["veo_model"]
+    headers = {"x-goog-api-key": api_key, "Content-Type": "application/json"}
+    payload = {
+        "instances": [{"prompt": prompt_for_veo}],
+        "parameters": {
+            "sampleCount": 1,
+            "aspectRatio": settings["aspect_ratio"],
+            "resolution": settings["resolution"],
+            "durationSeconds": settings["duration_seconds"],
+            "negativePrompt": DEFAULT_NEGATIVE_PROMPT,
+        },
+    }
+
+    def _submit(target_model: str):
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{target_model}:predictLongRunning"
+        print(
+            f"  [Veo AI Studio] Submitting generation ({target_model}, "
+            f"{settings['aspect_ratio']}, {settings['resolution']})..."
+        )
+        return requests.post(url, headers=headers, json=payload, timeout=60)
+
+    res = _submit(model)
+    if res.status_code == 404:
+        print(f"  [Veo AI Studio] Model '{model}' returned 404; discovering available video models...")
+        fallback, available = _pick_available_veo_model(api_key)
+        if fallback and fallback != model:
+            print(f"  [Veo AI Studio] Found available video model '{fallback}' (all video models: {available}). Retrying...")
+            model = fallback
+            # Veo 2.0 does not support 1080p or durationSeconds=8 in some tiers; keep clean defaults if needed
+            if model.startswith("veo-2.0"):
+                payload["parameters"].pop("resolution", None)
+            res = _submit(model)
+        else:
+            raise RuntimeError(
+                f"Configured model '{model}' not found, and no Veo/predictLongRunning models were returned by ListModels "
+                f"for this API key (available video models: {available}).\n"
+                "Check that your API key belongs to a billing-enabled Google Cloud project with Gemini API / Veo enabled."
+            )
+
+    if not res.ok:
+        raise RuntimeError(f"Veo AI Studio API error ({res.status_code}): {res.text}")
+
+    op_name = res.json()["name"]
+    poll_url = f"https://generativelanguage.googleapis.com/v1beta/{op_name}"
+    while True:
+        time.sleep(settings["poll_seconds"])
+        poll = requests.get(poll_url, headers={"x-goog-api-key": api_key}, timeout=60)
+        if not poll.ok:
+            raise RuntimeError(f"Veo polling error ({poll.status_code}): {poll.text}")
+        op = poll.json()
+        if op.get("done"):
+            break
+        print("  [Veo AI Studio] Waiting for render completion...")
+
+    if op.get("error"):
+        raise RuntimeError(f"Veo AI Studio generation failed: {op['error']}")
+
+    samples = (
+        op.get("response", {})
+        .get("generateVideoResponse", {})
+        .get("generatedSamples", [])
+    )
+    if not samples or not samples[0].get("video", {}).get("uri"):
+        raise RuntimeError(f"Veo AI Studio returned no video URI: {op}")
+
+    video_uri = samples[0]["video"]["uri"]
+    dl = requests.get(video_uri, headers={"x-goog-api-key": api_key}, timeout=180, allow_redirects=True)
+    dl.raise_for_status()
+    os.makedirs(os.path.dirname(raw_path), exist_ok=True)
+    with open(raw_path, "wb") as f:
+        f.write(dl.content)
+    print(f"  [Veo AI Studio] Saved raw video -> {raw_path}")
+
+
+def generate_veo_video(prompt_for_veo: str, raw_path: str, settings: dict) -> None:
+    """Call Google Veo (Vertex AI via google-genai, or AI Studio REST for AIza... keys)."""
+    api_key = settings["gemini_api_key"]
+    project = settings["gcp_project"]
+    location = settings["gcp_location"]
+
+    # Path 1: Full Google Cloud / Vertex AI Project + Location (required by Vertex PredictLongRunning)
+    if project and location:
+        from google import genai
+        from google.genai import types
+
+        client = genai.Client(enterprise=True, project=project, location=location)
+        config = types.GenerateVideosConfig(
+            aspect_ratio=settings["aspect_ratio"],
+            resolution=settings["resolution"],
+            duration_seconds=settings["duration_seconds"],
+            generate_audio=settings["generate_audio"],
+            negative_prompt=DEFAULT_NEGATIVE_PROMPT,
+        )
+
+        print(
+            f"  [Veo Vertex] Submitting generation ({settings['veo_model']}, "
+            f"{settings['aspect_ratio']}, {settings['resolution']}, project={project}, location={location})..."
+        )
+        operation = client.models.generate_videos(
+            model=settings["veo_model"],
+            source=types.GenerateVideosSource(prompt=prompt_for_veo),
+            config=config,
+        )
+
+        while not operation.done:
+            time.sleep(settings["poll_seconds"])
+            operation = client.operations.get(operation)
+            print("  [Veo Vertex] Waiting for render completion...")
+
+        if operation.error:
+            raise RuntimeError(f"Veo generation failed: {operation.error}")
+
+        resp = operation.result or operation.response
+        if not resp or not resp.generated_videos:
+            reasons = getattr(resp, "rai_media_filtered_reasons", None)
+            raise RuntimeError(f"Veo returned no videos (RAI filtered reasons: {reasons})")
+
+        video_obj = resp.generated_videos[0].video
+        os.makedirs(os.path.dirname(raw_path), exist_ok=True)
+        if video_obj and getattr(video_obj, "video_bytes", None):
+            with open(raw_path, "wb") as f:
+                f.write(video_obj.video_bytes)
+        elif video_obj and getattr(video_obj, "uri", None) and video_obj.uri.startswith("https://"):
+            import requests
+
+            dl = requests.get(video_obj.uri, timeout=180)
+            dl.raise_for_status()
+            with open(raw_path, "wb") as f:
+                f.write(dl.content)
+        else:
+            uri_info = getattr(video_obj, "uri", None)
+            raise RuntimeError(
+                f"Veo completed without inline video_bytes (uri={uri_info}). "
+                "Ensure output_gcs_uri is unset so bytes return inline."
+            )
+        print(f"  [Veo Vertex] Saved raw video -> {raw_path}")
+        return
+
+    # Path 2: Google AI Studio / Gemini Developer API key (AIza... or newer AQ.... keys)
+    if api_key and api_key not in {"your_gemini_api_key_here", "your_aiza_api_key_here"}:
+        _generate_veo_via_ai_studio_rest(prompt_for_veo, raw_path, settings)
+        return
+
+    raise RuntimeError(
+        "Missing valid credentials. Set GEMINI_API_KEY (from Google AI Studio) "
+        "or GOOGLE_CLOUD_PROJECT + GOOGLE_CLOUD_LOCATION + GOOGLE_APPLICATION_CREDENTIALS in .env."
+    )
+
+
+def postprocess_with_ffmpeg(raw_path: str, final_path: str, overlay_text: str, add_overlay: bool = True) -> None:
+    """Normalize to 1080x1920 H.264/AAC MP4 and burn clean wrapped caption inside IG/Shorts safe zone."""
+    os.makedirs(os.path.dirname(final_path), exist_ok=True)
+
+    # Normalize scale/crop to exact 1080x1920 (9:16)
+    vf_steps = ["scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1"]
+
+    overlay_txt_file = None
+    if add_overlay and overlay_text and overlay_text != "—":
+        wrapped = "\n".join(textwrap.wrap(overlay_text, width=32))
+        overlay_txt_file = os.path.join(os.path.dirname(final_path), "_overlay_text.txt")
+        with open(overlay_txt_file, "w", encoding="utf-8") as f:
+            f.write(wrapped)
+
+        fontfile = _find_fontfile()
+        font_opt = f"fontfile='{_escape_ffmpeg_filter_path(fontfile)}':" if fontfile else ""
+        txt_opt = f"textfile='{_escape_ffmpeg_filter_path(overlay_txt_file)}'"
+        draw = (
+            f"drawtext=expansion=none:{font_opt}{txt_opt}:"
+            "fontcolor=white:fontsize=42:line_spacing=10:"
+            "x=(w-text_w)/2:y=170:"
+            "box=1:boxcolor=black@0.72:boxborderw=22"
+        )
+        vf_steps.append(draw)
+
+    cmd = [
+        "ffmpeg",
+        "-y",
+        "-i",
+        raw_path,
+        "-vf",
+        ",".join(vf_steps),
+        "-c:v",
+        "libx264",
+        "-preset",
+        "medium",
+        "-crf",
+        "20",
+        "-pix_fmt",
+        "yuv420p",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "192k",
+        "-movflags",
+        "+faststart",
+        final_path,
+    ]
+    res = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+    if res.returncode != 0:
+        raise RuntimeError(f"ffmpeg postprocess failed ({res.returncode}):\n{res.stderr}")
+    if overlay_txt_file and os.path.exists(overlay_txt_file):
+        os.remove(overlay_txt_file)
+
+
+def stage_ready_bundle(item: dict, final_path: str, bundle_dir: str, overlay_text: str, veo_prompt: str) -> None:
+    os.makedirs(bundle_dir, exist_ok=True)
+    copies = parse_platform_copies(item)
+
+    with open(os.path.join(bundle_dir, "caption_instagram.txt"), "w", encoding="utf-8") as f:
+        f.write(copies["instagram"])
+    with open(os.path.join(bundle_dir, "caption_youtube_shorts.txt"), "w", encoding="utf-8") as f:
+        f.write(copies["youtube_shorts"])
+    with open(os.path.join(bundle_dir, "caption_x.txt"), "w", encoding="utf-8") as f:
+        f.write(copies["x"])
+
+    meta = {
+        "day": item["day"],
+        "theme": item["theme"],
+        "phase": item["phase"],
+        "region": item["region"],
+        "pillar": item["pillar"],
+        "stat": item.get("stat", "—"),
+        "overlay_text": overlay_text,
+        "hashtags": extract_hashtags(item["caption"]),
+        "veo_prompt_sanitized": veo_prompt,
+        "video_file": os.path.abspath(final_path),
+    }
+    with open(os.path.join(bundle_dir, "metadata.json"), "w", encoding="utf-8") as f:
+        json.dump(meta, f, indent=2, ensure_ascii=False)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate 9:16 Save Soil Cartoon Reels via Veo + ffmpeg.")
+    parser.add_argument("--days", help="Day or range, e.g. '201', '201-205', '201,204'.")
+    parser.add_argument("--list-models", action="store_true", help="List available Veo / video models for your GEMINI_API_KEY.")
+    parser.add_argument("--limit", type=int, default=0, help="Max number of reels to process in this run.")
+    parser.add_argument("--model", help="Override Veo model ID (default from .env).")
+    parser.add_argument("--no-overlay", action="store_true", help="Skip ffmpeg On-Screen Text Overlay burn-in.")
+    parser.add_argument("--dry-run", action="store_true", help="Generate synthetic 9:16 test clip locally without calling Veo or mutating statuses.")
+    parser.add_argument("--skip-status-sync", action="store_true", help="Do not update status in part*.py / rebuild Excel.")
+    args = parser.parse_args()
+
+    settings = get_settings()
+    if args.list_models:
+        all_models = list_ai_studio_models(settings["gemini_api_key"])
+        print(f"Total models returned: {len(all_models)}")
+        video_hits = []
+        for m in all_models:
+            name = m.get("name", "").removeprefix("models/")
+            methods = m.get("supportedGenerationMethods", [])
+            if "veo" in name.lower() or "predictLongRunning" in methods or "video" in name.lower():
+                video_hits.append((name, methods))
+        if video_hits:
+            print("Video / Veo models:")
+            for name, methods in video_hits:
+                print(f"  - {name} | methods={methods}")
+        else:
+            print("No Veo / predictLongRunning models found. All returned models:")
+            for m in all_models:
+                name = m.get("name", "").removeprefix("models/")
+                methods = m.get("supportedGenerationMethods", [])
+                print(f"  - {name} | methods={methods}")
+        return
+
+    if not args.days:
+        parser.error("--days is required unless --list-models is specified.")
+
+    if not shutil.which("ffmpeg"):
+        raise RuntimeError("ffmpeg is required on PATH for 9:16 post-processing.")
+
+    if args.model:
+        settings["veo_model"] = args.model
+
+    target_days = parse_day_selection(args.days)
+    if args.limit > 0:
+        target_days = target_days[: args.limit]
+
+    items_by_day = {x["day"]: x for x in load_all_items() if isinstance(x["day"], int)}
+    missing = [d for d in target_days if d not in items_by_day]
+    if missing:
+        raise ValueError(f"Requested day(s) not found in calendar: {missing}")
+
+    for day in target_days:
+        item = items_by_day[day]
+        overlay = extract_text_overlay(item)
+        veo_prompt = strip_text_overlay_directive(item["prompt"])
+        raw_path = os.path.join(RAW_VIDEO_DIR, f"day_{day}.mp4")
+        bundle_dir = os.path.join(READY_DIR, f"day_{day}")
+        final_path = os.path.join(bundle_dir, "final_reel.mp4")
+
+        print(f"\n=== Day {day}: {item['theme']} ===")
+        print(f"  Overlay: {overlay}")
+        print(f"  Sanitized Veo Prompt: {veo_prompt[:140]}...")
+
+        if args.dry_run:
+            create_synthetic_test_clip(raw_path, duration=3)
+            print(f"  [Dry-Run] Created synthetic 9:16 clip -> {raw_path}")
+        else:
+            generate_veo_video(veo_prompt, raw_path, settings)
+
+        postprocess_with_ffmpeg(raw_path, final_path, overlay, add_overlay=not args.no_overlay)
+        stage_ready_bundle(item, final_path, bundle_dir, overlay, veo_prompt)
+        print(f"  [Staged] Ready-to-post bundle -> {bundle_dir}")
+
+        if not args.dry_run and not args.skip_status_sync:
+            update_entry_status(day, "Video Generated", rebuild_exports=True)
+            print(f"  [Sync] Marked Day {day} as 'Video Generated' in calendar tables.")
+
+
+if __name__ == "__main__":
+    main()

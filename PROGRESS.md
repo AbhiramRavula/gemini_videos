@@ -8,15 +8,16 @@ Update this file at the end of every work session so no context or progress is l
 ## 1. Current Baseline & Inventory
 
 - **Last Updated:** 2026-12-09
-- **Total Structured Entries:** **197** (`195` numbered days + `2` Bonus 9:16 packages)
-  - [`part1.py`](part1.py): `60` entries (Days `1–60`)
-  - [`part2.py`](part2.py): `65` entries (Days `61–125`)
-  - [`part3.py`](part3.py): `72` entries (Days `126–155`, Days `161–200`, `Bonus 1`, `Bonus 2`)
+- **Total Structured Entries:** **217** (`215` numbered days + `2` Bonus 9:16 packages)
+  - [`part1.py`](part1.py): `60` entries (Days `1–60` — `Posted`)
+  - [`part2.py`](part2.py): `65` entries (Days `61–125` — `Posted`)
+  - [`part3.py`](part3.py): `72` entries (Days `126–155`, Days `161–200` — `Posted`; `Bonus 1`, `Bonus 2` — `Not Started`)
+  - [`part4.py`](part4.py): `20` entries (Days `201–220` — `Script Ready` 9:16 animated editorial cartoons from `Source_documents/`)
 - **Compiled Outputs:**
-  - [`Save_Soil_Reel_Content_Plan.xlsx`](Save_Soil_Reel_Content_Plan.xlsx) (`93,054` bytes, 3 sheets: `Content Calendar`, `Overview & Gaps`, `System Prompt & Tips`; `Day`, `Prompt`, `Caption` in Columns A–C)
-  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`217,949` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
-  - [`Save_Soil_Reel_Content_Plan.md`](Save_Soil_Reel_Content_Plan.md) (`495,105` bytes, Markdown mirror with overview tables, full 15-column `Content Calendar` table with `Day`, `Prompt`, `Caption` first, and raw copy-paste cards)
-- **Production Status (Reels Filmed/Generated):** `0 / 197` produced (`Production Status` defaults to `"Not Started"` unless `"status"` is set on entries in `part*.py`).
+  - [`Save_Soil_Reel_Content_Plan.xlsx`](Save_Soil_Reel_Content_Plan.xlsx) (`107,498` bytes, 3 sheets: `Content Calendar`, `Overview & Gaps`, `System Prompt & Tips`; `Day`, `Prompt`, `Caption` in Columns A–C)
+  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`254,968` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
+  - [`Save_Soil_Reel_Content_Plan.md`](Save_Soil_Reel_Content_Plan.md) (`574,588` bytes, Markdown mirror with overview tables, full 15-column `Content Calendar` table with `Day`, `Prompt`, `Caption` first, and raw copy-paste cards)
+- **Production Status (Reels Filmed/Generated/Posted):** `195 / 217` marked `Posted` (`Days 1–155` & `161–200`), `20 / 217` `Script Ready` (`Days 201–220`), `2 / 217` `Not Started` (`Bonus 1–2`).
 
 ---
 
@@ -24,24 +25,25 @@ Update this file at the end of every work session so no context or progress is l
 
 | Phase / Batch | Entries | Data Source | Workbook Exported | Reel Production |
 | --- | --- | --- | --- | --- |
-| Core Foundation (Days 1–10) | 10 | `part1.py` | Yes | Not Started |
-| Data & Policy Deep-Dive (Days 11–15) | 5 | `part1.py` | Yes | Not Started |
-| Viral Relatable Hooks (Days 16–20) | 5 | `part1.py` | Yes | Not Started |
-| 2026 Milestones & Urgency (Days 21–25) | 5 | `part1.py` | Yes | Not Started |
-| Real-World Solutions & Trends (Days 26–30) | 5 | `part1.py` | Yes | Not Started |
-| Non-AI Human POV & Experiments (Days 31–50) | 20 | `part1.py` | Yes | Not Started |
-| Satirical Newspaper Comic (Days 51–75) | 25 | `part1.py` / `part2.py` | Yes | Not Started |
-| Positive & Uplifting Comic (Days 76–95) | 20 | `part2.py` | Yes | Not Started |
-| Global Traditional & Policy Solutions (Days 96–110) | 15 | `part2.py` | Yes | Not Started |
-| River Revitalization & Water Sponge (Days 111–115) | 5 | `part2.py` | Yes | Not Started |
-| India-Specific Agriculture & Policy (Days 116–125) | 10 | `part2.py` | Yes | Not Started |
-| Funny & Informative Science Satire (Days 126–140) | 15 | `part3.py` | Yes | Not Started |
-| Policy-Backed Data & Economics (Days 141–150) | 10 | `part3.py` | Yes | Not Started |
-| Waste-to-Soil & Urban Loops (Days 151–155) | 5 | `part3.py` | Yes | Not Started |
+| Core Foundation (Days 1–10) | 10 | `part1.py` | Yes | Posted |
+| Data & Policy Deep-Dive (Days 11–15) | 5 | `part1.py` | Yes | Posted |
+| Viral Relatable Hooks (Days 16–20) | 5 | `part1.py` | Yes | Posted |
+| 2026 Milestones & Urgency (Days 21–25) | 5 | `part1.py` | Yes | Posted |
+| Real-World Solutions & Trends (Days 26–30) | 5 | `part1.py` | Yes | Posted |
+| Non-AI Human POV & Experiments (Days 31–50) | 20 | `part1.py` | Yes | Posted |
+| Satirical Newspaper Comic (Days 51–75) | 25 | `part1.py` / `part2.py` | Yes | Posted |
+| Positive & Uplifting Comic (Days 76–95) | 20 | `part2.py` | Yes | Posted |
+| Global Traditional & Policy Solutions (Days 96–110) | 15 | `part2.py` | Yes | Posted |
+| River Revitalization & Water Sponge (Days 111–115) | 5 | `part2.py` | Yes | Posted |
+| India-Specific Agriculture & Policy (Days 116–125) | 10 | `part2.py` | Yes | Posted |
+| Funny & Informative Science Satire (Days 126–140) | 15 | `part3.py` | Yes | Posted |
+| Policy-Backed Data & Economics (Days 141–150) | 10 | `part3.py` | Yes | Posted |
+| Waste-to-Soil & Urban Loops (Days 151–155) | 5 | `part3.py` | Yes | Posted |
 | *Days 156–160* | *0 (Gap)* | *Missing in source* | *Documented in Overview* | — |
-| Global Policy, Carbon & Micro-Heroes (Days 161–180) | 20 | `part3.py` | Yes | Not Started |
-| Untapped Science & Policy Narratives (Days 181–190) | 10 | `part3.py` | Yes | Not Started |
-| Untapped Soil, Food & Policy Angles (Days 191–200) | 10 | `part3.py` | Yes | Not Started |
+| Global Policy, Carbon & Micro-Heroes (Days 161–180) | 20 | `part3.py` | Yes | Posted |
+| Untapped Science & Policy Narratives (Days 181–190) | 10 | `part3.py` | Yes | Posted |
+| Untapped Soil, Food & Policy Angles (Days 191–200) | 10 | `part3.py` | Yes | Posted |
+| Global & Asia Policy Cartoon Reels (Days 201–220) | 20 | `part4.py` | Yes | Script Ready |
 | Bonus Production Reels (Viral 9:16 Packages) | 2 | `part3.py` | Yes | Not Started |
 
 ---
@@ -52,11 +54,26 @@ Update this file at the end of every work session so no context or progress is l
 - [x] **Persist `Production Status` in Source Data:** Updated `build_excel.py` to read `item.get("status", "Not Started")` so adding `"status"` to entries in `part1.py`–`part3.py` preserves production progress across rebuilds.
 - [x] **Export Human- & Agent-Readable CSV and Markdown Mirrors:** Updated `build_excel.py` to generate `Save_Soil_Reel_Content_Plan.csv` and `Save_Soil_Reel_Content_Plan.md` alongside the `.xlsx`.
 - [ ] **Align Source Filename Reference (Optional Cleanup):** `build_excel.py` mentions `Save Soil Reel Content Plan.md`, while the workspace file is named `Save Soil Reel Content Plan - Copy.md`.
-- [ ] **Begin Video / Comic Asset Generation:** Start producing reels (e.g., `Bonus 1`, `Bonus 2`, or Phase 1) and record generated asset paths/statuses here.
+- [x] **Automate 9:16 Video Generation & Staging Pipeline:** Built `scripts/extract_pdf_facts.py`, `scripts/config.py`, `scripts/generate_reels.py` (Veo 9:16 + `ffmpeg` overlay burn-in), and `scripts/publish_instagram.py` (bundle validator + Instagram Graph API publisher).
+- [ ] **Run Live Video Generation (`Days 201–220`):** Copy `.env.example` to `.env`, add `GEMINI_API_KEY`, and run `python scripts/generate_reels.py --days 201` for the first live 9:16 Veo smoke test.
 
 ---
 
 ## 4. Session Log
+
+### 2026-12-09 (Session 5) — Added Days 201–220 From Policy PDFs & Built 9:16 Automation Pipeline
+- **Summary:** Indexed both PDFs in `Source_documents/` (`Asia - Soil Revitalization Global Policy Draft.pdf` and `Soil Revitalization Global Policy Draft.pdf`), marked existing reference entries (`Days 1–155` and `161–200`) as `"Posted"`, authored 20 non-repeating 9:16 animated editorial cartoon reels (`Days 201–220`) in `part4.py` (with IG, YouTube Shorts, and X copies), and built the automated Veo + `ffmpeg` + Instagram Graph API pipeline in `scripts/`.
+- **Files Modified / Created:**
+  - `part1.py`, `part2.py`, `part3.py` — Updated `status` to `"Posted"` on all 195 numbered reference days (`Days 1–155`, `161–200`).
+  - `part4.py` — Added `DAYS_201_220` (`20` entries, `status: "Script Ready"`).
+  - `build_excel.py` — Added `part4` import and phase description; rebuilt `.xlsx` (`107,498` bytes), `.csv` (`254,968` bytes), and `.md` (`574,588` bytes).
+  - `scripts/extract_pdf_facts.py`, `scripts/config.py`, `scripts/generate_reels.py`, `scripts/publish_instagram.py`, `.env.example`, `.gitignore` — Added automation suite (with `enterprise=True`, `GenerateVideosSource`, and inline `video_bytes` download for `google-genai` 3.6.1).
+  - `README.md`, `AGENT.md`, `PROGRESS.md` — Updated inventory and usage guide.
+- **Verification:**
+  - `python build_excel.py` -> `218` rows (`217` exported, zero XML errors).
+  - Deduplication check -> `0` theme overlaps between `DAYS_201_220` and `Days 1–200`.
+  - `python scripts/generate_reels.py --days 201 --dry-run` + `python scripts/publish_instagram.py --day 201 --dry-run` -> verified `1080x1920` H.264/AAC MP4 with `ffmpeg` `expansion=none` safe-zone caption overlay and Graph API payload preview.
+- **Next Steps:** Configure `.env` with `GEMINI_API_KEY`, run a live 1-reel test (`python scripts/generate_reels.py --days 201`), inspect `outputs/ready_to_post/day_201/final_reel.mp4`, then batch Days `202–220`.
 
 ### 2026-12-09 (Session 4) — Added Days 191–200 Newspaper Comic Concepts Across All Tables
 - **Summary:** Added 10 new newspaper comic / editorial cartoon concepts (Days `191–200`: soil-derived medicines, 60-year topsoil clock, mulching vs. sunburn, future of farming, millets & dryland resilience, cheap food receipt, deep-rooted time capsule, soil-to-plate mineral relay, flood-vs.-drought seesaw, and national soil budget line) into `part3.py` under the new phase `Untapped Soil, Food & Policy Angles (Days 191–200)` (Days `186–190` were already present in `part3.py`). Updated `build_excel.py` summary strings dynamically and rebuilt `.xlsx`, `.csv`, and `.md` exports.

@@ -1,0 +1,174 @@
+"""Validate staged 9:16 reel bundles and publish to Instagram via Meta Graph API."""
+
+import argparse
+import datetime
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+import requests
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.dirname(SCRIPT_DIR)
+if BASE_DIR not in sys.path:
+    sys.path.insert(0, BASE_DIR)
+
+from scripts.config import PUBLISHED_LOG_PATH, READY_DIR, get_settings, update_entry_status
+
+
+def probe_video(video_path: str) -> dict:
+    if not shutil.which("ffprobe"):
+        return {"width": None, "height": None, "codec": None}
+    cmd = [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "v:0",
+        "-show_entries",
+        "stream=width,height,codec_name,duration",
+        "-of",
+        "json",
+        video_path,
+    ]
+    res = subprocess.run(cmd, check=True, capture_output=True, text=True)
+    streams = json.loads(res.stdout).get("streams", [])
+    return streams[0] if streams else {}
+
+
+def load_published_log() -> dict:
+    if not os.path.exists(PUBLISHED_LOG_PATH):
+        return {}
+    with open(PUBLISHED_LOG_PATH, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def save_published_log(log: dict) -> None:
+    os.makedirs(os.path.dirname(PUBLISHED_LOG_PATH), exist_ok=True)
+    with open(PUBLISHED_LOG_PATH, "w", encoding="utf-8") as f:
+        json.dump(log, f, indent=2, ensure_ascii=False)
+
+
+def publish_to_instagram_graph(day: int, caption: str, settings: dict) -> dict:
+    ig_user_id = settings["ig_user_id"]
+    token = settings["ig_access_token"]
+    base_url = settings["ig_media_base_url"]
+    api_ver = settings["ig_graph_api_version"]
+
+    if not (ig_user_id and token and base_url):
+        raise RuntimeError(
+            "Instagram Graph API credentials incomplete. Set IG_USER_ID, IG_ACCESS_TOKEN, and IG_MEDIA_BASE_URL in .env, "
+            "or upload manually from outputs/ready_to_post/day_<N>/."
+        )
+
+    video_url = f"{base_url}/day_{day}/final_reel.mp4"
+    create_url = f"https://graph.facebook.com/{api_ver}/{ig_user_id}/media"
+    resp = requests.post(
+        create_url,
+        data={
+            "media_type": "REELS",
+            "video_url": video_url,
+            "caption": caption,
+            "share_to_feed": "true",
+            "access_token": token,
+        },
+        timeout=30,
+    )
+    resp.raise_for_status()
+    creation_id = resp.json()["id"]
+
+    # Poll until Meta finishes ingesting the video
+    status_url = f"https://graph.facebook.com/{api_ver}/{creation_id}"
+    for _ in range(30):
+        st = requests.get(
+            status_url,
+            params={"fields": "status_code,status", "access_token": token},
+            timeout=20,
+        )
+        st.raise_for_status()
+        data = st.json()
+        code = data.get("status_code")
+        if code == "FINISHED":
+            break
+        if code == "ERROR":
+            raise RuntimeError(f"Instagram media container failed: {data}")
+        time.sleep(5)
+    else:
+        raise TimeoutError(f"Timed out waiting for IG media container {creation_id}")
+
+    pub_url = f"https://graph.facebook.com/{api_ver}/{ig_user_id}/media_publish"
+    pub_resp = requests.post(
+        pub_url,
+        data={"creation_id": creation_id, "access_token": token},
+        timeout=30,
+    )
+    pub_resp.raise_for_status()
+    return {"creation_id": creation_id, "media_id": pub_resp.json()["id"], "video_url": video_url}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Validate & publish a staged 9:16 Save Soil Reel to Instagram.")
+    parser.add_argument("--day", type=int, required=True, help="Day number to validate/publish (e.g., 201).")
+    parser.add_argument("--dry-run", action="store_true", help="Validate staged bundle and show API payload without posting.")
+    parser.add_argument("--mark-manual-posted", action="store_true", help="Mark a manually uploaded reel as 'Posted (IG)' in tables.")
+    args = parser.parse_args()
+
+    bundle_dir = os.path.join(READY_DIR, f"day_{args.day}")
+    video_path = os.path.join(bundle_dir, "final_reel.mp4")
+    caption_path = os.path.join(bundle_dir, "caption_instagram.txt")
+
+    if not os.path.exists(video_path) or not os.path.exists(caption_path):
+        raise FileNotFoundError(
+            f"Staged bundle incomplete for Day {args.day}. Run scripts/generate_reels.py --days {args.day} first."
+        )
+
+    info = probe_video(video_path)
+    with open(caption_path, encoding="utf-8") as f:
+        caption = f.read().strip()
+
+    print(f"=== Validated Staged Bundle: Day {args.day} ===")
+    print(f"  Video: {video_path} ({os.path.getsize(video_path)} bytes)")
+    if info:
+        print(f"  Stream: {info.get('width')}x{info.get('height')} | codec={info.get('codec_name')} | duration={info.get('duration')}s")
+        if info.get("width") and info.get("height") and (info["width"], info["height"]) != (1080, 1920):
+            raise ValueError(f"Expected 1080x1920 9:16 reel, got {info['width']}x{info['height']}")
+    print(f"  Caption length: {len(caption)} chars")
+
+    pub_log = load_published_log()
+    if str(args.day) in pub_log and not args.dry_run:
+        print(f"  [Skipped] Day {args.day} is already recorded in {PUBLISHED_LOG_PATH}.")
+        return
+
+    settings = get_settings()
+    if args.dry_run:
+        base_url = settings["ig_media_base_url"] or "https://YOUR_PUBLIC_HOST/ready_to_post"
+        print("  [Dry-Run] Graph API Payload Preview:")
+        print(f"    media_type=REELS, video_url={base_url}/day_{args.day}/final_reel.mp4")
+        print(f"    caption_preview={caption[:100]}...")
+        return
+
+    if args.mark_manual_posted:
+        pub_log[str(args.day)] = {
+            "mode": "manual",
+            "posted_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        }
+        save_published_log(pub_log)
+        update_entry_status(args.day, "Posted (IG)", rebuild_exports=True)
+        print(f"  [Sync] Marked Day {args.day} as 'Posted (IG)'.")
+        return
+
+    result = publish_to_instagram_graph(args.day, caption, settings)
+    pub_log[str(args.day)] = {
+        "mode": "instagram_graph_api",
+        "posted_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        **result,
+    }
+    save_published_log(pub_log)
+    update_entry_status(args.day, "Posted (IG)", rebuild_exports=True)
+    print(f"  [Published] Instagram Media ID: {result['media_id']} | Status synced to 'Posted (IG)'.")
+
+
+if __name__ == "__main__":
+    main()

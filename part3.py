@@ -15,6 +15,7 @@ DAYS_126_END = [
         "caption": "Governments will audit every financial metric under the sun, but completely ignore the 3–6% Soil Organic Matter (SOM) target required to prevent agricultural collapse. Time to make soil health the ultimate balance sheet item! 📊🌍 #SaveSoil #SOM #PolicyChange #EconomicSatire",
         "stat": "3–6% Soil Organic Matter (SOM) target",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 127,
@@ -29,6 +30,7 @@ DAYS_126_END = [
         "caption": "Blaming the clouds for water scarcity while treating our agricultural land like a concrete parking lot is peak human logic. 🌧️💧 Boosting your soil organic matter by just 1% turns an acre into a 20,000-gallon freshwater sponge. Let's fix the sponge! #WaterScarcity #SaveSoil #HumusSponge #EcoHumor",
         "stat": "1% SOM = 20,000 extra gallons/acre",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 128,
@@ -43,6 +45,7 @@ DAYS_126_END = [
         "caption": "Pouring more chemical fertilizers onto dead, depleted soil is like trying to jump-start a car with a flashlight battery. 🧪💀 If we don't revive the soil food web with organic matter, we're just paying more money to starve the earth. Time to break the chemical cycle! #ChemicalFarming #SaveSoil #AgriSatire #LivingSoil",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 129,
@@ -57,6 +60,7 @@ DAYS_126_END = [
         "caption": "We figured out how to grow massive volumes of food, but nutritional poverty is quietly hollowing us out from the inside. If the soil lacks a thriving organic microbiome, our crops are just growing empty calories. Demand real food grown in real soil! 🍔📉 #NutrientPoverty #SaveSoil #FoodSecurity #CartoonLogic",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 130,
@@ -71,6 +75,7 @@ DAYS_126_END = [
         "caption": "Think you can farm without the soil food web? The underground union is officially on strike! 🪱🪧 For millions of years, microbes and fungi supplied plant nutrients for free—until we plowed them to death and starved them of organic matter. Time to settle the contract and save the soil! #SoilFoodWeb #SaveSoil #EarthwormUnion #RegenerativeAg",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 131,
@@ -85,6 +90,7 @@ DAYS_126_END = [
         "caption": "Blaming the weather for water scarcity while treating our agricultural land like a concrete parking lot is peak human comedy. Science proves that boosting your Soil Organic Matter by just 1% can turn an acre of land into a 20,000-gallon freshwater reservoir. Let's fix the sponge! 💧🌍 #SaveSoil #WaterScarcity #SoilSponge #EcoHumor",
         "stat": "1% SOM = 20,000 extra gallons/acre",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 132,
@@ -99,6 +105,7 @@ DAYS_126_END = [
         "caption": "Why do major rivers run dry during summer months? Because the land and catchments around them have lost their vegetative cover and soil structure. When we plant trees along riverbeds and floodplains, their deep roots act like natural subterranean straws and sponges, recharging aquifers and keeping rivers flowing year-round. Roots on the banks, water in the river! 🌳🌊 #RiverRevitalization #SaveSoil #CauveryCalling #WaterSecurity",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 133,
@@ -113,6 +120,7 @@ DAYS_126_END = [
         "caption": "Movements like *Cauvery Calling* demonstrate that the ultimate fate of our rivers is completely tethered to the health of our soil. When farmers transition to tree-based agriculture, it revitalizes depleted soil carbon, recharges groundwater tables, and brings seasonal rivers back to perennial life. Root the trees, revive the rivers! 🌿🏞️ #CauveryCalling #RiverRestoration #Agroforestry #SaveSoilIndia",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 134,
@@ -127,6 +135,7 @@ DAYS_126_END = [
         "caption": "Conventional agricultural runoff contributes over 50% of the total pollution of freshwater bodies globally. When soil lacks organic matter, it loses its ability to filter pollutants, washing chemical effluents straight into our rivers. Healthy soil isn't just about food—it’s the planet's ultimate water filter! 🐟🧪 #WaterPollution #SaveSoil #CleanWater #AgriSatire",
         "stat": ">50% of global freshwater pollution from ag runoff",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 135,
@@ -141,6 +150,7 @@ DAYS_126_END = [
         "caption": "When soil organic matter is depleted, rainwater slides off the surface like grease on a pan, causing flash floods and soil erosion. But when soil is rich in humus, it acts as a massive underground filtration and storage system, feeding clean water back into our springs over months. Nature's plumbing at its finest! 🌧️🔍 #GroundwaterRecharge #SoilStructure #SaveSoil #HumusPower",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 136,
@@ -155,6 +165,7 @@ DAYS_126_END = [
         "caption": "Blaming poor monsoons for water scarcity while treating agricultural land like a concrete highway misses the entire point. When soil lacks organic matter, rain causes floods instead of filling aquifers. Build the soil sponge, and every drop stays where it belongs! 🌧️🌊 #SaveSoilIndia #MonsoonMagic #WaterSecurity #SoilSponge",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 137,
@@ -169,6 +180,7 @@ DAYS_126_END = [
         "caption": "Why do major rivers run dry during summer months? Because their catchments and riverbeds have lost their vegetative cover. Through movements like *Cauvery Calling*, planting trees along river banks creates a living subterranean sponge that recharges groundwater and sustains perennial river flow. Root the trees, revive the rivers! 🌳🏞️ #CauveryCalling #RiverRevitalization #SaveSoil #WaterCycle",
         "stat": "365-day perennial river flow",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 138,
@@ -183,6 +195,7 @@ DAYS_126_END = [
         "caption": "Pouring synthetic NPK fertilizers onto depleted soil without building organic matter is like feeding energy drinks to a starving person. Without a thriving soil food web and humus, crops can't even absorb those nutrients properly. Time to feed the soil, not just the plant! 🧪🌾 #ChemicalFarming #SaveSoilIndia #SoilFoodWeb #AgriSatire",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 139,
@@ -197,6 +210,7 @@ DAYS_126_END = [
         "caption": "Did you know that increasing Soil Organic Matter (SOM) by just 1% can boost an acre's water-holding capacity by up to 20,000 gallons? Soil isn't an inert dirt floor—it is the world’s most powerful freshwater reservoir. Let's unlock the underground tank! 💧📊 #WaterHoldingCapacity #SaveSoil #SoilScience #FutureOfFarming",
         "stat": "1% SOM = up to 20,000 gal/acre",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 140,
@@ -211,6 +225,7 @@ DAYS_126_END = [
         "caption": "Traditional Indian agricultural wisdom has always known how to work with nature—through crop rotations, legume integration, and sustainable land care. When we combine these deep-rooted practices with modern soil testing and organic matter targets (3–6%), we build an unstoppable safety net for Indian agriculture! 🇮🇳🌱 #SustainableAgriculture #TraditionalWisdom #SaveSoilIndia #RegenerativeAg",
         "stat": "3–6% organic matter target",
         "notes": "",
+        "status": "Posted",
     },
     # Days 141-150: Policy-Backed Data & Economics (sorted 141-150)
     {
@@ -226,6 +241,7 @@ DAYS_126_END = [
         "caption": "Policymakers often treat soil restoration like a charity cost instead of the best economic investment on the planet. Studies show that spending $2,494 per hectare to transition Asian farmlands unlocks $8,663 per hectare in economic and environmental value—a massive 350% return! Let's build policy that pays for itself. 💰🌱 #SaveSoil #AgriEconomics #PolicyChange #SmartInvestment",
         "stat": "$2,494/ha cost -> $8,663/ha benefit (350% ROI in Asia)",
         "notes": "Ordered after Days 146–150 in source doc; closely parallels Day 146.",
+        "status": "Posted",
     },
     {
         "day": 142,
@@ -240,6 +256,7 @@ DAYS_126_END = [
         "caption": "Dr. Rattan Lal’s classic studies noted that uncultivated lands held 10–15 g of SOC per kg of soil, whereas intensively plowed agricultural lands dropped drastically—with regional soil carbon tumbling to just 0.3–0.4%. Plowing, residue removal, and nutrient mining robbed the earth. Time to give the soil back its memory! 🌲🌾 #SoilHistory #SaveSoilIndia #DrRattanLal #SOC",
         "stat": "0.041 Pg C/yr forest accrual (1880–1981); 10–15g/kg uncultivated vs 5g/kg ag; 0.3–0.4% SOC",
         "notes": "Ordered after Days 146–150 in source doc; closely parallels Day 149.",
+        "status": "Posted",
     },
     {
         "day": 143,
@@ -254,6 +271,7 @@ DAYS_126_END = [
         "caption": "Did you know that agricultural water pollution contributes a staggering 56% of total global water body pollution, amounting to 1260 $km^3$ a year? When soil is rich in organic matter, soil biota naturally decompose excess chemicals and filter water before it hits our rivers. Healthy soil equals clean water! 🐟💧 #CleanWater #SaveSoil #WaterPollution #SoilFoodWeb",
         "stat": "56% of global water pollution (1,260 km³/yr) from ag runoff",
         "notes": "Ordered after Days 146–150 in source doc; closely parallels Day 150.",
+        "status": "Posted",
     },
     {
         "day": 144,
@@ -268,6 +286,7 @@ DAYS_126_END = [
         "caption": "Latin America’s massive adoption of no-till (NT) farming—covering over 54 million hectares in under three decades without direct government financial backing—proves an incredible truth: when farmers see the reality of soil erosion, they act voluntarily if given the right knowledge. Grassroots change moves fast! 🌎🚜 #NoTill #SaveSoil #LatinAmericaAgriculture #RegenerativeAg",
         "stat": ">54M hectares of no-till in <3 decades",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 145,
@@ -282,6 +301,7 @@ DAYS_126_END = [
         "caption": "Studies on soil degradation consistently show that crop yields from poor, eroded soils suffer a brutal reduction of 30% to 90%. We cannot farm our way out of poverty or food insecurity on depleted land. Investing in organic matter isn't just environmentalism—it's basic agricultural survival. 📉🌾 #CropYields #SaveSoil #FoodSecurity #SoilScience",
         "stat": "30% to 90% crop yield drop on degraded soils",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 146,
@@ -296,6 +316,7 @@ DAYS_126_END = [
         "caption": "Policymakers often treat soil restoration like a charity cost instead of the best economic investment on the planet. Studies show that spending $2,494 per hectare to transition Asian farmlands unlocks $8,663 per hectare in economic and environmental value—a massive 350% return! Let's build policy that pays for itself. 💰🌱 #SaveSoil #AgriEconomics #PolicyChange #SmartInvestment",
         "stat": "$2,494/ha cost -> $8,663/ha benefit (350% ROI)",
         "notes": "Source had [cite: 1] markers; parallels Day 141.",
+        "status": "Posted",
     },
     {
         "day": 147,
@@ -310,6 +331,7 @@ DAYS_126_END = [
         "caption": "Carbon markets have massive potential to reward farmers for sequestering carbon, but only if the pricing is fair, transparent, and just. Global policy standards state that middlemen and evaluators should never take more than a 10% commission fee. Let's keep the rewards in the hands of the people actually healing the land! 🌍📜 #CarbonCredits #SaveSoil #FairTrade #FarmerFirst",
         "stat": "Max 10% commission fee for middlemen/evaluators",
         "notes": "Source had [cite: 1] markers.",
+        "status": "Posted",
     },
     {
         "day": 148,
@@ -324,6 +346,7 @@ DAYS_126_END = [
         "caption": "Traditional Indian agricultural models like the **Pigeon Pea - Lac system** prove that you don't need a single-crop chemical factory to make a living. By integrating crop rotation, animal rearing, and natural insect hosting, Indian farmers create closed-loop resilience that enriches the soil and boosts rural income. Tradition is the original tech! 🇮🇳🪱 #TraditionalWisdom #SaveSoilIndia #IntegratedFarming #AgriCulture",
         "stat": "—",
         "notes": "Source had [cite: 1] markers.",
+        "status": "Posted",
     },
     {
         "day": 149,
@@ -338,6 +361,7 @@ DAYS_126_END = [
         "caption": "Dr. Rattan Lal’s classic studies noted that uncultivated lands in India held 10–15 g of SOC per kg of soil, whereas intensively plowed agricultural lands dropped to just 5 g SOC/kg—with regional soil carbon tumbling to a mere 0.3–0.4%. Plowing, residue removal, and nutrient mining robbed the earth. Time to give the soil back its memory! 🌲🌾 #SoilHistory #SaveSoilIndia #DrRattanLal #SOC",
         "stat": "0.041 Pg C/yr forest accrual; 10–15g/kg uncultivated vs 5g/kg ag; 0.3–0.4% SOC",
         "notes": "Source had [cite: 1] markers; parallels Day 142.",
+        "status": "Posted",
     },
     {
         "day": 150,
@@ -352,6 +376,7 @@ DAYS_126_END = [
         "caption": "Did you know that agricultural water pollution contributes a staggering 56% of total global water body pollution, amounting to 1260 $km^3$ a year? When soil is rich in organic matter, the soil biota naturally decompose excess chemicals and filter water before it hits our rivers. Healthy soil equals clean water! 🐟💧 #CleanWater #SaveSoil #WaterPollution #SoilFoodWeb",
         "stat": "56% of global water pollution (1,260 km³/yr)",
         "notes": "Source had [cite: 1] markers; parallels Day 143.",
+        "status": "Posted",
     },
     # Days 151-155: Waste-to-Soil & Urban Loops (Note: Days 156-160 absent in source)
     {
@@ -367,6 +392,7 @@ DAYS_126_END = [
         "caption": "Treating organic kitchen waste like worthless garbage is a massive systemic blind spot. When food scraps get mixed into landfills without oxygen, they rot and release potent methane gas instead of returning to the earth. Separate your greens, save our air, and feed the soil! 🗑️🔥 #WasteManagement #SaveSoil #MethaneReduction #UrbanSustainability",
         "stat": "~50% of municipal trash is organic matter",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 152,
@@ -381,6 +407,7 @@ DAYS_126_END = [
         "caption": "Your daily kitchen scraps aren't trash—they are raw ingredients for the soil food web. When we practice at-source waste segregation, organic matter can easily bypass toxic landfills and travel straight back to agricultural lands to rebuild vital humus. Let's close the loop! 🥕🌱 #KitchenScraps #RegenerativeAg #SaveSoil #ClosedLoop",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 153,
@@ -395,6 +422,7 @@ DAYS_126_END = [
         "caption": "Unmanaged organic waste in mixed landfills is a major driver of greenhouse gas emissions. By keeping organic waste out of dumps and turning it into rich compost, we stop landfill fires, eliminate toxic methane, and actively build soil organic matter. Simple choices change the atmosphere! 🪱💨 #ClimateAction #Composting #SaveSoil #EcoHumor",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 154,
@@ -409,6 +437,7 @@ DAYS_126_END = [
         "caption": "Municipal waste segregation in fast-growing urban centers is an absolute logistical nightmare when everything is dumped into one bag. When households take 30 seconds to separate wet and dry waste, health hazards drop, sorting plants become efficient, and organic waste can safely return to the soil. Be a waste superhero! 🦸‍♂️♻️ #WasteSegregation #UrbanHealth #SaveSoil #SustainableLiving",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 155,
@@ -423,6 +452,7 @@ DAYS_126_END = [
         "caption": "You don't need a sprawling farm to practice soil restoration. Urban apartment dwellers can engage in composting right at home, turning daily kitchen trimmings into dark, microbial gold. Every handful of compost is a vote for cleaner cities, healthier rivers, and living soil! 🏙️🌾 #UrbanComposting #SoilAlchemy #SaveSoil #GreenCities",
         "stat": "—",
         "notes": "Days 156–160 were skipped in the source markdown.",
+        "status": "Posted",
     },
     # Days 161-180: Global Policy, Carbon & Micro-Heroes
     {
@@ -438,6 +468,7 @@ DAYS_126_END = [
         "caption": "Environmental policymaking often gets bogged down in endless red tape while the foundation of terrestrial life—our soil—is ignored. True policy needs a single-pointed focus: bringing agricultural Soil Organic Matter back to a healthy 3–6%. Less paperwork, more living soil! 📜🌱 #SaveSoil #PolicyReform #SoilHealth #Bureaucracy",
         "stat": "3–6% Soil Organic Matter target",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 162,
@@ -452,6 +483,7 @@ DAYS_126_END = [
         "caption": "Carbon markets have massive potential to reward farmers for sequestering carbon, but only if the pricing is fair, transparent, and just. Global policy frameworks dictate that administrative fees and middleman commissions should never exceed 10%. Keep the rewards in the hands of the people healing the land! 🌍💰 #CarbonCredits #SaveSoil #FairTrade #FarmerFirst",
         "stat": "Max 10% administrative/middleman fee",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 163,
@@ -466,6 +498,7 @@ DAYS_126_END = [
         "caption": "Guesswork in farming belongs in the past. Just like a passport grants secure travel, a Soil Health Card gives farmers precise, science-backed insights to optimize nutrients, monitor biology, and build living soil. Informed growers mean an abundant nation! 🌾🛂 #SoilHealthCard #SaveSoilIndia #SmartFarming #AgriTech",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 164,
@@ -480,6 +513,7 @@ DAYS_126_END = [
         "caption": "Heavy reliance on synthetic fertilizers and intensive tilling has given global agriculture a massive chemical hangover. To restore productivity, we need to transition away from the chemical treadmill and revive the natural soil food web with organic matter. Detox the dirt! 🧪🌾 #ChemicalFarming #SaveSoil #LivingSoil #AgriSatire",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 165,
@@ -494,6 +528,7 @@ DAYS_126_END = [
         "caption": "Protecting soil health is the one common denominator that can bridge global divides, secure our food systems, and cool the planet. When 193 nations align their policies around a minimum 3–6% Soil Organic Matter target, we ensure a thriving future for generations to come. United we grow! 🌍🤝 #SaveSoil #GlobalMovement #SustainableFuture #OnePlanet",
         "stat": "193 nations; 3–6% SOM target",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 166,
@@ -508,6 +543,7 @@ DAYS_126_END = [
         "caption": "Beneath our feet lies an ancient, intricate communication network. Mycelial networks and fungi trade nutrients and chemical warning signals between plants across entire fields. When we plow indiscriminately, we shatter nature's internet. Keep the soil undisturbed and let the roots talk! 🍄🌐 #SoilFoodWeb #Mycelium #SaveSoil #LivingEarth",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 167,
@@ -522,6 +558,7 @@ DAYS_126_END = [
         "caption": "Sustainable agriculture doesn't always require massive machinery. Integrating small livestock, poultry, and micro-fauna into farm operations helps recycle nutrients, naturally weed fields, and enrich the soil food web without synthetic inputs. Small solutions create big changes! 🐔🪱 #MicroLivestock #RegenerativeAg #SaveSoil #EcoFarming",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 168,
@@ -536,6 +573,7 @@ DAYS_126_END = [
         "caption": "Water erosion can strip a slope bare in a single rainy season. In dryland and hilly regions, simple contour stone bunds trap runoff water and organic sediment, turning barren slopes into strips of productive life. Working with the natural topography changes everything! 🪨💧 #WaterHarvesting #DrylandRestoration #SaveSoil #ContourFarming",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 169,
@@ -550,6 +588,7 @@ DAYS_126_END = [
         "caption": 'Asking farmers to transition away from chemical-heavy practices without economic or advisory support sets them up for temporary yield dips and financial risk. Governments must establish robust training programs, advisory extensions ("soil doctors"), and financial buffers to make sustainable farming a secure choice. #SaveSoil #AgriculturalPolicy #FarmerSupport #SystemicAction',
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 170,
@@ -564,6 +603,7 @@ DAYS_126_END = [
         "caption": "This is the ultimate goal of the global movement. When we commit to raising agricultural Soil Organic Matter to a minimum of 3–6%, we lock away carbon, secure our freshwater reserves, reverse nutritional poverty, and guarantee a thriving future for generations to come. Let's make it happen—save soil! 🏆🌍 #SaveSoil #GlobalMovement #SoilOrganicMatter #ThrivingEarth",
         "stat": "3–6% Soil Organic Matter target",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 171,
@@ -578,6 +618,7 @@ DAYS_126_END = [
         "caption": "Global monitoring platforms show we are falling woefully short of eliminating world hunger by 2030. Throwing synthetic inputs at degraded land won't close the gap. True food security begins by restoring Soil Organic Matter to a minimum of 3–6% to boost crop resilience and yields. #WorldHunger #SaveSoil #FoodSecurity #AgriPolicy",
         "stat": "660M hungry projected by 2030 (FAO); 3–6% SOM target",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 172,
@@ -592,6 +633,7 @@ DAYS_126_END = [
         "caption": "According to recent FAO data, over half of the world's agricultural land is already degraded. If current trends continue unchecked, up to 90% of the Earth's land surface could face degradation by 2050. Protecting our topsoil isn't optional anymore—it's an emergency rescue mission. 📉🌍 #SoilDegradation #SaveSoil #FAO #EnvironmentalCrisis",
         "stat": "52% of ag land degraded (FAO); up to 90% by 2050",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 173,
@@ -606,6 +648,7 @@ DAYS_126_END = [
         "caption": "Across the Global South, millions face acute food insecurity driven by severe soil erosion, loss of organic matter, and compounding climate shocks. Sustainable soil management practices—like agroforestry and water harvesting—empower local farming communities to break the cycle of dependency and build long-term resilience. 🌾🤝 #FoodSecurity #GlobalSouth #SustainableAgriculture #EmpowerFarmers",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 174,
@@ -620,6 +663,7 @@ DAYS_126_END = [
         "caption": "The projection that 90% of the Earth's land surface could be degraded by 2050 is a terrifying reality check. Because 95% of our food comes from land, ignoring soil extinction is the ultimate blind spot. Time to look down and change course before the countdown hits zero! ⏳🌍 #SoilExtinction #WakeUpCall #SaveSoil #ActNow",
         "stat": "90% land degraded by 2050; 95% of food from land",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 175,
@@ -634,6 +678,7 @@ DAYS_126_END = [
         "caption": "While clean air and water have long enjoyed dedicated legal protections, soil has historically been treated as an inert commodity. Pioneering frameworks like the EU's proposed Soil Health Law are finally shifting the paradigm. Let's enshrine soil protection globally and secure a thriving future! 📜🌱 #SoilHealthLaw #SaveSoil #PolicyChange #SustainableFuture",
         "stat": "3–6% SOM legal target (EU Soil Health Law reference)",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 176,
@@ -648,6 +693,7 @@ DAYS_126_END = [
         "caption": "Recent studies from the International Symposium on Soil Organic Matter highlight Glomalin—a natural sticky protein secreted by mycorrhizal fungi that locks up over 27% of total global soil carbon (triple the amount found in humic acid!) and binds loose soil into erosion-resistant crumbs. Heavy tilling snaps these fungal networks, causing glomalin to crash by over 70%. Let's protect the underground glue! 🍄✨ #SaveSoil #Glomalin #SoilBiology #RegenerativeAg",
         "stat": "Glomalin locks >27% global soil carbon (3x humic acid); tilling crashes it >70%",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 177,
@@ -662,6 +708,7 @@ DAYS_126_END = [
         "caption": "Nature built its own self-sustaining fertilizer plants right into the roots of leguminous crops like beans, peas, and clover. Instead of buying costly synthetic nitrogen that leaches into water bodies and causes pollution, integrating legumes into crop rotations naturally enriches soil fertility and cuts down input costs. Let's let biology do the heavy lifting! 🌱🔄 #Legumes #NitrogenFixing #SaveSoil #SustainableAgriculture",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 178,
@@ -676,6 +723,7 @@ DAYS_126_END = [
         "caption": "Earthworms aren't just creepy-crawlies—they are master civil engineers! Their tunneling creates vital pores and air channels that allow heavy rainwater to infiltrate deep into groundwater aquifers instead of washing away topsoil in flash floods. When you see earthworms, you know your soil sponge is alive and well. 🪱💧 #Earthworms #SoilStructure #WaterSecurity #SaveSoil",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 179,
@@ -690,6 +738,7 @@ DAYS_126_END = [
         "caption": "While conventional farming treats soil like an inert dirt floor, it is actually a teeming ecosystem of billions of microorganisms working around the clock. Protecting the soil food web means your crops get a continuous, 24/7 supply of water and nutrients without the toxic hangover of chemical over-application. Support the night shift! 🍄🌙 #SoilFoodWeb #LivingSoil #SaveSoil #AgriHumor",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 180,
@@ -704,6 +753,7 @@ DAYS_126_END = [
         "caption": "Soil biological activity—measured through soil respiration rates—is one of the principal indicators of a thriving agricultural ecosystem. When soils are packed with organic matter (targeting a minimum of 3–6% SOM), microbes breathe, reproduce, and build resilient structures that fight climate change, secure water, and feed the world. Let's bring our soil back to life! 🌍🩺 #SoilRespiration #SaveSoil #SoilHealth #ThrivingEarth",
         "stat": "Minimum 3–6% SOM target",
         "notes": "",
+        "status": "Posted",
     },
     # Days 181-190: Untapped Science & Policy Narratives
     {
@@ -719,6 +769,7 @@ DAYS_126_END = [
         "caption": "Most of the living biomass on our planet is terrestrial, rooted in or supported by the soil beneath our feet. Yet we keep treating living earth like disposable dirt. Restoring Soil Organic Matter to the 3–6% target isn't a side quest—it's how we keep the whole pyramid standing. 🌍🌱 #SaveSoil #SoilHealth #Biodiversity #AgriSatire",
         "stat": "87% of Earth's living biomass is terrestrial; 3–6% SOM target",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 182,
@@ -733,6 +784,7 @@ DAYS_126_END = [
         "caption": "Floods in July, drought by March—often the problem isn't just the rain, it's a broken soil sponge. Increasing Soil Organic Matter by just 1% can help an acre hold up to 20,000 extra gallons of water. Build the sponge, hold the rain, and protect your harvest. 🌧️💧 #SaveSoil #WaterSecurity #SoilSponge #RegenerativeAg",
         "stat": "1% SOM = up to 20,000 extra gallons/acre",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 183,
@@ -747,6 +799,7 @@ DAYS_126_END = [
         "caption": "Bringing back Soil Organic Matter takes practical, last-mile action—combining digital soil monitoring, youth facilitation, and trusted community guidance with real on-the-ground farming. When science and local farmers team up, soil bounces back faster. 🌾📱 #SaveSoilIndia #SoilDoctors #SmartFarming #RuralYouth",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 184,
@@ -761,6 +814,7 @@ DAYS_126_END = [
         "caption": "Carbon markets can help reward farmers for putting organic matter back into the soil, but only if the rules are fair and transparent. Middlemen and evaluators shouldn't skim the lion's share—keep the value where the real work happens: with the land stewards. 💰🪱 #SaveSoil #CarbonCredits #FairTrade #SustainableFarming",
         "stat": "Max 10% middleman/evaluator fee",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 185,
@@ -775,6 +829,7 @@ DAYS_126_END = [
         "caption": "Rivers don't manufacture water out of thin air—they depend on healthy landscapes, tree cover, and porous soil to soak up rain and release it steadily through dry months. Initiatives like Cauvery Calling show how tree-based farming and soil care help revive our rivers. 🌳🌊 #CauveryCalling #RiverRevitalization #SaveSoilIndia #WaterCycle",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 186,
@@ -789,6 +844,7 @@ DAYS_126_END = [
         "caption": "Healthy plants don't just drink from the ground—they actively share energy-rich root exudates to feed soil microbes, which in turn unlock nutrients and protect the roots. When we strip organic matter and nuke the soil food web with harsh inputs, we break that natural trade. Feed the underground loop and aim for 3–6% Soil Organic Matter. 🌱🤝 #SaveSoil #SoilFoodWeb #RegenerativeAg #LivingSoil",
         "stat": "3–6% Soil Organic Matter target",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 187,
@@ -803,6 +859,7 @@ DAYS_126_END = [
         "caption": "Most of Earth's living biomass is terrestrial, yet soil life rarely makes headlines until yields drop or water runs dry. Losing Soil Organic Matter and exploiting land intensively drives massive biodiversity loss in tropical soils every year. Restoring SOM to 3–6% gives those unseen ecosystems room to breathe again. 🪲🌿 #SaveSoil #Biodiversity #SoilHealth #ConsciousPlanet",
         "stat": "~27,000 soil species lost yearly in tropics; 3–6% SOM target",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 188,
@@ -817,6 +874,7 @@ DAYS_126_END = [
         "caption": "Degraded soils don't fail in just one way—salinization, acidification, erosion, and compaction all chip away at fertility and water hold. Rebuilding Soil Organic Matter and using balanced, sustainable practices helps restore structure and resilience so farms can weather tough conditions. ⚖️🌾 #SaveSoilIndia #SoilCare #SustainableFarming #FarmResilience",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 189,
@@ -831,6 +889,7 @@ DAYS_126_END = [
         "caption": "Reviving degraded farmland isn't only a job for older generations—it's a huge opportunity for rural youth to pair digital soil monitoring and smart tools with practical, on-the-ground farming and local \"Soil Doctor\" guidance. When fresh energy meets real-world experience, the land responds. 📱🌱 #SaveSoilIndia #RuralYouth #SmartAgriculture #SoilDoctors",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 190,
@@ -845,6 +904,7 @@ DAYS_126_END = [
         "caption": "Lasting soil restoration takes more than good intentions; it takes smart policy that helps farmers through the transition, rewards real ecosystem gains like Soil Organic Matter, and builds systems that stay strong over time. When policy backs the ground beneath our feet, everyone benefits. 🏃‍♂️🌍 #SaveSoil #AgriculturalPolicy #RiverRevitalization #SustainableFuture",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 191,
@@ -859,6 +919,7 @@ DAYS_126_END = [
         "caption": "Soil isn't just where our food grows—it is a biological powerhouse linked to human health, nutrition, and even medicines derived from soil organisms. Treating living soil like disposable dirt puts our wider health and well-being at risk. Protect the ground beneath us and aim for 3–6% Soil Organic Matter. 💊🌱 #SaveSoil #SoilHealth #HumanHealth #LivingEarth",
         "stat": "3–6% Soil Organic Matter target",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 192,
@@ -873,6 +934,7 @@ DAYS_126_END = [
         "caption": "It takes nature hundreds of years to build a few inches of fertile topsoil, yet poor land management can strip it away in a fraction of the time. Rebuilding Soil Organic Matter and practicing sustainable land care is how we buy time—and build a secure future. ⏳🌾 #SaveSoil #Topsoil #SustainableFuture #ActNow",
         "stat": "Hundreds of years to form inches of topsoil",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 193,
@@ -887,6 +949,7 @@ DAYS_126_END = [
         "caption": "Naked soil exposed to blazing sun and heavy rain loses moisture fast, bakes hard, and sheds organic matter. Simple practices like mulching, cover cropping, and keeping roots in the ground protect the soil surface so water stays where crops need it most. ☀️👒 #SaveSoilIndia #Mulching #SoilCare #WaterRetention",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 194,
@@ -901,6 +964,7 @@ DAYS_126_END = [
         "caption": "Across the world, farming faces steep risks, tight margins, and fewer young people eager to take over the family plot. When we pair supportive policies, better soil health, and fair rewards for farmers, agriculture becomes a proud, viable livelihood once again. 🌾👨‍🌾 #SaveSoil #FutureOfFarming #SupportFarmers #RuralLivelihoods",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 195,
@@ -915,6 +979,7 @@ DAYS_126_END = [
         "caption": "Dryland and rainfed regions don't need fragile systems—they need resilient crops and water-holding soil working together. Pairing drought-hardy crops like millets with organic matter–rich soil helps Indian farms stay productive even when rainfall is unpredictable. 🌾🇮🇳 #SaveSoilIndia #Millets #ClimateResilience #SustainableAgriculture",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 196,
@@ -929,6 +994,7 @@ DAYS_126_END = [
         "caption": "When soil loses organic matter and structure, the real cost of food doesn't disappear—it shifts onto water use, farm stress, nutrient quality, and future yields. Rebuilding Soil Organic Matter toward 3–6% helps keep food production resilient without passing hidden costs down the line. 🧾🌾 #SaveSoil #FoodSystem #SoilHealth #SustainableFarming",
         "stat": "3–6% Soil Organic Matter target",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 197,
@@ -943,6 +1009,7 @@ DAYS_126_END = [
         "caption": "Shallow, bare soil dries out fast when heatwaves hit or rains turn erratic. Integrating perennial plants, cover crops, and tree-based systems helps build deeper root networks and richer organic matter—giving farms a stronger buffer in tough weather. 🌱🌳 #SaveSoil #RegenerativeAg #RootZone #WaterResilience",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 198,
@@ -957,6 +1024,7 @@ DAYS_126_END = [
         "caption": "Crops can only pass along the minerals and vitality present in the soil where they grow. Depleted soils and broken soil biology mean weaker nutrient density in our food. Restoring living soil and organic matter supports healthier harvests from the ground up. 🥗🌱 #SaveSoil #NutrientDensity #SoilFoodWeb #HealthyHarvest",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 199,
@@ -971,6 +1039,7 @@ DAYS_126_END = [
         "caption": "When soil lacks organic matter and structure, intense downpours run off fast—causing erosion and flooding—while dry spells hit harder. Boosting Soil Organic Matter (even a 1% lift helps hold thousands of gallons of water per acre) turns the ground into a better sponge. 🌧️💧 #SaveSoil #WaterRetention #SoilSponge #ClimateAdaptation",
         "stat": "1% SOM lift holds thousands of gallons of water/acre",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 200,
@@ -985,6 +1054,7 @@ DAYS_126_END = [
         "caption": "Countries plan budgets around roads, water grids, and energy—yet the living soil that supports food, water, and climate stability often gets treated as an afterthought. Putting soil health and the 3–6% SOM goal into real policy and farmer support is how we build lasting security. 📜🌍 #SaveSoil #SoilPolicy #SustainableFuture #LivingEarth",
         "stat": "3–6% SOM policy goal",
         "notes": "",
+        "status": "Posted",
     },
     # Bonus Viral 9:16 Production Reel Packages (appearing between Day 175 and Day 176 in source)
     {

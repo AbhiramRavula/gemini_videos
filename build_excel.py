@@ -13,6 +13,7 @@ sys.path.insert(0, BASE_DIR)
 from part1 import DAYS_1_60
 from part2 import DAYS_61_125
 from part3 import DAYS_126_END
+from part4 import DAYS_201_220
 
 OUTPUT_XLSX = os.path.join(BASE_DIR, "Save_Soil_Reel_Content_Plan.xlsx")
 OUTPUT_CSV = os.path.join(BASE_DIR, "Save_Soil_Reel_Content_Plan.csv")
@@ -227,7 +228,7 @@ def build_styles_xml() -> str:
 
 
 def main():
-    all_items = DAYS_1_60 + DAYS_61_125 + DAYS_126_END
+    all_items = DAYS_1_60 + DAYS_61_125 + DAYS_126_END + DAYS_201_220
 
     # Verify ordering: integer days sorted 1..200+, followed by Bonus entries
     numeric_items = [x for x in all_items if isinstance(x["day"], int)]
@@ -396,6 +397,7 @@ def main():
         "Global Policy, Carbon & Micro-Heroes (Days 161–180)": "Newspaper comics; red tape, carbon brokers, mycelium, glomalin (27%), 660M hunger, 52% & 90% 2050 stats",
         "Untapped Science & Policy Narratives (Days 181–190)": "Newspaper comics; 87% biomass, root exudates, 27,000 tropical species/yr, salt/acid seesaw, rural youth",
         "Untapped Soil, Food & Policy Angles (Days 191–200)": "Newspaper comics; soil medicine, topsoil clock, mulching, future farmers, millets, cheap food receipt, deep roots, mineral relay, flood/drought, soil budget",
+        "Global & Asia Policy Cartoon Reels (Days 201–220)": "9:16 2D animated editorial cartoons from Asia & Global Policy Drafts (salinity, N imbalance, Japan/Mongolia/China laws, 12 SDGs, EU/LAC/Africa/MENA/NA/Oceania)",
         "Bonus Production Reels (Viral 9:16 Packages)": "Complete multi-scene 9:16 8K AI prompts + Voiceover scripts (Bank Account & 1,000-yr Terra Preta Biochar)",
     }
 

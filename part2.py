@@ -15,6 +15,7 @@ DAYS_61_125 = [
         "caption": "Backyard gardens are nice, but the real battleground is the 60% of earth's land under agriculture. 🚜 If industrial farming keeps stripping organic matter out of the soil instead of building it up, we aren't producing food—we're mining the earth until it breaks. Time to shift scale! #SaveSoil #AgriPolicy #BigAgriculture #ComicSatire",
         "stat": "60% of habitable land under agriculture",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 62,
@@ -29,6 +30,7 @@ DAYS_61_125 = [
         "caption": "We figured out how to grow massive crops on chemically forced land, but we forgot one minor detail: actual nutrition. 🥕📉 If the soil doesn't have a rich food web and organic matter, plants are just growing in empty calories. Size isn't substance. #FoodSecurity #NutrientDeficiency #SaveSoil #CartoonLogic",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 63,
@@ -43,6 +45,7 @@ DAYS_61_125 = [
         "caption": "Pouring water onto depleted, organic-starved agricultural land is like trying to fill a bucket with a hole in the bottom. 💧🏜️ When 60% of our land lacks the humus to hold moisture, water scarcity becomes inevitable. Fix the soil sponge, and the water stays! #WaterScarcity #SaveSoil #AgriculturalCrisis #Satire",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 64,
@@ -57,6 +60,7 @@ DAYS_61_125 = [
         "caption": "Spending fortunes on sci-fi carbon capture while letting agricultural topsoil blow away in the wind is peak bureaucratic comedy. 💨🌍 Soil is naturally engineered to be a massive carbon sink—if we just let farmers rebuild organic matter. Stop looking up; look down. #ClimateCrisis #CarbonSink #SaveSoil #PoliticalSatire",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 65,
@@ -71,6 +75,7 @@ DAYS_61_125 = [
         "caption": "Individual habits are important for awareness, but we can't ignore the structural reality: 60% of land is governed by agricultural policy. 🚢💥 We need systemic changes that incentivize farmers to bring organic content back to 3–6%. Make soil health an election issue! #SaveSoil #PolicyChange #SystemicAction #ComicSatire",
         "stat": "60% of land governed by ag policy; 3–6% SOM target",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 66,
@@ -85,6 +90,7 @@ DAYS_61_125 = [
         "caption": "Throwing more chemical fertilizers at depleted farmland is like a doctor prescribing energy drinks to a patient with organ failure. 🧪📉 If we don't fix the organic matter in the 60% of land under agriculture, no amount of synthetic chemicals can stop the collapse. Time for a systemic shift! #SaveSoil #ChemicalFarming #SatireDaily #AgriReform",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 67,
@@ -99,6 +105,7 @@ DAYS_61_125 = [
         "caption": "Desertification isn't a distant science fiction plot—it's happening right now where our food is grown. 🏜️ When we strip the humus out of agricultural land, we are literally turning ancient breadbaskets into real estate for tumbleweed. Stop the degradation! #Desertification #SaveSoil #EarthCrisis #EditorialCartoon",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 68,
@@ -113,6 +120,7 @@ DAYS_61_125 = [
         "caption": "Governments will audit everything under the sun except the actual health of the soil that feeds their nations. 📊🔍 To prevent soil extinction, agricultural policy must incentivize farmers to hit that crucial 3–6% organic matter target. Make soil an election issue! #PolicyChange #SaveSoil #SoilHealth #EconomicSatire",
         "stat": "3–6% organic matter target",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 69,
@@ -127,6 +135,7 @@ DAYS_61_125 = [
         "caption": "Efficiency is great, but efficiency at the cost of destroying our topsoil is just a fast track to nowhere. 🚜💨 When 60% of the world's land is managed with heavy machinery that tears up the soil food web instead of protecting it, we're cutting off the branch we're sitting on. #IndustrialAgriculture #SaveSoil #SustainableFarming #CartoonLogic",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 70,
@@ -141,6 +150,7 @@ DAYS_61_125 = [
         "caption": "Imagine waking up to *this* headline. 📰🌍 This isn't just a dream—it's the ultimate goal of the Save Soil movement. When global policy matches the science, the other 60% of our land heals itself. Let's make it happen. #SaveSoil #GlobalPolicy #FutureHeadline #ActNow",
         "stat": "193 nations",
         "notes": "Listed in summary table as 'The Global Policy Wake-Up'.",
+        "status": "Posted",
     },
     {
         "day": 71,
@@ -155,6 +165,7 @@ DAYS_61_125 = [
         "caption": "Malnutrition isn't just about a lack of food; it's about nutritional poverty. When agricultural soil is stripped of its living food web and organic matter, plants grow fast but lose their mineral content. We aren't just filling stomachs—we're feeding a nutritional crisis. Time to restore the soil! #NutrientPoverty #SaveSoil #FoodSecurity #EditorialCartoon",
         "stat": "—",
         "notes": "Policy-backed insight from Soil Revitalization Global Policy Draft.",
+        "status": "Posted",
     },
     {
         "day": 72,
@@ -169,6 +180,7 @@ DAYS_61_125 = [
         "caption": "Discussing climate change without addressing agricultural land management is like trying to put out a house fire while ignoring the kitchen. Soil holds massive carbon potential, but only if we stop treating it like dirt. Look down, change the policy! #ClimateAction #SaveSoil #PoliticalCartoons #SystemicAction",
         "stat": "60% agricultural land focus",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 73,
@@ -183,6 +195,7 @@ DAYS_61_125 = [
         "caption": "Water scarcity isn't just about a lack of rain—it's about whether our agricultural land can actually hold it. When soil organic matter drops, the ground loses its capacity to act as a natural sponge. Fix the soil structure, solve water scarcity! #WaterScarcity #SaveSoil #Humus #EditorialCartoons",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 74,
@@ -197,6 +210,7 @@ DAYS_61_125 = [
         "caption": "Modern industrial farming has put farmers on a chemical treadmill. The more chemicals applied, the more the natural soil food web dies, requiring *even more* chemicals next season. It's time to break the cycle and transition to sustainable soil management. #ChemicalFarming #SaveSoil #AgriculturalReform #ComicSatire",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 75,
@@ -211,6 +225,7 @@ DAYS_61_125 = [
         "caption": "Guesswork in farming is costing us the earth. Initiatives like Soil Health Cards and customized science-backed farming are transforming how the other 60% of land is managed. Let's bring intelligence back to the roots! #SoilHealthCard #SaveSoil #ScientificFarming #FutureOfAgriculture",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     # Days 76-95: Positive & Uplifting Newspaper Comic
     {
@@ -226,6 +241,7 @@ DAYS_61_125 = [
         "caption": "When soil has enough organic matter, it transforms into a natural sponge that holds onto water like magic. 💧✨ Water scarcity isn't permanent when we help the earth heal itself. Let's build the humus! #SaveSoil #WaterSponge #PositiveEcology #HumusPower",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 77,
@@ -240,6 +256,7 @@ DAYS_61_125 = [
         "caption": "When farmers get the right tools and data to care for their land, everyone wins. 🌱 Supporting sustainable agricultural practices on the land we manage changes the whole future of food. Cheers to the farmers leading the shift! #SustainableAgriculture #SaveSoil #FutureOfFarming #SoilHealthCard",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 78,
@@ -254,6 +271,7 @@ DAYS_61_125 = [
         "caption": "Nature is incredibly resilient. When we stop depleting the soil and start feeding the soil food web, ecosystems recover faster than we ever imagined. 🌳💚 The green comeback is entirely possible! #RegenerativeAg #SaveSoil #NatureHeals #EcoOptimism",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 79,
@@ -268,6 +286,7 @@ DAYS_61_125 = [
         "caption": "Imagine what happens when countries unite around the ground beneath our feet. 🌍🤝 Protecting soil health is the one common denominator that can bridge global divides, secure our food systems, and cool the planet. United we grow! #GlobalMovement #SaveSoil #Unity #OnePlanet",
         "stat": "193 nations",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 80,
@@ -282,6 +301,7 @@ DAYS_61_125 = [
         "caption": "Real nutrition starts from the ground up. When our agricultural soils are rich in organic matter, our food comes packed with the vibrant vitamins and minerals our bodies need. 🥕🥗 Let’s choose real food and a thriving earth! #RealFood #NutrientDense #SaveSoil #HealthyLiving",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 81,
@@ -296,6 +316,7 @@ DAYS_61_125 = [
         "caption": "There is an entire, bustling orchestra working beneath our feet 24/7. 🎶🪱 When we protect the soil food web, microscopic life and earthworms build the rich humus that keeps every ecosystem thriving. Nature has the best musicians! #SoilFoodWeb #SaveSoil #LivingEarth #NatureHarmonies",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 82,
@@ -310,6 +331,7 @@ DAYS_61_125 = [
         "caption": "Revitalizing 60% of the world’s agricultural land isn’t a solo job—it’s a team effort. 🤝 When scientists, policymakers, farmers, and everyday citizens come together around the 3–6% organic matter goal, transformation happens fast. Let’s grow together! #SaveSoil #Teamwork #GlobalAgriculture #SustainableFuture",
         "stat": "60% ag land; 3–6% organic matter goal",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 83,
@@ -324,6 +346,7 @@ DAYS_61_125 = [
         "caption": "Water security starts in the dirt. 💧 When agricultural soil is rich in organic matter, it acts as a massive natural reservoir, holding onto water through dry spells. Let’s build the sponge and secure water for generations to come! #WaterSecurity #SaveSoil #HumusSponge #EcoSolutions",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 84,
@@ -338,6 +361,7 @@ DAYS_61_125 = [
         "caption": "Look at what happens when we focus on soil health: an explosion of natural colors, flavors, and true nutrition. 🍅✨ When agricultural practices prioritize organic matter, our food systems become an endless source of health and vitality. Eat fresh, save the soil! #AbundantHarvest #NutrientDense #SaveSoil #HealthyLiving",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 85,
@@ -352,6 +376,7 @@ DAYS_61_125 = [
         "caption": "Policy change doesn't have to be heavy—it can be the blueprint for a thriving future. 📜🌍 When nations adopt smart soil management frameworks, we ensure food security, clean water, and a cooler planet for everyone. Let’s make soil health a global priority! #GlobalPolicy #SaveSoil #SustainableDevelopment #FutureBlueprint",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 86,
@@ -366,6 +391,7 @@ DAYS_61_125 = [
         "caption": "Soil isn't just a place to grow things—it’s the planet’s most natural carbon balancing act. ☁️🌱 When we build organic matter back into our agricultural lands, we naturally draw carbon out of the atmosphere and store it safely where it belongs. Healing the earth is a breath of fresh air! #ClimateAction #SaveSoil #CarbonBalancing #HumusMagic",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 87,
@@ -380,6 +406,7 @@ DAYS_61_125 = [
         "caption": "A healthy farm is a living ecosystem! 🐝🪱 When we step away from harsh chemical inputs and embrace sustainable soil management, biodiversity bounces back instantly. Nature has built-in pest control and fertility—we just have to let it work. #Biodiversity #SaveSoil #RegenerativeAg #NatureWorks",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 88,
@@ -394,6 +421,7 @@ DAYS_61_125 = [
         "caption": "Sustainable agriculture is a global language. 🌍🤝 Across continents, farmers are leading the charge by adopting practices that restore soil organic matter. When those on the front lines of food production succeed, the whole world wins. Support our farmers! #GlobalFarmers #SaveSoil #AgricultureCommunity #SharedFuture",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 89,
@@ -408,6 +436,7 @@ DAYS_61_125 = [
         "caption": "Beneath our feet lies the ultimate supply chain. 🌿🔬 Healthy soil creates a thriving root network where microbes and plants trade nutrients seamlessly. When we feed the soil food web, plants get everything they need to grow robust and full of vitality. #SoilFoodWeb #RootNetwork #SaveSoil #LivingEarth",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 90,
@@ -422,6 +451,7 @@ DAYS_61_125 = [
         "caption": "This is the future we are working toward. 📜🌍 When we prioritize soil health and commit to restoring organic matter across our agricultural lands, we secure food, water, and climate stability for generations to come. Let’s keep the momentum going—save soil! #SaveSoil #SustainableFuture #GlobalMovement #HopeForEarth",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 91,
@@ -436,6 +466,7 @@ DAYS_61_125 = [
         "caption": "Just like people, every region has its own unique soil type requiring tailored care. When we respect soil diversity and apply regional sustainable management, every landscape comes alive. Diversity is our strength! 🌍🌱 #SoilDiversity #SustainableManagement #SaveSoil #GlobalEcology",
         "stat": "—",
         "notes": "Policy-inspired from Soil Revitalization Global Policy Draft.",
+        "status": "Posted",
     },
     {
         "day": 92,
@@ -450,6 +481,7 @@ DAYS_61_125 = [
         "caption": "The soil food web is nature’s most efficient nutritional exchange system. When we protect the biological life beneath our feet, microbes and fungi naturally nourish plants, bringing health straight to our plates. Let's feed the web! 🪱🍄 #SoilFoodWeb #LivingSoil #SaveSoil #NatureWorks",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 93,
@@ -464,6 +496,7 @@ DAYS_61_125 = [
         "caption": "History shows that food security and agricultural stability are the bedrock of peaceful societies. When land is fertile and abundance is shared, communities thrive in harmony. Healthy soil isn't just an environmental issue—it's a human bond. 🌾🤝 #FoodSecurity #PeacefulSociety #SaveSoil #CommunityStrength",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 94,
@@ -478,6 +511,7 @@ DAYS_61_125 = [
         "caption": "Sustainable Soil Management doesn't require complicated machinery; it requires working *with* nature. Simple, proven practices like maintaining organic matter and mulching can completely revitalize agricultural land. Let’s back sustainable farming! 🚜💚 #SustainableFarming #RegenerativeAg #SaveSoil #PositiveChange",
         "stat": "—",
         "notes": "Summary table theme: 'Sustainable Farming Heroes'.",
+        "status": "Posted",
     },
     {
         "day": 95,
@@ -492,6 +526,7 @@ DAYS_61_125 = [
         "caption": "Revitalizing the world's soil needs more than just hope—it needs a clear, actionable policy framework. With comprehensive global policy guidelines, we have the exact roadmap to restore our agricultural lands and secure our future. Let’s make it happen! 📜🌍 #GlobalPolicy #SaveSoil #FutureBlueprint #SustainableDevelopment",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     # Days 96-110: Global Traditional & Policy Solutions
     {
@@ -507,6 +542,7 @@ DAYS_61_125 = [
         "caption": "Long before modern agriculture, indigenous communities mastered the art of turning difficult land into hyper-fertile soil rich in organic matter and microbial life. By studying and adapting these ancient indigenous techniques, we can accelerate land recovery worldwide! 🌿✨ #IndigenousWisdom #TerraPreta #SaveSoil #AncientSolutions",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 97,
@@ -521,6 +557,7 @@ DAYS_61_125 = [
         "caption": "Water management starts right in the field! In places like the Ugandan highlands, smart traditional practices like percolation pits, stone lines, and native tree windbreaks are transforming how farms handle dry spells and heavy rains. Working with the landscape pays off! 💧🌳 #WaterWise #UgandaAgriculture #SaveSoil #EcoSolutions",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 98,
@@ -535,6 +572,7 @@ DAYS_61_125 = [
         "caption": "Innovation is born from necessity. In flood-prone regions like Bangladesh, floating bed agriculture allows communities to grow vibrant crops right on the water's surface. Adapting our farming methods to fit natural ecosystems ensures food security come what may! 🌊🌾 #FloatingFarms #BangladeshInnovation #SaveSoil #ResilientAg",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 99,
@@ -549,6 +587,7 @@ DAYS_61_125 = [
         "caption": "Why use chemicals when nature has built-in partners? Traditional rice-fish farming in regions like China creates a closed-loop ecosystem where fish naturally enrich the soil water and manage pests, resulting in a thriving, chemical-free harvest. Teamwork makes the dream work! 🐟🌾 #RiceFishFarming #SustainableAg #SaveSoil #NaturalHarmony",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 100,
@@ -563,6 +602,7 @@ DAYS_61_125 = [
         "caption": 'Real change happens at the grassroots level. By training local farmers to become "soil doctors," communities get direct, trusted guidance on how to restore their land and boost organic matter. Empowering the local grower means securing the global plate! 👩‍🌾👨‍🌾 #SoilDoctors #GrassrootsAction #SaveSoil #FutureOfFarming',
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 101,
@@ -577,6 +617,7 @@ DAYS_61_125 = [
         "caption": "When we reward farmers for building soil organic carbon, sustainability becomes a win-win. 💰🌱 Streamlining carbon credit markets ensures that those healing our agricultural lands are fairly compensated. Let's make caring for the earth economically rewarding! #CarbonCredits #SaveSoil #SustainableFarming #GreenEconomy",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 102,
@@ -591,6 +632,7 @@ DAYS_61_125 = [
         "caption": "Soil hates being naked! 🧥🌾 Planting cover crops during off-seasons protects agricultural land from erosion, keeps microbial life active, and naturally fixes nutrients. It’s like giving your farm a warm, living blanket through the winter months. #CoverCrops #RegenerativeAg #SaveSoil #FarmLife",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 103,
@@ -605,6 +647,7 @@ DAYS_61_125 = [
         "caption": "Transitioning to sustainable soil management shouldn't be a financial burden. By setting up community equipment lending programs for groups of farmers, we make tools like no-till drills and cover crop seeders accessible to everyone. Teamwork builds resilient agriculture! 🚜🤝 #CommunityFarming #SaveSoil #AgriculturalSupport #SharedResources",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 104,
@@ -619,6 +662,7 @@ DAYS_61_125 = [
         "caption": "Farms don't have to be isolated concrete boxes—they can be part of a thriving ecosystem. 🐝🌳 Integrating native hedgerows, grass strips, and border habitats around agricultural lands brings back beneficial insects and wildlife that naturally protect crops. Biodiversity is our best ally! #Biodiversity #SaveSoil #EcoFarming #NatureHarmony",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 105,
@@ -633,6 +677,7 @@ DAYS_61_125 = [
         "caption": "This is what happens when policy, science, and community unite around our most precious resource. 🌾🌍 Restoring our agricultural soils to a minimum of 3-6% organic matter secures our food, cleans our water, and cools our planet. Let's keep the movement growing—save soil! #SaveSoil #GlobalMovement #SustainableFuture #ThrivingEarth",
         "stat": "Minimum 3–6% organic matter target",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 106,
@@ -647,6 +692,7 @@ DAYS_61_125 = [
         "caption": "Some trees have figured out the ultimate partnership with agriculture! 🌱 Species like *Faidherbia albida* drop their nutrient-rich leaves during the farming season, naturally fertilizing the soil and shading crops when they need it most. Integrating trees into farmlands is a game-changer for African agriculture. #Agroforestry #Faidherbia #SaveSoil #RegenerativeAg",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 107,
@@ -661,6 +707,7 @@ DAYS_61_125 = [
         "caption": "You don't always need high-tech machinery to heal degraded land. In dryland regions, simple contour stone bunds trap runoff water and organic matter, allowing ancient, barren earth to burst back into productive life. Small actions create massive recoveries! 🪨💧 #DrylandRestoration #StoneBunds #SaveSoil #FarmerInnovations",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 108,
@@ -675,6 +722,7 @@ DAYS_61_125 = [
         "caption": "Heavy rains can wash away topsoil in an instant—unless you give the land a multi-layered canopy shield. 🌳🌧️ By planting multi-strata vegetation, farmers protect the soil surface from erosion while building rich, organic matter underneath. Layer up for a healthier earth! #MultiStrata #SoilProtection #SaveSoil #SustainableFarming",
         "stat": "—",
         "notes": "Summary table lists 'The Living Root Bridge (Agro-Inventions)'.",
+        "status": "Posted",
     },
     {
         "day": 109,
@@ -689,6 +737,7 @@ DAYS_61_125 = [
         "caption": "Why choose between livestock and crops when you can have both without disturbing the ground? 🌱 Livestock integration and pasture cropping allow farmers to grow grains directly into living perennial pastures, keeping roots active and carbon locked safely in the earth. Innovation at its finest! #PastureCropping #NoTill #SaveSoil #AgriTech",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 110,
@@ -703,6 +752,7 @@ DAYS_61_125 = [
         "caption": "True agricultural resilience starts with seed diversity and living soil. 🌾 By preserving and planting indigenous, locally adapted seed varieties alongside sustainable soil management, communities secure their food future from the roots up. Plant diversity brings planet prosperity! #SeedDiversity #SaveSoil #CommunityStrength #SustainableFuture",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     # Days 111-115: River Revitalization & Water Storage
     {
@@ -718,6 +768,7 @@ DAYS_61_125 = [
         "caption": "Water scarcity isn't just about how much it rains—it’s about whether our soil can hold it. Science proves that increasing Soil Organic Matter by just 1% can boost an acre's water-holding capacity by up to 20,000 gallons! Healthy soil is the world’s greatest freshwater reservoir. 💧🌍 #SaveSoil #WaterScarcity #SoilSponge #FreshwaterSecurity",
         "stat": "1% SOM increase = up to 20,000 gallons/acre water stored",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 112,
@@ -732,6 +783,7 @@ DAYS_61_125 = [
         "caption": "Why do rivers run dry during summer? Because the land around them has lost its vegetative cover and soil structure. By planting trees and building organic matter along river beds and catchments, we create a living sponge that recharges groundwater aquifers and keeps rivers flowing year-round. 🌳🌊 #RiverRevitalization #CauveryCalling #TreeBasedAgriculture #SaveSoil",
         "stat": "365-day perennial river flow via catchment trees",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 113,
@@ -746,6 +798,7 @@ DAYS_61_125 = [
         "caption": "Movements like *Cauvery Calling* prove that the fate of our rivers is tied directly to the soil. When farmers transition to tree-based agriculture (agroforestry), it revitalizes depleted soil, recharges groundwater tables, and brings seasonal rivers back to perennial life. Root the trees, revive the rivers! 🌿🏞️ #CauveryCalling #RiverRestoration #Agroforestry #SaveSoil",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 114,
@@ -760,6 +813,7 @@ DAYS_61_125 = [
         "caption": "When soil organic matter is low, rainwater runs off the surface, causing floods and carrying away topsoil. When soil is healthy and porous, it acts as an underground filtration and storage system, feeding clean water back into our aquifers and springs over months and years. Nature's plumbing at its finest! 🌧️🔍 #GroundwaterRecharge #SoilStructure #SaveSoil #WaterCycle",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 115,
@@ -774,6 +828,7 @@ DAYS_61_125 = [
         "caption": "Everything is connected: healthy soil builds the ultimate water sponge, which sustains our river systems, which guarantees food security and peace for humanity. Let’s make soil health and river revitalization a global priority. Together, we can change the future! 🌍💙 #SaveSoil #RiverRevitalization #SustainableFuture #GlobalMovement",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     # Days 116-125: India-Specific Agriculture & Policy
     {
@@ -789,6 +844,7 @@ DAYS_61_125 = [
         "caption": "India's iconic rice-wheat systems have fed millions, but decades of intensive cropping have taken a toll on our soil carbon. By integrating residue management and green manuring into our crop rotations, we can protect our soil structure and secure future yields! 🌾🚜 #RiceWheatSystem #SaveSoilIndia #SustainableAgriculture #SoilHealth",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 117,
@@ -803,6 +859,7 @@ DAYS_61_125 = [
         "caption": "Long before chemical fertilizers, traditional Indian agriculture thrived on ecological intelligence. Practices like using *Panchagavya* and natural organic inputs nurture the soil biome without toxic residue. Blending ancient wisdom with modern science is our roadmap to a thriving earth! 🌱✨ #VedicAgriculture #Panchagavya #TraditionalWisdom #SaveSoil",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 118,
@@ -817,6 +874,7 @@ DAYS_61_125 = [
         "caption": "The health of our rivers depends entirely on the soil in their catchments. Through initiatives like *Cauvery Calling*, farmers are shifting to tree-based agriculture, transforming dry lands into lush green belts that recharge groundwater and revive perennial river flow. Root the trees, bring back the rivers! 🌳💧 #CauveryCalling #RiverRevitalization #Agroforestry #SaveSoilIndia",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 119,
@@ -831,6 +889,7 @@ DAYS_61_125 = [
         "caption": "Studies show that agricultural soil organic carbon in parts of India has dwindled down to a mere 0.3-0.4%. But we have the power to turn this around! By boosting organic matter back to the 3-6% target, we unlock water retention, stop erosion, and future-proof our harvests. #SoilOrganicCarbon #SaveSoil #FutureOfFarming #SoilRevitalization",
         "stat": "India agricultural SOC dwindled to 0.3–0.4% vs. 3–6% target",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 120,
@@ -845,6 +904,7 @@ DAYS_61_125 = [
         "caption": "Guesswork in farming belongs in the past. With initiatives like Soil Health Cards and grassroots extension networks, Indian farmers are getting precise, science-backed insights to optimize nutrients and build living soil. Informed farmers mean an abundant nation! 🇮🇳🌾 #SoilHealthCard #AgriTech #SaveSoilIndia #SmartFarming",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 121,
@@ -859,6 +919,7 @@ DAYS_61_125 = [
         "caption": "Real policy support makes sustainability a reality! 🇮🇳🌱 In India, the central budget introduced key incentives to help farmers bring land under shade through agroforestry, grow more legume species, and adopt natural farming practices. When policy matches purpose, our soil wins! #SaveSoilIndia #Agroforestry #Budget2022 #SustainableFarming",
         "stat": "2022 Indian Central Budget agroforestry & natural farming incentives",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 122,
@@ -873,6 +934,7 @@ DAYS_61_125 = [
         "caption": "Traditional Indian agriculture holds some of the most ingenious ecological solutions. 🌿🪱 Under specialized sustainable soil management practices like the pigeon pea-lac system, farmers integrate multi-use crops and insect care to enrich the land while boosting rural livelihoods. Tradition meets innovation! #TraditionalWisdom #SaveSoil #PigeonPeaLac #AgriCulture",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 123,
@@ -887,6 +949,7 @@ DAYS_61_125 = [
         "caption": "Some plants are absolute superheroes for the earth. 🌳✨ In subtropical India, Moringa cultivation serves as an incredible sustainable soil management practice that thrives in local conditions, stabilizes the ground with deep roots, and provides unmatched nutritional benefits. Nature's multi-vitamin tree! #Moringa #SoilHealth #SaveSoilIndia #NutrientDense",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 124,
@@ -901,6 +964,7 @@ DAYS_61_125 = [
         "caption": "True sustainability means zero waste and total synergy. 🔄🐄 Through Integrated Farming Systems (IFS) implemented across Indian feedlands and farmlands, crop production and animal rearing join forces to recycle organic matter and build long-term soil fertility. Cooperation is key to an abundant harvest! #IntegratedFarming #SustainableAgriculture #SaveSoil #CircularEconomy",
         "stat": "—",
         "notes": "",
+        "status": "Posted",
     },
     {
         "day": 125,
@@ -915,5 +979,6 @@ DAYS_61_125 = [
         "caption": "Historical intensive practices and residue removal caused agricultural Soil Organic Carbon (SOC) in India to dwindle to a mere 0.3–0.4%. But we have an incredible opportunity to reverse this trend! By committing to sustainable soil management and raising organic matter to the 3–6% goal, we can restore our land's productivity and secure India's agricultural future. Let's build the soil safety net! 🇮🇳🌍 #SaveSoilIndia #SoilOrganicCarbon #FutureOfFarming #SoilRevitalization",
         "stat": "0.3–0.4% SOC baseline in India vs. 3–6% target",
         "notes": "",
+        "status": "Posted",
     },
 ]

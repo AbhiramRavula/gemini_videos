@@ -1,0 +1,14 @@
+# Secrets & local environment
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Generated videos & staging artifacts
+outputs/
+*.tmp
+
+# Generated PDF digest cache
+scripts/pdf_digest.json
