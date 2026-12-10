@@ -13,6 +13,8 @@ if BASE_DIR not in sys.path:
 OUTPUTS_DIR = os.path.join(BASE_DIR, "outputs")
 RAW_VIDEO_DIR = os.path.join(OUTPUTS_DIR, "raw")
 READY_DIR = os.path.join(OUTPUTS_DIR, "ready_to_post")
+RESULT_VIDEOS_DIR = os.path.join(BASE_DIR, "result_videos")
+FINGERPRINTS_PATH = os.path.join(RESULT_VIDEOS_DIR, "video_fingerprints.json")
 PUBLISHED_LOG_PATH = os.path.join(OUTPUTS_DIR, "published_log.json")
 
 

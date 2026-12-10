@@ -14,7 +14,7 @@ DAYS_201_220 = [
         "caption": "Across Central and West Asia, salinization is quietly turning fertile farmland white and barren—affecting 41% of Kazakhstan (111.5M ha), 46.5% of Uzbekistan, and 28.7% of Turkmenistan. Rebuilding Soil Organic Matter toward 3–6%, improving drainage, and keeping soil covered helps flush excess salts and restore living harvests. 🧂🌱 #SaveSoil #CentralAsia #SoilSalinity #LandRestoration #SustainableFarming",
         "stat": "Salt-affected soils: 41% Kazakhstan (111.5M ha), 46.5% Uzbekistan, 28.7% Turkmenistan",
         "notes": "YT Title: Why Nearly Half of Central Asia's Soil Is Turning Salty 🧂🌱 #Shorts | X Post: 41% of Kazakhstan & 46.5% of Uzbekistan face salt-affected soils. Rebuilding 3–6% Soil Organic Matter restores structure, drainage & living harvests. #SaveSoil #SoilHealth",
-        "status": "Script Ready",
+        "status": "Video Generated",
     },
     {
         "day": 202,
@@ -29,7 +29,7 @@ DAYS_201_220 = [
         "caption": "Asia shows both extremes of nutrient imbalance: booming economies like China (up to 505 kg/ha N, 76% chemical) and India (67% chemical) overload soils with synthetic nitrogen, while least-developed regions average 59 kg/ha from manure and bio-fixation. Balancing natural organic matter (3–6% SOM) with scientific, judicious inputs raises Nitrogen Use Efficiency and protects waterways. ⚖️🌿 #SaveSoil #NutrientBalance #SoilBiology #AsiaAgriculture",
         "stat": "China: 505 kg/ha N (76% chemical) vs. Laos: 59 kg/ha; India: 67% chemical N",
         "notes": "YT Title: 505 kg vs 59 kg: Asia's Wild Nitrogen Imbalance Explained ⚖️🌱 #Shorts | X Post: From 505 kg/ha chemical-heavy nitrogen in China to 59 kg/ha natural inputs in Laos, Asia's soils need balance. 3–6% SOM boosts nutrient efficiency naturally. #SaveSoil",
-        "status": "Script Ready",
+        "status": "Video Generated",
     },
     {
         "day": 203,
@@ -44,7 +44,7 @@ DAYS_201_220 = [
         "caption": "Intensive pesticide and fertilizer overuse across parts of Asia—documented in countries like Indonesia—leaves heavy metals and organic pollutants accumulating in topsoil. Worse, contaminants react in irrigation water and biomagnify as plants absorb them into our food. Enforcing strict contaminant limits and restoring living 3–6% SOM soil protects both farms and families. 🍚🛡️ #SaveSoil #CleanFood #StopSoilPollution #SoilHealth",
         "stat": "Heavy metals & pesticide biomagnification across intensive Asian croplands (e.g., Indonesia)",
         "notes": "YT Title: How Soil Pollution Sneaks Onto Your Dinner Plate 🍚⚠️ #Shorts | X Post: Polluted irrigation + pesticide overuse causes heavy metals to biomagnify from soil into crops. Clean soil limits + 3–6% SOM protect the food chain. #SaveSoil #HealthyFood",
-        "status": "Script Ready",
+        "status": "Video Generated",
     },
     {
         "day": 204,

@@ -17,7 +17,7 @@ Update this file at the end of every work session so no context or progress is l
   - [`Save_Soil_Reel_Content_Plan.xlsx`](Save_Soil_Reel_Content_Plan.xlsx) (`107,498` bytes, 3 sheets: `Content Calendar`, `Overview & Gaps`, `System Prompt & Tips`; `Day`, `Prompt`, `Caption` in Columns A–C)
   - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`254,968` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
   - [`Save_Soil_Reel_Content_Plan.md`](Save_Soil_Reel_Content_Plan.md) (`574,588` bytes, Markdown mirror with overview tables, full 15-column `Content Calendar` table with `Day`, `Prompt`, `Caption` first, and raw copy-paste cards)
-- **Production Status (Reels Filmed/Generated/Posted):** `195 / 217` marked `Posted` (`Days 1–155` & `161–200`), `20 / 217` `Script Ready` (`Days 201–220`), `2 / 217` `Not Started` (`Bonus 1–2`).
+- **Production Status (Reels Filmed/Generated/Posted):** `195 / 217` marked `Posted` (`Days 1–155` & `161–200`), `3 / 217` `Video Generated` (`Days 201–203` in `result_videos/`), `17 / 217` `Script Ready` (`Days 204–220`), `2 / 217` `Not Started` (`Bonus 1–2`).
 
 ---
 
@@ -43,7 +43,7 @@ Update this file at the end of every work session so no context or progress is l
 | Global Policy, Carbon & Micro-Heroes (Days 161–180) | 20 | `part3.py` | Yes | Posted |
 | Untapped Science & Policy Narratives (Days 181–190) | 10 | `part3.py` | Yes | Posted |
 | Untapped Soil, Food & Policy Angles (Days 191–200) | 10 | `part3.py` | Yes | Posted |
-| Global & Asia Policy Cartoon Reels (Days 201–220) | 20 | `part4.py` | Yes | Script Ready |
+| Global & Asia Policy Cartoon Reels (Days 201–220) | 20 | `part4.py` | Yes | 3 Generated (`201–203`), 17 Script Ready (`204–220`) |
 | Bonus Production Reels (Viral 9:16 Packages) | 2 | `part3.py` | Yes | Not Started |
 
 ---
@@ -55,11 +55,20 @@ Update this file at the end of every work session so no context or progress is l
 - [x] **Export Human- & Agent-Readable CSV and Markdown Mirrors:** Updated `build_excel.py` to generate `Save_Soil_Reel_Content_Plan.csv` and `Save_Soil_Reel_Content_Plan.md` alongside the `.xlsx`.
 - [ ] **Align Source Filename Reference (Optional Cleanup):** `build_excel.py` mentions `Save Soil Reel Content Plan.md`, while the workspace file is named `Save Soil Reel Content Plan - Copy.md`.
 - [x] **Automate 9:16 Video Generation & Staging Pipeline:** Built `scripts/extract_pdf_facts.py`, `scripts/config.py`, `scripts/generate_reels.py` (Veo 9:16 + `ffmpeg` overlay burn-in), and `scripts/publish_instagram.py` (bundle validator + Instagram Graph API publisher).
-- [ ] **Run Live Video Generation (`Days 201–220`):** Copy `.env.example` to `.env`, add `GEMINI_API_KEY`, and run `python scripts/generate_reels.py --days 201` for the first live 9:16 Veo smoke test.
+- [ ] **Generate Remaining Reels (`Days 204–220`):** Gemini Plus video quota resets **Dec 10 at 1:15 PM IST** (~3 videos per reset window; weekly limit at 8%, resets Dec 16 11:15 AM). Run in batches of 3 per fresh Gemini chat (`204–206`, `207–209`, etc.) and process via `scripts/generate_reels.py --from-raw`.
 
 ---
 
 ## 4. Session Log
+
+### 2026-12-10 (Session 6) — Generated & Verified Days 201–203 via Gemini Chat Browser Pipeline
+- **Summary:** Ran Batch 1 in Gemini Chat (`https://gemini.google.com/app/f7025855f75bfecc`, Plus plan) and downloaded 3 animated 9:16 cartoon reels (`Days 201–203`) before hitting the 3-video window limit on Day 204 (`Resets Dec 10 at 1:15 PM IST`; weekly usage `8%`, resets Dec 16 at 11:15 AM). Added `check_video_quality()`, SHA-256 + 4-frame dHash duplicate detection (`result_videos/video_fingerprints.json`), and `--from-raw` processing into `result_videos/`.
+- **Files Produced / Updated:**
+  - `result_videos/day_201.mp4`, `result_videos/day_202.mp4`, `result_videos/day_203.mp4` — Verified `1080x1920` H.264/AAC final reels with safe-zone `On-Screen Text Overlay` (raw Chrome downloads archived in `result_videos/raw/`).
+  - `outputs/ready_to_post/day_201`..`day_203` — Staged platform captions (`caption_instagram.txt`, `caption_youtube_shorts.txt`, `caption_x.txt`) and `metadata.json`.
+  - `part4.py`, `Save_Soil_Reel_Content_Plan.xlsx`, `.csv`, `.md`, `PROGRESS.md` — Synced `Days 201–203` status to `"Video Generated"`.
+- **Verification:** Quality & uniqueness checks passed for all 3 (`motion_mad`: `65.38`, `65.54`, `38.85`; `0` duplicates), and `build_excel.py` exported `217` items (`218` rows).
+- **Next Steps:** Resume at **1:15 PM IST** (fresh Gemini chat for **Days 204–206**).
 
 ### 2026-12-09 (Session 5) — Added Days 201–220 From Policy PDFs & Built 9:16 Automation Pipeline
 - **Summary:** Indexed both PDFs in `Source_documents/` (`Asia - Soil Revitalization Global Policy Draft.pdf` and `Soil Revitalization Global Policy Draft.pdf`), marked existing reference entries (`Days 1–155` and `161–200`) as `"Posted"`, authored 20 non-repeating 9:16 animated editorial cartoon reels (`Days 201–220`) in `part4.py` (with IG, YouTube Shorts, and X copies), and built the automated Veo + `ffmpeg` + Instagram Graph API pipeline in `scripts/`.

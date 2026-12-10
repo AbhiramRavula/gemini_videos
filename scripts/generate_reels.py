@@ -1,6 +1,7 @@
 """Automated 9:16 Save Soil Cartoon Reel Generator (Google GenAI Veo + ffmpeg safe-zone overlay)."""
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -17,8 +18,10 @@ if BASE_DIR not in sys.path:
 
 from build_excel import extract_hashtags, extract_text_overlay
 from scripts.config import (
+    FINGERPRINTS_PATH,
     RAW_VIDEO_DIR,
     READY_DIR,
+    RESULT_VIDEOS_DIR,
     get_settings,
     load_all_items,
     parse_day_selection,
@@ -72,7 +75,7 @@ def _escape_ffmpeg_filter_path(path: str) -> str:
 
 
 def create_synthetic_test_clip(raw_path: str, duration: int = 4) -> None:
-    """Generate a synthetic 1080x1920 9:16 clip with audio via ffmpeg for offline dry-run checks."""
+    """Generate a synthetic 1080x1920 9:16 animated clip with audio via ffmpeg for offline dry-run checks."""
     os.makedirs(os.path.dirname(raw_path), exist_ok=True)
     cmd = [
         "ffmpeg",
@@ -80,7 +83,7 @@ def create_synthetic_test_clip(raw_path: str, duration: int = 4) -> None:
         "-f",
         "lavfi",
         "-i",
-        f"color=c=#F4EBD9:s=1080x1920:r=30:d={duration}",
+        f"testsrc2=size=1080x1920:rate=30:duration={duration}",
         "-f",
         "lavfi",
         "-i",
@@ -96,7 +99,7 @@ def create_synthetic_test_clip(raw_path: str, duration: int = 4) -> None:
     ]
     res = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
     if res.returncode != 0:
-        raise RuntimeError(f"ffmpeg postprocess failed ({res.returncode}):\n{res.stderr}")
+        raise RuntimeError(f"Synthetic test clip failed ({res.returncode}):\n{res.stderr}")
 
 
 def list_ai_studio_models(api_key: str) -> list[dict]:
@@ -383,13 +386,167 @@ def stage_ready_bundle(item: dict, final_path: str, bundle_dir: str, overlay_tex
         json.dump(meta, f, indent=2, ensure_ascii=False)
 
 
+def _sample_frame_luma_vectors(video_path: str, duration: float, fractions: tuple[float, ...] = (0.15, 0.4, 0.65, 0.85)) -> list[bytes]:
+    """Sample 9x8 grayscale frames at relative timestamps for motion & perceptual dHash checks."""
+    frames: list[bytes] = []
+    for frac in fractions:
+        ts = max(0.0, min(duration - 0.1, duration * frac))
+        cmd = [
+            "ffmpeg",
+            "-ss",
+            f"{ts:.2f}",
+            "-i",
+            video_path,
+            "-frames:v",
+            "1",
+            "-vf",
+            "scale=9:8,format=gray",
+            "-f",
+            "rawvideo",
+            "-",
+        ]
+        res = subprocess.run(cmd, capture_output=True)
+        if res.returncode == 0 and len(res.stdout) >= 72:
+            frames.append(res.stdout[:72])
+    return frames
+
+
+def _dhash_64(gray_9x8: bytes) -> int:
+    bits = 0
+    for row in range(8):
+        base = row * 9
+        for col in range(8):
+            if gray_9x8[base + col] > gray_9x8[base + col + 1]:
+                bits |= 1 << (row * 8 + col)
+    return bits
+
+
+def check_video_quality(video_path: str) -> dict:
+    """Verify file integrity, duration, dimensions, exposure, and non-static animation motion."""
+    if not os.path.exists(video_path):
+        raise FileNotFoundError(f"Video not found: {video_path}")
+    size_bytes = os.path.getsize(video_path)
+    if size_bytes < 50_000:
+        raise ValueError(f"Video file too small ({size_bytes} bytes) — likely corrupt or truncated: {video_path}")
+
+    probe_cmd = [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_entries",
+        "stream=codec_type,codec_name,width,height,duration",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "json",
+        video_path,
+    ]
+    res = subprocess.run(probe_cmd, check=True, capture_output=True, text=True)
+    info = json.loads(res.stdout)
+    streams = info.get("streams", [])
+    v_streams = [s for s in streams if s.get("codec_type") == "video"]
+    if not v_streams:
+        raise ValueError(f"No video stream found in {video_path}")
+
+    vs = v_streams[0]
+    width = int(vs.get("width") or 0)
+    height = int(vs.get("height") or 0)
+    duration = float(vs.get("duration") or info.get("format", {}).get("duration") or 0.0)
+
+    if duration < 2.5:
+        raise ValueError(f"Video duration too short ({duration:.2f}s < 2.5s): {video_path}")
+    if width < 480 or height < 480:
+        raise ValueError(f"Video resolution too low ({width}x{height}): {video_path}")
+
+    frames = _sample_frame_luma_vectors(video_path, duration)
+    if len(frames) < 2:
+        raise ValueError(f"Could not decode multiple frames from {video_path}")
+
+    mean_luma = sum(sum(f) / len(f) for f in frames) / len(frames)
+    if mean_luma < 8.0 or mean_luma > 250.0:
+        raise ValueError(f"Video appears nearly blank/solid (mean luma {mean_luma:.1f}): {video_path}")
+
+    mad = sum(abs(a - b) for a, b in zip(frames[0], frames[-1])) / len(frames[0])
+    if mad < 0.8:
+        raise ValueError(f"Video appears frozen/static (frame diff MAD={mad:.2f}): {video_path}")
+
+    return {
+        "width": width,
+        "height": height,
+        "duration": round(duration, 2),
+        "size_bytes": size_bytes,
+        "mean_luma": round(mean_luma, 1),
+        "motion_mad": round(mad, 2),
+        "frames": frames,
+    }
+
+
+def compute_video_fingerprint(video_path: str, frames: list[bytes] | None = None) -> dict:
+    sha = hashlib.sha256()
+    with open(video_path, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            sha.update(chunk)
+    if frames is None:
+        frames = _sample_frame_luma_vectors(video_path, 4.0)
+    dhashes = [f"{_dhash_64(fr):016x}" for fr in frames]
+    return {"sha256": sha.hexdigest(), "dhashes": dhashes}
+
+
+def check_duplicate_video(video_path: str, current_day: int, frames: list[bytes] | None = None) -> dict:
+    """Compare video SHA-256 and perceptual frame dHashes against existing entries in result_videos/."""
+    fp = compute_video_fingerprint(video_path, frames=frames)
+    db: dict = {}
+    if os.path.exists(FINGERPRINTS_PATH):
+        with open(FINGERPRINTS_PATH, encoding="utf-8") as f:
+            db = json.load(f)
+
+    for day_key, prev in db.items():
+        if str(day_key) == str(current_day):
+            continue
+        if prev.get("sha256") == fp["sha256"]:
+            raise RuntimeError(f"DUPLICATE VIDEO DETECTED: Day {current_day} is byte-identical to Day {day_key}!")
+        prev_hashes = prev.get("dhashes", [])
+        if prev_hashes and len(prev_hashes) == len(fp["dhashes"]):
+            sims = []
+            for h1, h2 in zip(fp["dhashes"], prev_hashes):
+                dist = (int(h1, 16) ^ int(h2, 16)).bit_count()
+                sims.append(1.0 - dist / 64.0)
+            avg_sim = sum(sims) / len(sims)
+            if avg_sim >= 0.92:
+                raise RuntimeError(
+                    f"DUPLICATE VIDEO DETECTED: Day {current_day} matches Day {day_key} visually "
+                    f"({avg_sim * 100:.1f}% frame similarity). Rejecting and requiring regeneration!"
+                )
+    return fp
+
+
+def save_video_fingerprint(current_day: int, fp: dict, quality: dict, final_path: str) -> None:
+    os.makedirs(RESULT_VIDEOS_DIR, exist_ok=True)
+    db: dict = {}
+    if os.path.exists(FINGERPRINTS_PATH):
+        with open(FINGERPRINTS_PATH, encoding="utf-8") as f:
+            db = json.load(f)
+    db[str(current_day)] = {
+        "sha256": fp["sha256"],
+        "dhashes": fp["dhashes"],
+        "duration": quality["duration"],
+        "resolution": f"{quality['width']}x{quality['height']}",
+        "motion_mad": quality["motion_mad"],
+        "file": os.path.basename(final_path),
+    }
+    with open(FINGERPRINTS_PATH, "w", encoding="utf-8") as f:
+        json.dump(db, f, indent=2)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate 9:16 Save Soil Cartoon Reels via Veo + ffmpeg.")
     parser.add_argument("--days", help="Day or range, e.g. '201', '201-205', '201,204'.")
+    parser.add_argument("--from-raw", help="Path to a raw .mp4 (or directory of day_<N>.mp4) downloaded from Gemini Chat.")
     parser.add_argument("--list-models", action="store_true", help="List available Veo / video models for your GEMINI_API_KEY.")
     parser.add_argument("--limit", type=int, default=0, help="Max number of reels to process in this run.")
     parser.add_argument("--model", help="Override Veo model ID (default from .env).")
     parser.add_argument("--no-overlay", action="store_true", help="Skip ffmpeg On-Screen Text Overlay burn-in.")
+    parser.add_argument("--skip-quality-check", action="store_true", help="Skip motion/duplicate checks.")
     parser.add_argument("--dry-run", action="store_true", help="Generate synthetic 9:16 test clip locally without calling Veo or mutating statuses.")
     parser.add_argument("--skip-status-sync", action="store_true", help="Do not update status in part*.py / rebuild Excel.")
     args = parser.parse_args()
@@ -434,6 +591,8 @@ def main() -> None:
     if missing:
         raise ValueError(f"Requested day(s) not found in calendar: {missing}")
 
+    os.makedirs(RESULT_VIDEOS_DIR, exist_ok=True)
+
     for day in target_days:
         item = items_by_day[day]
         overlay = extract_text_overlay(item)
@@ -441,6 +600,7 @@ def main() -> None:
         raw_path = os.path.join(RAW_VIDEO_DIR, f"day_{day}.mp4")
         bundle_dir = os.path.join(READY_DIR, f"day_{day}")
         final_path = os.path.join(bundle_dir, "final_reel.mp4")
+        result_video_path = os.path.join(RESULT_VIDEOS_DIR, f"day_{day}.mp4")
 
         print(f"\n=== Day {day}: {item['theme']} ===")
         print(f"  Overlay: {overlay}")
@@ -449,16 +609,41 @@ def main() -> None:
         if args.dry_run:
             create_synthetic_test_clip(raw_path, duration=3)
             print(f"  [Dry-Run] Created synthetic 9:16 clip -> {raw_path}")
+        elif args.from_raw:
+            src_raw = args.from_raw
+            if os.path.isdir(src_raw):
+                src_raw = os.path.join(src_raw, f"day_{day}.mp4")
+            if not os.path.exists(src_raw):
+                raise FileNotFoundError(f"Raw video not found for Day {day}: {src_raw}")
+            os.makedirs(os.path.dirname(raw_path), exist_ok=True)
+            shutil.copy2(src_raw, raw_path)
+            print(f"  [Browser Raw] Copied {src_raw} -> {raw_path}")
         else:
             generate_veo_video(veo_prompt, raw_path, settings)
 
+        fp = None
+        quality = None
+        if not args.skip_quality_check:
+            quality = check_video_quality(raw_path)
+            print(
+                f"  [Quality OK] {quality['width']}x{quality['height']} | {quality['duration']}s | "
+                f"luma={quality['mean_luma']} | motion_mad={quality['motion_mad']}"
+            )
+            fp = check_duplicate_video(raw_path, day, frames=quality["frames"])
+            print(f"  [Unique OK] sha256={fp['sha256'][:12]}... (not a duplicate)")
+
         postprocess_with_ffmpeg(raw_path, final_path, overlay, add_overlay=not args.no_overlay)
+        shutil.copy2(final_path, result_video_path)
         stage_ready_bundle(item, final_path, bundle_dir, overlay, veo_prompt)
+        print(f"  [Saved] Final 9:16 reel -> {result_video_path}")
         print(f"  [Staged] Ready-to-post bundle -> {bundle_dir}")
 
-        if not args.dry_run and not args.skip_status_sync:
-            update_entry_status(day, "Video Generated", rebuild_exports=True)
-            print(f"  [Sync] Marked Day {day} as 'Video Generated' in calendar tables.")
+        if not args.dry_run:
+            if fp and quality:
+                save_video_fingerprint(day, fp, quality, result_video_path)
+            if not args.skip_status_sync:
+                update_entry_status(day, "Video Generated", rebuild_exports=True)
+                print(f"  [Sync] Marked Day {day} as 'Video Generated' in calendar tables.")
 
 
 if __name__ == "__main__":
