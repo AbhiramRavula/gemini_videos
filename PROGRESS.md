@@ -61,6 +61,15 @@ Update this file at the end of every work session so no context or progress is l
 
 ## 4. Session Log
 
+### 2026-12-14 (Session 9) — Added Local RAG Content Planner, Project Rules & Daily Automation
+- **Summary:** Merged `debug_unexpected_error` into `main`, added `scripts/rag_content_planner.py` (BM25 + uniqueness validator indexing `803` chunks from both PDFs in `Source_documents/`), codified mandatory table status-sync and no-overlay rules in `AGENT.md`, and created the **Daily Save Soil Reels** scheduled automation (9:00 AM IST daily).
+- **Files Modified / Created:**
+  - `AGENT.md` — Added mandatory table status-sync and no-overlay rules in Section 7.
+  - `scripts/rag_content_planner.py` — Added `index`, `query`, `suggest-untapped`, and `check-unique` CLI commands.
+  - `.gitignore` — Added `scripts/rag_index.json`.
+  - `PROGRESS.md` — Logged Session 9.
+- **Next Steps:** Enable **Daily Save Soil Reels** in the Automations dashboard; daily runs will publish 1 reel (`Days 202–206` next) and generate 3+ videos/day (`Days 207–220`, then 10-entry RAG batches).
+
 ### 2026-12-14 (Session 8) — Automated Instagram Publishing (Zero-Tunnel Resumable Upload) & Published Day 201
 - **Summary:** Created Meta Developer App `Save Soil Reels` (`1840006514798478`), linked Facebook Page `Save Soil Reels` (`1475245492347628`) to `@abhiramravula` (`IG_USER_ID=17841433221857425`), generated a 60-day long-lived `IG_ACCESS_TOKEN` (expires 2027-02-12) in `.env`, added `--tag` (`user_tags` + `@mention`) and zero-tunnel Meta Resumable Upload (`upload_type=resumable` -> `rupload.facebook.com`) to `scripts/publish_instagram.py`, and published **Day 201** live to Instagram.
 - **Files Modified / Created:**
