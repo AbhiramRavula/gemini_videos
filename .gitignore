@@ -12,3 +12,4 @@ outputs/
 
 # Generated PDF digest cache
 scripts/pdf_digest.json
+scripts/rag_index.json

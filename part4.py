@@ -14,7 +14,7 @@ DAYS_201_220 = [
         "caption": "Across Central and West Asia, salinization is quietly turning fertile farmland white and barren—affecting 41% of Kazakhstan (111.5M ha), 46.5% of Uzbekistan, and 28.7% of Turkmenistan. Rebuilding Soil Organic Matter toward 3–6%, improving drainage, and keeping soil covered helps flush excess salts and restore living harvests. 🧂🌱 #SaveSoil #CentralAsia #SoilSalinity #LandRestoration #SustainableFarming",
         "stat": "Salt-affected soils: 41% Kazakhstan (111.5M ha), 46.5% Uzbekistan, 28.7% Turkmenistan",
         "notes": "YT Title: Why Nearly Half of Central Asia's Soil Is Turning Salty 🧂🌱 #Shorts | X Post: 41% of Kazakhstan & 46.5% of Uzbekistan face salt-affected soils. Rebuilding 3–6% Soil Organic Matter restores structure, drainage & living harvests. #SaveSoil #SoilHealth",
-        "status": "Video Generated",
+        "status": "Posted",
     },
     {
         "day": 202,

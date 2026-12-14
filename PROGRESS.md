@@ -7,17 +7,17 @@ Update this file at the end of every work session so no context or progress is l
 
 ## 1. Current Baseline & Inventory
 
-- **Last Updated:** 2026-12-09
+- **Last Updated:** 2026-12-14
 - **Total Structured Entries:** **217** (`215` numbered days + `2` Bonus 9:16 packages)
   - [`part1.py`](part1.py): `60` entries (Days `1–60` — `Posted`)
   - [`part2.py`](part2.py): `65` entries (Days `61–125` — `Posted`)
   - [`part3.py`](part3.py): `72` entries (Days `126–155`, Days `161–200` — `Posted`; `Bonus 1`, `Bonus 2` — `Not Started`)
-  - [`part4.py`](part4.py): `20` entries (Days `201–220` — `Script Ready` 9:16 animated editorial cartoons from `Source_documents/`)
+  - [`part4.py`](part4.py): `20` entries (Days `201–220` — `1` `Posted`, `2` `Video Generated`, `17` `Script Ready` 9:16 animated editorial cartoons from `Source_documents/`)
 - **Compiled Outputs:**
   - [`Save_Soil_Reel_Content_Plan.xlsx`](Save_Soil_Reel_Content_Plan.xlsx) (`107,498` bytes, 3 sheets: `Content Calendar`, `Overview & Gaps`, `System Prompt & Tips`; `Day`, `Prompt`, `Caption` in Columns A–C)
   - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`254,968` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
   - [`Save_Soil_Reel_Content_Plan.md`](Save_Soil_Reel_Content_Plan.md) (`574,588` bytes, Markdown mirror with overview tables, full 15-column `Content Calendar` table with `Day`, `Prompt`, `Caption` first, and raw copy-paste cards)
-- **Production Status (Reels Filmed/Generated/Posted):** `195 / 217` marked `Posted` (`Days 1–155` & `161–200`), `3 / 217` `Video Generated` (`Days 201–203` in `result_videos/`), `17 / 217` `Script Ready` (`Days 204–220`), `2 / 217` `Not Started` (`Bonus 1–2`).
+- **Production Status (Reels Filmed/Generated/Posted):** `196 / 217` marked `Posted` (`Days 1–155`, `161–201`), `2 / 217` `Video Generated` (`Days 202–203` in `result_videos/`), `17 / 217` `Script Ready` (`Days 204–220`), `2 / 217` `Not Started` (`Bonus 1–2`).
 
 ---
 
@@ -43,7 +43,7 @@ Update this file at the end of every work session so no context or progress is l
 | Global Policy, Carbon & Micro-Heroes (Days 161–180) | 20 | `part3.py` | Yes | Posted |
 | Untapped Science & Policy Narratives (Days 181–190) | 10 | `part3.py` | Yes | Posted |
 | Untapped Soil, Food & Policy Angles (Days 191–200) | 10 | `part3.py` | Yes | Posted |
-| Global & Asia Policy Cartoon Reels (Days 201–220) | 20 | `part4.py` | Yes | 3 Generated (`201–203`), 17 Script Ready (`204–220`) |
+| Global & Asia Policy Cartoon Reels (Days 201–220) | 20 | `part4.py` | Yes | 1 Posted (`201`), 2 Generated (`202–203`), 17 Script Ready (`204–220`) |
 | Bonus Production Reels (Viral 9:16 Packages) | 2 | `part3.py` | Yes | Not Started |
 
 ---
@@ -60,6 +60,14 @@ Update this file at the end of every work session so no context or progress is l
 ---
 
 ## 4. Session Log
+
+### 2026-12-14 (Session 7) — Marked Day 201 as Posted & Updated Project Rules
+- **Summary:** Updated Day `201` (*Central Asia's White Salt Crust*) from `"Video Generated"` to `"Posted"`, rebuilt all table exports, and codified two project rules in `AGENT.md` (mandatory status sync across tables on every content creation/posting action, and no text overlay editing required for AI-generated videos for now).
+- **Files Modified:**
+  - `AGENT.md` — Added mandatory table status sync and no-overlay rules in Section 7.
+  - `part4.py` — Updated Day `201` `"status"` to `"Posted"`.
+  - `Save_Soil_Reel_Content_Plan.xlsx`, `Save_Soil_Reel_Content_Plan.csv`, `Save_Soil_Reel_Content_Plan.md`, `PROGRESS.md` — Rebuilt and synced counts (`196` Posted, `2` Video Generated, `17` Script Ready, `2` Not Started).
+- **Next Steps:** Post Days `202` and `203` (`result_videos/day_202.mp4`, `day_203.mp4`) and generate Days `204–220`.
 
 ### 2026-12-10 (Session 6) — Generated & Verified Days 201–203 via Gemini Chat Browser Pipeline
 - **Summary:** Ran Batch 1 in Gemini Chat (`https://gemini.google.com/app/f7025855f75bfecc`, Plus plan) and downloaded 3 animated 9:16 cartoon reels (`Days 201–203`) before hitting the 3-video window limit on Day 204 (`Resets Dec 10 at 1:15 PM IST`; weekly usage `8%`, resets Dec 16 at 11:15 AM). Added `check_video_quality()`, SHA-256 + 4-frame dHash duplicate detection (`result_videos/video_fingerprints.json`), and `--from-raw` processing into `result_videos/`.
