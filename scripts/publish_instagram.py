@@ -51,33 +51,68 @@ def save_published_log(log: dict) -> None:
         json.dump(log, f, indent=2, ensure_ascii=False)
 
 
-def publish_to_instagram_graph(day: int, caption: str, settings: dict) -> dict:
+def publish_to_instagram_graph(
+    day: int,
+    caption: str,
+    video_path: str,
+    settings: dict,
+    tag_usernames: list[str] | None = None,
+) -> dict:
     ig_user_id = settings["ig_user_id"]
     token = settings["ig_access_token"]
     base_url = settings["ig_media_base_url"]
     api_ver = settings["ig_graph_api_version"]
 
-    if not (ig_user_id and token and base_url):
+    if not (ig_user_id and token):
         raise RuntimeError(
-            "Instagram Graph API credentials incomplete. Set IG_USER_ID, IG_ACCESS_TOKEN, and IG_MEDIA_BASE_URL in .env, "
+            "Instagram Graph API credentials incomplete. Set IG_USER_ID and IG_ACCESS_TOKEN in .env, "
             "or upload manually from outputs/ready_to_post/day_<N>/."
         )
 
-    video_url = f"{base_url}/day_{day}/final_reel.mp4"
     create_url = f"https://graph.facebook.com/{api_ver}/{ig_user_id}/media"
-    resp = requests.post(
-        create_url,
-        data={
-            "media_type": "REELS",
-            "video_url": video_url,
-            "caption": caption,
-            "share_to_feed": "true",
-            "access_token": token,
-        },
-        timeout=30,
-    )
-    resp.raise_for_status()
-    creation_id = resp.json()["id"]
+    payload = {
+        "media_type": "REELS",
+        "caption": caption,
+        "share_to_feed": "true",
+        "access_token": token,
+    }
+    if tag_usernames:
+        payload["user_tags"] = json.dumps(
+            [{"username": u.lstrip("@")} for u in tag_usernames]
+        )
+
+    if base_url:
+        video_url = f"{base_url}/day_{day}/final_reel.mp4"
+        payload["video_url"] = video_url
+        resp = requests.post(create_url, data=payload, timeout=30)
+        if not resp.ok:
+            raise RuntimeError(f"Instagram container creation failed ({resp.status_code}): {resp.text}")
+        creation_id = resp.json()["id"]
+    else:
+        # Zero-tunnel Resumable Upload directly from local disk to Meta rupload
+        payload["upload_type"] = "resumable"
+        resp = requests.post(create_url, data=payload, timeout=30)
+        if not resp.ok:
+            raise RuntimeError(f"Instagram resumable container init failed ({resp.status_code}): {resp.text}")
+        container_data = resp.json()
+        creation_id = container_data["id"]
+        upload_uri = container_data.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{api_ver}/{creation_id}"
+        file_size = os.path.getsize(video_path)
+        with open(video_path, "rb") as vf:
+            up_resp = requests.post(
+                upload_uri,
+                headers={
+                    "Authorization": f"OAuth {token}",
+                    "offset": "0",
+                    "file_size": str(file_size),
+                    "Content-Type": "application/octet-stream",
+                },
+                data=vf,
+                timeout=300,
+            )
+        if not up_resp.ok:
+            raise RuntimeError(f"Instagram resumable upload failed ({up_resp.status_code}): {up_resp.text}")
+        video_url = f"resumable://{os.path.basename(video_path)}"
 
     # Poll until Meta finishes ingesting the video
     status_url = f"https://graph.facebook.com/{api_ver}/{creation_id}"
@@ -104,13 +139,15 @@ def publish_to_instagram_graph(day: int, caption: str, settings: dict) -> dict:
         data={"creation_id": creation_id, "access_token": token},
         timeout=30,
     )
-    pub_resp.raise_for_status()
+    if not pub_resp.ok:
+        raise RuntimeError(f"Instagram media_publish failed ({pub_resp.status_code}): {pub_resp.text}")
     return {"creation_id": creation_id, "media_id": pub_resp.json()["id"], "video_url": video_url}
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Validate & publish a staged 9:16 Save Soil Reel to Instagram.")
     parser.add_argument("--day", type=int, required=True, help="Day number to validate/publish (e.g., 201).")
+    parser.add_argument("--tag", nargs="*", default=[], help="Instagram username(s) to tag on the reel (e.g., --tag consciousplanet).")
     parser.add_argument("--dry-run", action="store_true", help="Validate staged bundle and show API payload without posting.")
     parser.add_argument("--mark-manual-posted", action="store_true", help="Mark a manually uploaded reel as 'Posted (IG)' in tables.")
     args = parser.parse_args()
@@ -128,6 +165,11 @@ def main() -> None:
     with open(caption_path, encoding="utf-8") as f:
         caption = f.read().strip()
 
+    tag_usernames = [u.strip().lstrip("@") for u in args.tag if u.strip()]
+    for uname in tag_usernames:
+        if f"@{uname.lower()}" not in caption.lower():
+            caption = f"{caption}\n\n@{uname}"
+
     print(f"=== Validated Staged Bundle: Day {args.day} ===")
     print(f"  Video: {video_path} ({os.path.getsize(video_path)} bytes)")
     if info:
@@ -143,9 +185,14 @@ def main() -> None:
 
     settings = get_settings()
     if args.dry_run:
-        base_url = settings["ig_media_base_url"] or "https://YOUR_PUBLIC_HOST/ready_to_post"
+        base_url = settings["ig_media_base_url"]
         print("  [Dry-Run] Graph API Payload Preview:")
-        print(f"    media_type=REELS, video_url={base_url}/day_{args.day}/final_reel.mp4")
+        if base_url:
+            print(f"    mode=video_url, media_type=REELS, video_url={base_url}/day_{args.day}/final_reel.mp4")
+        else:
+            print(f"    mode=resumable, media_type=REELS, local_file={video_path}")
+        if tag_usernames:
+            print(f"    user_tags={json.dumps([{'username': u} for u in tag_usernames])}")
         print(f"    caption_preview={caption[:100]}...")
         return
 
@@ -159,7 +206,7 @@ def main() -> None:
         print(f"  [Sync] Marked Day {args.day} as 'Posted (IG)'.")
         return
 
-    result = publish_to_instagram_graph(args.day, caption, settings)
+    result = publish_to_instagram_graph(args.day, caption, video_path, settings, tag_usernames=tag_usernames)
     pub_log[str(args.day)] = {
         "mode": "instagram_graph_api",
         "posted_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),

@@ -545,7 +545,8 @@ def main() -> None:
     parser.add_argument("--list-models", action="store_true", help="List available Veo / video models for your GEMINI_API_KEY.")
     parser.add_argument("--limit", type=int, default=0, help="Max number of reels to process in this run.")
     parser.add_argument("--model", help="Override Veo model ID (default from .env).")
-    parser.add_argument("--no-overlay", action="store_true", help="Skip ffmpeg On-Screen Text Overlay burn-in.")
+    parser.add_argument("--with-overlay", action="store_true", help="Burn ffmpeg On-Screen Text Overlay box onto the video (off by default).")
+    parser.add_argument("--no-overlay", action="store_true", help="Deprecated alias (overlay is already off by default).")
     parser.add_argument("--skip-quality-check", action="store_true", help="Skip motion/duplicate checks.")
     parser.add_argument("--dry-run", action="store_true", help="Generate synthetic 9:16 test clip locally without calling Veo or mutating statuses.")
     parser.add_argument("--skip-status-sync", action="store_true", help="Do not update status in part*.py / rebuild Excel.")
@@ -632,7 +633,7 @@ def main() -> None:
             fp = check_duplicate_video(raw_path, day, frames=quality["frames"])
             print(f"  [Unique OK] sha256={fp['sha256'][:12]}... (not a duplicate)")
 
-        postprocess_with_ffmpeg(raw_path, final_path, overlay, add_overlay=not args.no_overlay)
+        postprocess_with_ffmpeg(raw_path, final_path, overlay, add_overlay=args.with_overlay and not args.no_overlay)
         shutil.copy2(final_path, result_video_path)
         stage_ready_bundle(item, final_path, bundle_dir, overlay, veo_prompt)
         print(f"  [Saved] Final 9:16 reel -> {result_video_path}")

@@ -14,7 +14,7 @@ DAYS_201_220 = [
         "caption": "Across Central and West Asia, salinization is quietly turning fertile farmland white and barren—affecting 41% of Kazakhstan (111.5M ha), 46.5% of Uzbekistan, and 28.7% of Turkmenistan. Rebuilding Soil Organic Matter toward 3–6%, improving drainage, and keeping soil covered helps flush excess salts and restore living harvests. 🧂🌱 #SaveSoil #CentralAsia #SoilSalinity #LandRestoration #SustainableFarming",
         "stat": "Salt-affected soils: 41% Kazakhstan (111.5M ha), 46.5% Uzbekistan, 28.7% Turkmenistan",
         "notes": "YT Title: Why Nearly Half of Central Asia's Soil Is Turning Salty 🧂🌱 #Shorts | X Post: 41% of Kazakhstan & 46.5% of Uzbekistan face salt-affected soils. Rebuilding 3–6% Soil Organic Matter restores structure, drainage & living harvests. #SaveSoil #SoilHealth",
-        "status": "Video Generated",
+        "status": "Posted (IG)",
     },
     {
         "day": 202,
@@ -59,7 +59,7 @@ DAYS_201_220 = [
         "caption": "Japan leads Asia in systematic soil monitoring, tracking standardized indicators across more than 20,000 testing spots nationwide! Adding Soil Organic Matter (SOM) and biological activity to national scorecards makes that system near-complete—giving every country in Asia a blueprint for evidence-based soil revival. 📊🪱 #SaveSoil #Japan #SoilTesting #SoilPolicy #LivingSoil",
         "stat": "Japan measures standardized soil indicators across 20,000+ national testing spots",
         "notes": "YT Title: Japan Tests 20,000 Soil Sites—Here's the Missing Metric 📊🪱 #Shorts | X Post: Japan tracks soil indicators across 20,000+ testing spots. Adding SOM (3–6%) & soil biology makes national soil scorecards complete! #SaveSoil #SoilPolicy",
-        "status": "Script Ready",
+        "status": "Video Generated",
     },
     {
         "day": 205,
@@ -74,7 +74,7 @@ DAYS_201_220 = [
         "caption": "Did you know Mongolia enacted one of East Asia's most comprehensive legal frameworks for soil protection? Its 2012 Soil Protection and Desertification Prevention Law pairs incentives for land stewards (Article 8) with erosion monitoring (Article 9) and a national soil database (Article 10). Law + farmer support = lasting soil security! 📜🌾 #SaveSoil #Mongolia #SoilPolicy #StopDesertification",
         "stat": "Mongolia 2012 Soil Protection Law: Articles 8 (Incentives), 9 (Assessment), 10 (Database)",
         "notes": "YT Title: The Asian Country That Passed a Law Just to Protect Soil 📜🌱 #Shorts | X Post: Mongolia's 2012 Soil Protection Law (Articles 8–10) links incentives, erosion tracking & a soil database. Policy turns degradation around! #SaveSoil #SoilPolicy",
-        "status": "Script Ready",
+        "status": "Video Generated",
     },
     {
         "day": 206,
@@ -89,7 +89,7 @@ DAYS_201_220 = [
         "caption": "Overgrazing strips vegetative cover and exposes drylands to wind erosion—which is why China's Grassland Law promotes carrying-capacity limits and regional rotational grazing. Globally, Adaptive Multi-Paddock (AMP) grazing lets grazed land rest and recover, turning livestock into partners that rebuild Soil Organic Matter. 🐄🌿 #SaveSoil #RotationalGrazing #Grasslands #RegenerativeAg",
         "stat": "China Grassland Law (Order No. 82) mandates carrying capacity & rotational grazing",
         "notes": "YT Title: How Moving Cows Like Traffic Fixes Barren Soil 🐄🌿 #Shorts | X Post: Rotational grazing lets pastures rest and recover—rebuilding deep roots & carbon (backed by China's Grassland Law & global AMP grazing). #SaveSoil",
-        "status": "Script Ready",
+        "status": "Video Generated",
     },
     {
         "day": 207,

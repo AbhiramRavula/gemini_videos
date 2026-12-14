@@ -7,17 +7,17 @@ Update this file at the end of every work session so no context or progress is l
 
 ## 1. Current Baseline & Inventory
 
-- **Last Updated:** 2026-12-09
+- **Last Updated:** 2026-12-14
 - **Total Structured Entries:** **217** (`215` numbered days + `2` Bonus 9:16 packages)
   - [`part1.py`](part1.py): `60` entries (Days `1–60` — `Posted`)
   - [`part2.py`](part2.py): `65` entries (Days `61–125` — `Posted`)
   - [`part3.py`](part3.py): `72` entries (Days `126–155`, Days `161–200` — `Posted`; `Bonus 1`, `Bonus 2` — `Not Started`)
-  - [`part4.py`](part4.py): `20` entries (Days `201–220` — `Script Ready` 9:16 animated editorial cartoons from `Source_documents/`)
+  - [`part4.py`](part4.py): `20` entries (Day `201` — `Posted (IG)`; Days `202–206` — `Video Generated`; Days `207–220` — `Script Ready` 9:16 animated editorial cartoons from `Source_documents/`)
 - **Compiled Outputs:**
-  - [`Save_Soil_Reel_Content_Plan.xlsx`](Save_Soil_Reel_Content_Plan.xlsx) (`107,498` bytes, 3 sheets: `Content Calendar`, `Overview & Gaps`, `System Prompt & Tips`; `Day`, `Prompt`, `Caption` in Columns A–C)
-  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`254,968` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
-  - [`Save_Soil_Reel_Content_Plan.md`](Save_Soil_Reel_Content_Plan.md) (`574,588` bytes, Markdown mirror with overview tables, full 15-column `Content Calendar` table with `Day`, `Prompt`, `Caption` first, and raw copy-paste cards)
-- **Production Status (Reels Filmed/Generated/Posted):** `195 / 217` marked `Posted` (`Days 1–155` & `161–200`), `3 / 217` `Video Generated` (`Days 201–203` in `result_videos/`), `17 / 217` `Script Ready` (`Days 204–220`), `2 / 217` `Not Started` (`Bonus 1–2`).
+  - [`Save_Soil_Reel_Content_Plan.xlsx`](Save_Soil_Reel_Content_Plan.xlsx) (`107,514` bytes, 3 sheets: `Content Calendar`, `Overview & Gaps`, `System Prompt & Tips`; `Day`, `Prompt`, `Caption` in Columns A–C)
+  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`254,982` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
+  - [`Save_Soil_Reel_Content_Plan.md`](Save_Soil_Reel_Content_Plan.md) (`574,616` bytes, Markdown mirror with overview tables, full 15-column `Content Calendar` table with `Day`, `Prompt`, `Caption` first, and raw copy-paste cards)
+- **Production Status (Reels Filmed/Generated/Posted):** `196 / 217` marked `Posted` / `Posted (IG)` (`Days 1–155`, `161–201`), `5 / 217` `Video Generated` (`Days 202–206` in `result_videos/`), `14 / 217` `Script Ready` (`Days 207–220`), `2 / 217` `Not Started` (`Bonus 1–2`).
 
 ---
 
@@ -43,7 +43,7 @@ Update this file at the end of every work session so no context or progress is l
 | Global Policy, Carbon & Micro-Heroes (Days 161–180) | 20 | `part3.py` | Yes | Posted |
 | Untapped Science & Policy Narratives (Days 181–190) | 10 | `part3.py` | Yes | Posted |
 | Untapped Soil, Food & Policy Angles (Days 191–200) | 10 | `part3.py` | Yes | Posted |
-| Global & Asia Policy Cartoon Reels (Days 201–220) | 20 | `part4.py` | Yes | 3 Generated (`201–203`), 17 Script Ready (`204–220`) |
+| Global & Asia Policy Cartoon Reels (Days 201–220) | 20 | `part4.py` | Yes | 1 Posted (`201`), 5 Generated (`202–206`), 14 Script Ready (`207–220`) |
 | Bonus Production Reels (Viral 9:16 Packages) | 2 | `part3.py` | Yes | Not Started |
 
 ---
@@ -55,11 +55,32 @@ Update this file at the end of every work session so no context or progress is l
 - [x] **Export Human- & Agent-Readable CSV and Markdown Mirrors:** Updated `build_excel.py` to generate `Save_Soil_Reel_Content_Plan.csv` and `Save_Soil_Reel_Content_Plan.md` alongside the `.xlsx`.
 - [ ] **Align Source Filename Reference (Optional Cleanup):** `build_excel.py` mentions `Save Soil Reel Content Plan.md`, while the workspace file is named `Save Soil Reel Content Plan - Copy.md`.
 - [x] **Automate 9:16 Video Generation & Staging Pipeline:** Built `scripts/extract_pdf_facts.py`, `scripts/config.py`, `scripts/generate_reels.py` (Veo 9:16 + `ffmpeg` overlay burn-in), and `scripts/publish_instagram.py` (bundle validator + Instagram Graph API publisher).
-- [ ] **Generate Remaining Reels (`Days 204–220`):** Gemini Plus video quota resets **Dec 10 at 1:15 PM IST** (~3 videos per reset window; weekly limit at 8%, resets Dec 16 11:15 AM). Run in batches of 3 per fresh Gemini chat (`204–206`, `207–209`, etc.) and process via `scripts/generate_reels.py --from-raw`.
+- [ ] **Generate Remaining Reels (`Days 207–220`):** Gemini Plus video quota resets **Dec 14 at 5:15 PM IST** (~3 videos per reset window). Run in batches of 3 per fresh Gemini chat (`207–209`, `210–212`, etc.) and process via `scripts/generate_reels.py --from-raw`.
 
 ---
 
 ## 4. Session Log
+
+### 2026-12-14 (Session 8) — Automated Instagram Publishing (Zero-Tunnel Resumable Upload) & Published Day 201
+- **Summary:** Created Meta Developer App `Save Soil Reels` (`1840006514798478`), linked Facebook Page `Save Soil Reels` (`1475245492347628`) to `@abhiramravula` (`IG_USER_ID=17841433221857425`), generated a 60-day long-lived `IG_ACCESS_TOKEN` (expires 2027-02-12) in `.env`, added `--tag` (`user_tags` + `@mention`) and zero-tunnel Meta Resumable Upload (`upload_type=resumable` -> `rupload.facebook.com`) to `scripts/publish_instagram.py`, and published **Day 201** live to Instagram.
+- **Files Modified / Created:**
+  - `.env` (gitignored) — Stored `IG_USER_ID`, 60-day `IG_ACCESS_TOKEN`, and `IG_GRAPH_API_VERSION=v21.0`.
+  - `scripts/generate_reels.py` — Disabled `ffmpeg` text-overlay burn-in by default (`--with-overlay` is now opt-in) and rebuilt `Days 201–206` cleanly without any black text box.
+  - `scripts/publish_instagram.py` — Added `--tag` (`user_tags` without `x`/`y` for video media + caption `@mention`) and `upload_type=resumable` when `IG_MEDIA_BASE_URL` is blank.
+  - `outputs/ready_to_post/day_201/`..`day_206/` & `result_videos/day_201.mp4`..`day_206.mp4` — Rebuilt clean 9:16 videos without overlay.
+  - `part4.py`, `Save_Soil_Reel_Content_Plan.xlsx`, `.csv`, `.md`, `PROGRESS.md` — Synced Day `201` status to `"Posted (IG)"`.
+- **Verification:** Deleted initial Day 201 overlay test (`Dg7PQGgw3Xw`) and republished clean Day 201 via `python scripts/publish_instagram.py --day 201 --tag consciousplanet` (`Instagram Media ID: 17888117388526133`), and `build_excel.py` exported `217` items (`218` rows).
+- **Next Steps:** Publish 1 reel/day (`python scripts/publish_instagram.py --day <N> --tag consciousplanet`), and generate **Days 207–209** in Gemini Chat after **5:15 PM IST**.
+
+### 2026-12-14 (Session 7) — Generated & Verified Days 204–206 via Gemini Chat Browser Pipeline
+- **Summary:** Ran Batch 2 in a fresh Gemini Chat (`https://gemini.google.com/app/d9b69ee6b1ab2359`, Plus plan, `Portrait (9:16)` tool) and downloaded 3 animated 9:16 cartoon reels (`Days 204–206`) before hitting the 3-video window limit (`Videos will be available again on Dec 14 at 5:15 PM`). Processed all 3 raw downloads (`gemini_generated_video_d3d3d50c.mp4`, `95d6759b.mp4`, `8b1a69bf.mp4`) via `scripts/generate_reels.py --from-raw` into `result_videos/` and `outputs/ready_to_post/`.
+- **Files Produced / Updated:**
+  - `result_videos/day_204.mp4`, `result_videos/day_205.mp4`, `result_videos/day_206.mp4` — Verified `1080x1920` H.264/AAC final reels with safe-zone `On-Screen Text Overlay` (raw downloads in `result_videos/raw/`).
+  - `outputs/ready_to_post/day_204`..`day_206` — Staged platform captions (`caption_instagram.txt`, `caption_youtube_shorts.txt`, `caption_x.txt`) and `metadata.json`.
+  - `result_videos/video_fingerprints.json` — Updated SHA-256 + 4-frame dHash fingerprints for Days 204–206.
+  - `part4.py`, `Save_Soil_Reel_Content_Plan.xlsx`, `.csv`, `.md`, `PROGRESS.md` — Synced `Days 204–206` status to `"Video Generated"`.
+- **Verification:** Quality & uniqueness checks passed for all 3 (`720x1280` raw, `10.0s`; `motion_mad`: `37.89`, `83.76`, `36.08`; `0` duplicates), and `build_excel.py` exported `217` items (`218` rows).
+- **Next Steps:** Resume after **5:15 PM IST** on Dec 14 (fresh Gemini chat for **Days 207–209**).
 
 ### 2026-12-10 (Session 6) — Generated & Verified Days 201–203 via Gemini Chat Browser Pipeline
 - **Summary:** Ran Batch 1 in Gemini Chat (`https://gemini.google.com/app/f7025855f75bfecc`, Plus plan) and downloaded 3 animated 9:16 cartoon reels (`Days 201–203`) before hitting the 3-video window limit on Day 204 (`Resets Dec 10 at 1:15 PM IST`; weekly usage `8%`, resets Dec 16 at 11:15 AM). Added `check_video_quality()`, SHA-256 + 4-frame dHash duplicate detection (`result_videos/video_fingerprints.json`), and `--from-raw` processing into `result_videos/`.
