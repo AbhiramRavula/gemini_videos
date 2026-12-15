@@ -7,7 +7,6 @@ that new 10-day batches have no duplicate or near-duplicate ideas.
 
 import argparse
 import glob
-import importlib.util
 import json
 import math
 import os
@@ -15,13 +14,18 @@ import re
 import sys
 from collections import Counter
 
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.dirname(SCRIPT_DIR)
+if BASE_DIR not in sys.path:
+    sys.path.insert(0, BASE_DIR)
+
+from scripts.config import load_all_items
+
 try:
     from pypdf import PdfReader
 except ImportError:
     from PyPDF2 import PdfReader
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-BASE_DIR = os.path.dirname(SCRIPT_DIR)
 SOURCE_DIR = os.path.join(BASE_DIR, "Source_documents")
 INDEX_PATH = os.path.join(SCRIPT_DIR, "rag_index.json")
 
@@ -40,20 +44,8 @@ def tokenize(text: str) -> list[str]:
 
 
 def load_all_calendar_entries() -> list[dict]:
-    """Load all DAYS_* lists from part1.py, part2.py, ..., partN.py."""
-    entries = []
-    part_files = sorted(glob.glob(os.path.join(BASE_DIR, "part*.py")))
-    for path in part_files:
-        mod_name = os.path.splitext(os.path.basename(path))[0]
-        spec = importlib.util.spec_from_file_location(mod_name, path)
-        if not spec or not spec.loader:
-            continue
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
-        for attr in dir(mod):
-            if attr.startswith("DAYS_") and isinstance(getattr(mod, attr), list):
-                entries.extend(getattr(mod, attr))
-    return entries
+    """Load all calendar entries from Save_Soil_Reel_Content_Plan.csv."""
+    return load_all_items()
 
 
 def chunk_text(text: str, max_words: int = 180, overlap_words: int = 40) -> list[str]:

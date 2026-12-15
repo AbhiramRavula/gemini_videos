@@ -8,16 +8,16 @@ Update this file at the end of every work session so no context or progress is l
 ## 1. Current Baseline & Inventory
 
 - **Last Updated:** 2026-12-15
-- **Total Structured Entries:** **217** (`215` numbered days + `2` Bonus 9:16 packages)
+- **Total Structured Entries:** **227** (`225` numbered days + `2` Bonus 9:16 packages)
   - [`part1.py`](part1.py): `60` entries (Days `1–60` — `Posted`)
   - [`part2.py`](part2.py): `65` entries (Days `61–125` — `Posted`)
   - [`part3.py`](part3.py): `72` entries (Days `126–155`, Days `161–200` — `Posted`; `Bonus 1`, `Bonus 2` — `Not Started`)
-  - [`part4.py`](part4.py): `20` entries (Days `201–202` — `Posted (IG)`; Days `203–209` — `Video Generated`; Days `210–220` — `Script Ready` 9:16 animated editorial cartoons from `Source_documents/`)
+  - [`part4.py`](part4.py): `30` entries (Days `201–202` — `Posted (IG)`; Days `203–209` — `Video Generated`; Days `210–230` — `Script Ready` 9:16 animated editorial cartoons from `Source_documents/`)
 - **Compiled Outputs:**
-  - [`Save_Soil_Reel_Content_Plan.xlsx`](Save_Soil_Reel_Content_Plan.xlsx) (`107,512` bytes, 3 sheets: `Content Calendar`, `Overview & Gaps`, `System Prompt & Tips`; `Day`, `Prompt`, `Caption` in Columns A–C)
-  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`254,987` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
-  - [`Save_Soil_Reel_Content_Plan.md`](Save_Soil_Reel_Content_Plan.md) (`574,626` bytes, Markdown mirror with overview tables, full 15-column `Content Calendar` table with `Day`, `Prompt`, `Caption` first, and raw copy-paste cards)
-- **Production Status (Reels Filmed/Generated/Posted):** `197 / 217` marked `Posted` / `Posted (IG)` (`Days 1–155`, `161–202`), `7 / 217` `Video Generated` (`Days 203–209` in `result_videos/`), `11 / 217` `Script Ready` (`Days 210–220`), `2 / 217` `Not Started` (`Bonus 1–2`).
+  - [`Save_Soil_Reel_Content_Plan.xlsx`](Save_Soil_Reel_Content_Plan.xlsx) (`114,534` bytes, 3 sheets: `Content Calendar`, `Overview & Gaps`, `System Prompt & Tips`; `Day`, `Prompt`, `Caption` in Columns A–C)
+  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`274,215` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
+  - [`Save_Soil_Reel_Content_Plan.md`](Save_Soil_Reel_Content_Plan.md) (`615,984` bytes, Markdown mirror with overview tables, full 15-column `Content Calendar` table with `Day`, `Prompt`, `Caption` first, and raw copy-paste cards)
+- **Production Status (Reels Filmed/Generated/Posted):** `197 / 227` marked `Posted` / `Posted (IG)` (`Days 1–155`, `161–202`), `7 / 227` `Video Generated` (`Days 203–209` in `result_videos/`), `21 / 227` `Script Ready` (`Days 210–230`), `2 / 227` `Not Started` (`Bonus 1–2`).
 
 ---
 
@@ -44,6 +44,7 @@ Update this file at the end of every work session so no context or progress is l
 | Untapped Science & Policy Narratives (Days 181–190) | 10 | `part3.py` | Yes | Posted |
 | Untapped Soil, Food & Policy Angles (Days 191–200) | 10 | `part3.py` | Yes | Posted |
 | Global & Asia Policy Cartoon Reels (Days 201–220) | 20 | `part4.py` | Yes | 2 Posted (`201–202`), 7 Generated (`203–209`), 11 Script Ready (`210–220`) |
+| Global Policy & Regional Soil Insights (Days 221–230) | 10 | `part4.py` | Yes | 10 Script Ready (`221–230`) |
 | Bonus Production Reels (Viral 9:16 Packages) | 2 | `part3.py` | Yes | Not Started |
 
 ---
@@ -60,6 +61,24 @@ Update this file at the end of every work session so no context or progress is l
 ---
 
 ## 4. Session Log
+
+### 2026-12-15 (Session 13) — Consolidated Pipeline Around `Save_Soil_Reel_Content_Plan.csv` as Single Source of Truth
+- **Summary:** Refactored `scripts/config.py`, `build_excel.py`, `scripts/rag_content_planner.py`, and `scripts/extract_pdf_facts.py` so `Save_Soil_Reel_Content_Plan.csv` is the single source of truth for all 227 entries, while `build_excel.py` continues to keep `Save_Soil_Reel_Content_Plan.xlsx` and `Save_Soil_Reel_Content_Plan.md` synchronized from the CSV.
+- **Files Modified:**
+  - `scripts/config.py` — Updated `load_all_items()` and `update_entry_status()` to read/write `Save_Soil_Reel_Content_Plan.csv` directly and invoke `build_excel.py`.
+  - `build_excel.py` — Replaced `part1.py`–`part4.py` imports with `load_all_items()` from `Save_Soil_Reel_Content_Plan.csv`; generates `.xlsx` and `.md` mirrors without overwriting the source CSV.
+  - `scripts/rag_content_planner.py` & `scripts/extract_pdf_facts.py` — Switched to `load_all_items()`.
+  - `AGENT.md`, `PROGRESS.md` — Documented CSV-first workflow.
+- **Verification:** `python build_excel.py` (`227` items, `228` rows), `python scripts/publish_instagram.py --day 203 --dry-run`, and `python scripts/rag_content_planner.py suggest-untapped --count 3` all passed.
+
+### 2026-12-15 (Session 12) — Drafted Days 221–230 via Local RAG Content Planner
+- **Summary:** Used `scripts/rag_content_planner.py` (`suggest-untapped` + targeted `query` calls) over `Source_documents/*.pdf` to draft 10 new unique `9:16` animated editorial cartoon reel scripts (**Days 221–230**) under `Global Policy & Regional Soil Insights (Days 221–230)`. Validated uniqueness (`[PASS]`, threshold `0.38`) and rebuilt all calendar exports.
+- **Files Modified:**
+  - `part4.py` — Appended Days `221–230` (`status: "Script Ready"`, `30` total entries in `DAYS_201_220`).
+  - `build_excel.py` — Added `phase_descriptions` entry for `Global Policy & Regional Soil Insights (Days 221–230)`.
+  - `Save_Soil_Reel_Content_Plan.xlsx`, `.csv`, `.md`, `PROGRESS.md` — Rebuilt (`227` items, `228` rows) and updated inventory.
+- **Verification:** `python scripts/rag_content_planner.py check-unique` passed (`0` issues); `python build_excel.py` exported `227` items (`228` rows, zero XML errors).
+- **Next Steps:** Generate videos for `Days 210–230` in batches of 3 via Gemini Chat (`Portrait 9:16`) and process with `scripts/generate_reels.py --from-raw`.
 
 ### 2026-12-15 (Session 11) — Generated & Staged Days 207–209 via Gemini Chat Browser Pipeline
 - **Summary:** Generated 3 vertical `9:16` animated editorial cartoon reels (**Days 207–209**) in Gemini Chat (Plus plan, `Portrait (9:16)` tool; no quota limit hit) and processed all 3 raw downloads (`gemini_generated_video_f74114f6.mp4`, `359eef3e.mp4`, `7c3eb240.mp4`) via `scripts/generate_reels.py --from-raw`.

@@ -1,6 +1,6 @@
 """Shared configuration, .env loader, and status-sync helpers for Save Soil Reel automation."""
 
-import ast
+import csv
 import os
 import re
 import subprocess
@@ -16,6 +16,25 @@ READY_DIR = os.path.join(OUTPUTS_DIR, "ready_to_post")
 RESULT_VIDEOS_DIR = os.path.join(BASE_DIR, "result_videos")
 FINGERPRINTS_PATH = os.path.join(RESULT_VIDEOS_DIR, "video_fingerprints.json")
 PUBLISHED_LOG_PATH = os.path.join(OUTPUTS_DIR, "published_log.json")
+CONTENT_CSV_PATH = os.path.join(BASE_DIR, "Save_Soil_Reel_Content_Plan.csv")
+
+CSV_HEADERS = [
+    "Day",
+    "Prompt",
+    "Caption",
+    "Theme / Concept",
+    "Phase / Batch",
+    "Sarcastic Comic Hook / Uplifting Twist",
+    "Visual Style / Format",
+    "Tone / Angle",
+    "Core Save Soil Pillar",
+    "Region / Context",
+    "On-Screen Text Overlay",
+    "Key Stat / Fact",
+    "Hashtags",
+    "Production Status",
+    "Notes",
+]
 
 
 def load_dotenv(env_path: str | None = None) -> dict[str, str]:
@@ -81,54 +100,71 @@ def parse_day_selection(expr: str) -> list[int]:
     return sorted(days)
 
 
-def load_all_items() -> list[dict]:
-    from part1 import DAYS_1_60
-    from part2 import DAYS_61_125
-    from part3 import DAYS_126_END
-    from part4 import DAYS_201_220
+def _parse_day_value(raw_day: str) -> int | str:
+    s = (raw_day or "").strip()
+    return int(s) if s.isdigit() else s
 
-    return DAYS_1_60 + DAYS_61_125 + DAYS_126_END + DAYS_201_220
+
+def load_all_items() -> list[dict]:
+    """Load all calendar entries from Save_Soil_Reel_Content_Plan.csv (single source of truth)."""
+    if not os.path.exists(CONTENT_CSV_PATH):
+        raise FileNotFoundError(f"Content plan CSV not found: {CONTENT_CSV_PATH}")
+
+    items: list[dict] = []
+    with open(CONTENT_CSV_PATH, encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            raw_day = (row.get("Day") or "").strip()
+            if not raw_day:
+                continue
+            overlay = (row.get("On-Screen Text Overlay") or "").strip()
+            item = {
+                "day": _parse_day_value(raw_day),
+                "prompt": row.get("Prompt") or "",
+                "caption": row.get("Caption") or "",
+                "theme": row.get("Theme / Concept") or "",
+                "phase": row.get("Phase / Batch") or "",
+                "hook": row.get("Sarcastic Comic Hook / Uplifting Twist") or "",
+                "style": row.get("Visual Style / Format") or "",
+                "tone": row.get("Tone / Angle") or "",
+                "pillar": row.get("Core Save Soil Pillar") or "",
+                "region": row.get("Region / Context") or "",
+                "stat": row.get("Key Stat / Fact") or "—",
+                "hashtags": row.get("Hashtags") or "—",
+                "status": (row.get("Production Status") or "Not Started").strip(),
+                "notes": row.get("Notes") or "—",
+            }
+            if overlay and overlay != "—":
+                item["text_overlay_override"] = overlay
+            items.append(item)
+    return items
 
 
 def update_entry_status(day: int, new_status: str, rebuild_exports: bool = True) -> bool:
-    """Update the 'status' field for an integer day across part1.py..part4.py and rebuild tables."""
-    part_files = ["part4.py", "part3.py", "part2.py", "part1.py"]
+    """Update 'Production Status' for an integer day in Save_Soil_Reel_Content_Plan.csv and rebuild .xlsx/.md."""
+    if not os.path.exists(CONTENT_CSV_PATH):
+        raise FileNotFoundError(f"Content plan CSV not found: {CONTENT_CSV_PATH}")
+
+    with open(CONTENT_CSV_PATH, encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f)
+        fieldnames = reader.fieldnames or CSV_HEADERS
+        rows = list(reader)
+
     updated = False
-    day_pattern = re.compile(rf'^        "day":\s*{day},\s*$')
-    status_pattern = re.compile(r'^(        "status":\s*)"[^"]*"(,\s*)$')
-
-    for fn in part_files:
-        path = os.path.join(BASE_DIR, fn)
-        if not os.path.exists(path):
-            continue
-        with open(path, encoding="utf-8") as f:
-            lines = f.readlines()
-
-        in_target_dict = False
-        replaced_here = False
-        new_lines = []
-        for line in lines:
-            if re.match(r"^    \{\s*$", line):
-                in_target_dict = False
-            elif day_pattern.match(line):
-                in_target_dict = True
-            elif in_target_dict and status_pattern.match(line):
-                line = status_pattern.sub(rf'\g<1>"{new_status}"\g<2>', line)
-                replaced_here = True
-                in_target_dict = False
-            elif in_target_dict and re.match(r"^    \},\s*$", line):
-                new_lines.append(f'        "status": "{new_status}",\n')
-                replaced_here = True
-                in_target_dict = False
-            new_lines.append(line)
-
-        if replaced_here:
-            candidate = "".join(new_lines)
-            ast.parse(candidate)
-            with open(path, "w", encoding="utf-8") as f:
-                f.write(candidate)
+    target = str(day)
+    for row in rows:
+        if (row.get("Day") or "").strip() == target:
+            row["Production Status"] = new_status
             updated = True
             break
+
+    if updated:
+        tmp_csv = CONTENT_CSV_PATH + ".tmp"
+        with open(tmp_csv, "w", encoding="utf-8-sig", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=fieldnames)
+            writer.writeheader()
+            writer.writerows(rows)
+        os.replace(tmp_csv, CONTENT_CSV_PATH)
 
     if updated and rebuild_exports:
         subprocess.run([sys.executable, os.path.join(BASE_DIR, "build_excel.py")], check=True)

@@ -9,9 +9,7 @@ from pypdf import PdfReader
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, BASE_DIR)
 
-from part1 import DAYS_1_60
-from part2 import DAYS_61_125
-from part3 import DAYS_126_END
+from scripts.config import load_all_items
 
 ASIA_PDF = os.path.join(BASE_DIR, "Source_documents", "Asia - Soil Revitalization Global Policy Draft.pdf")
 GLOBAL_PDF = os.path.join(BASE_DIR, "Source_documents", "Soil Revitalization Global Policy Draft.pdf")
@@ -32,7 +30,7 @@ def extract_pages_text(pdf_path: str, page_numbers_1based: list[int]) -> dict[st
 
 
 def build_existing_index() -> list[dict]:
-    items = DAYS_1_60 + DAYS_61_125 + DAYS_126_END
+    items = load_all_items()
     return [
         {
             "day": x["day"],
@@ -61,9 +59,10 @@ def main() -> None:
         248, 249, 251, 253, 254, 255,    # Ch 4 Solution Matrix
     ]
 
+    items = build_existing_index()
     digest = {
-        "existing_count": len(DAYS_1_60) + len(DAYS_61_125) + len(DAYS_126_END),
-        "existing_entries": build_existing_index(),
+        "existing_count": len(items),
+        "existing_entries": items,
         "asia_pdf_pages": extract_pages_text(ASIA_PDF, asia_pages),
         "global_pdf_pages": extract_pages_text(GLOBAL_PDF, global_pages),
     }
