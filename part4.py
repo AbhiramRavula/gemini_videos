@@ -29,7 +29,7 @@ DAYS_201_220 = [
         "caption": "Asia shows both extremes of nutrient imbalance: booming economies like China (up to 505 kg/ha N, 76% chemical) and India (67% chemical) overload soils with synthetic nitrogen, while least-developed regions average 59 kg/ha from manure and bio-fixation. Balancing natural organic matter (3–6% SOM) with scientific, judicious inputs raises Nitrogen Use Efficiency and protects waterways. ⚖️🌿 #SaveSoil #NutrientBalance #SoilBiology #AsiaAgriculture",
         "stat": "China: 505 kg/ha N (76% chemical) vs. Laos: 59 kg/ha; India: 67% chemical N",
         "notes": "YT Title: 505 kg vs 59 kg: Asia's Wild Nitrogen Imbalance Explained ⚖️🌱 #Shorts | X Post: From 505 kg/ha chemical-heavy nitrogen in China to 59 kg/ha natural inputs in Laos, Asia's soils need balance. 3–6% SOM boosts nutrient efficiency naturally. #SaveSoil",
-        "status": "Video Generated",
+        "status": "Posted (IG)",
     },
     {
         "day": 203,
@@ -104,7 +104,7 @@ DAYS_201_220 = [
         "caption": "Asia has the highest share of severely eroded land on Earth—over 663 million hectares affected, with monsoon water erosion hitting South & Southeast Asia (55 Mha+) and wind erosion sweeping arid Central & East Asia (67 Mha). Keeping soil covered with living roots, mulch, and 3–6% SOM shields topsoil from both wind and downpours. 🌧️🌬️ #SaveSoil #StopErosion #Asia #WaterRetention",
         "stat": "663 Mha eroded in Asia; 55 Mha water erosion (South Asia) & 67 Mha wind erosion (Central/West Asia)",
         "notes": "YT Title: 663 Million Hectares: Wind vs Monsoon Stealing Asia's Topsoil 🌧️🌬️ #Shorts | X Post: 663 Mha of Asian land faces erosion from monsoon runoff & dryland winds. Living cover + 3–6% SOM locks topsoil in place. #SaveSoil",
-        "status": "Script Ready",
+        "status": "Video Generated",
     },
     {
         "day": 208,
@@ -119,7 +119,7 @@ DAYS_201_220 = [
         "caption": "Farmers know soil is degrading, yet switching practices requires new tools, cover-crop seeds, and income protection during the transition years. That's why Save Soil recommends government-backed free seed access, shared equipment lending hubs, and transition incentives—so every small farmer can rebuild 3–6% SOM without financial risk. 🛠️🌱 #SaveSoil #SupportFarmers #AgPolicy #JustTransition",
         "stat": "Free cover-crop seeds + shared SSM equipment lending lower farmer transition risk",
         "notes": "YT Title: Why Farmers Need a Bridge to Switch to Living Soil 🛠️🌱 #Shorts | X Post: Switching to regenerative soil takes new tools & cover seeds. Free seeds + shared equipment lending make the transition risk-free for small farmers. #SaveSoil",
-        "status": "Script Ready",
+        "status": "Video Generated",
     },
     {
         "day": 209,
@@ -134,7 +134,7 @@ DAYS_201_220 = [
         "caption": "Would you take medicine without a diagnosis? Farming without regular biological, physical, and chemical soil testing leads to wasted money and damaged land. Inspired by models like France's free soil-sampling scheme and Asia's Soil Health Cards, affordable lab access empowers farmers to rebuild 3–6% SOM with precision! 🔬🌾 #SaveSoil #SoilTesting #SoilHealthCard #SmartFarming",
         "stat": "Biological + physical + chemical testing (modeled on free sampling like France) guides targeted SOM care",
         "notes": "YT Title: Stop Prescribing Chemicals Without Testing the Soil First 🔬🌾 #Shorts | X Post: Blind chemical dosing wastes money & hurts microbes. Free/nominal biological soil testing lets farmers target 3–6% SOM precisely! #SaveSoil",
-        "status": "Script Ready",
+        "status": "Video Generated",
     },
     {
         "day": 210,

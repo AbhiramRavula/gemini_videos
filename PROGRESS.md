@@ -7,17 +7,17 @@ Update this file at the end of every work session so no context or progress is l
 
 ## 1. Current Baseline & Inventory
 
-- **Last Updated:** 2026-12-14
+- **Last Updated:** 2026-12-15
 - **Total Structured Entries:** **217** (`215` numbered days + `2` Bonus 9:16 packages)
   - [`part1.py`](part1.py): `60` entries (Days `1–60` — `Posted`)
   - [`part2.py`](part2.py): `65` entries (Days `61–125` — `Posted`)
   - [`part3.py`](part3.py): `72` entries (Days `126–155`, Days `161–200` — `Posted`; `Bonus 1`, `Bonus 2` — `Not Started`)
-  - [`part4.py`](part4.py): `20` entries (Day `201` — `Posted (IG)`; Days `202–206` — `Video Generated`; Days `207–220` — `Script Ready` 9:16 animated editorial cartoons from `Source_documents/`)
+  - [`part4.py`](part4.py): `20` entries (Days `201–202` — `Posted (IG)`; Days `203–209` — `Video Generated`; Days `210–220` — `Script Ready` 9:16 animated editorial cartoons from `Source_documents/`)
 - **Compiled Outputs:**
-  - [`Save_Soil_Reel_Content_Plan.xlsx`](Save_Soil_Reel_Content_Plan.xlsx) (`107,514` bytes, 3 sheets: `Content Calendar`, `Overview & Gaps`, `System Prompt & Tips`; `Day`, `Prompt`, `Caption` in Columns A–C)
-  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`254,982` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
-  - [`Save_Soil_Reel_Content_Plan.md`](Save_Soil_Reel_Content_Plan.md) (`574,616` bytes, Markdown mirror with overview tables, full 15-column `Content Calendar` table with `Day`, `Prompt`, `Caption` first, and raw copy-paste cards)
-- **Production Status (Reels Filmed/Generated/Posted):** `196 / 217` marked `Posted` / `Posted (IG)` (`Days 1–155`, `161–201`), `5 / 217` `Video Generated` (`Days 202–206` in `result_videos/`), `14 / 217` `Script Ready` (`Days 207–220`), `2 / 217` `Not Started` (`Bonus 1–2`).
+  - [`Save_Soil_Reel_Content_Plan.xlsx`](Save_Soil_Reel_Content_Plan.xlsx) (`107,512` bytes, 3 sheets: `Content Calendar`, `Overview & Gaps`, `System Prompt & Tips`; `Day`, `Prompt`, `Caption` in Columns A–C)
+  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`254,987` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
+  - [`Save_Soil_Reel_Content_Plan.md`](Save_Soil_Reel_Content_Plan.md) (`574,626` bytes, Markdown mirror with overview tables, full 15-column `Content Calendar` table with `Day`, `Prompt`, `Caption` first, and raw copy-paste cards)
+- **Production Status (Reels Filmed/Generated/Posted):** `197 / 217` marked `Posted` / `Posted (IG)` (`Days 1–155`, `161–202`), `7 / 217` `Video Generated` (`Days 203–209` in `result_videos/`), `11 / 217` `Script Ready` (`Days 210–220`), `2 / 217` `Not Started` (`Bonus 1–2`).
 
 ---
 
@@ -43,7 +43,7 @@ Update this file at the end of every work session so no context or progress is l
 | Global Policy, Carbon & Micro-Heroes (Days 161–180) | 20 | `part3.py` | Yes | Posted |
 | Untapped Science & Policy Narratives (Days 181–190) | 10 | `part3.py` | Yes | Posted |
 | Untapped Soil, Food & Policy Angles (Days 191–200) | 10 | `part3.py` | Yes | Posted |
-| Global & Asia Policy Cartoon Reels (Days 201–220) | 20 | `part4.py` | Yes | 1 Posted (`201`), 5 Generated (`202–206`), 14 Script Ready (`207–220`) |
+| Global & Asia Policy Cartoon Reels (Days 201–220) | 20 | `part4.py` | Yes | 2 Posted (`201–202`), 7 Generated (`203–209`), 11 Script Ready (`210–220`) |
 | Bonus Production Reels (Viral 9:16 Packages) | 2 | `part3.py` | Yes | Not Started |
 
 ---
@@ -60,6 +60,24 @@ Update this file at the end of every work session so no context or progress is l
 ---
 
 ## 4. Session Log
+
+### 2026-12-15 (Session 11) — Generated & Staged Days 207–209 via Gemini Chat Browser Pipeline
+- **Summary:** Generated 3 vertical `9:16` animated editorial cartoon reels (**Days 207–209**) in Gemini Chat (Plus plan, `Portrait (9:16)` tool; no quota limit hit) and processed all 3 raw downloads (`gemini_generated_video_f74114f6.mp4`, `359eef3e.mp4`, `7c3eb240.mp4`) via `scripts/generate_reels.py --from-raw`.
+- **Files Produced / Updated:**
+  - `result_videos/day_207.mp4`, `result_videos/day_208.mp4`, `result_videos/day_209.mp4` — Verified `9:16` H.264/AAC final reels (raw downloads archived in `outputs/raw/`).
+  - `outputs/ready_to_post/day_207`..`day_209` — Staged `final_reel.mp4`, platform captions, and `metadata.json`.
+  - `result_videos/video_fingerprints.json` — Updated SHA-256 + 4-frame dHash fingerprints for Days 207–209.
+  - `part4.py`, `Save_Soil_Reel_Content_Plan.xlsx`, `.csv`, `.md`, `PROGRESS.md` — Synced Days `207–209` status to `"Video Generated"`.
+- **Verification:** Quality & uniqueness checks passed for all 3 (`720x1280` raw, `10.0s`; `motion_mad`: `72.17`, `44.85`, `61.36`; `0` duplicates), and `build_excel.py` exported `217` items (`218` rows).
+- **Next Steps:** Publish Day `203` tomorrow (`python scripts/publish_instagram.py --day 203 --tag consciousplanet`), and generate **Days 210–212** in Gemini Chat.
+
+### 2026-12-15 (Session 10) — Published Day 202 Reel to Instagram
+- **Summary:** Validated and published **Day 202** (*The 505 kg vs. 59 kg Nitrogen Seesaw*) to Instagram via Meta Graph API resumable upload with `@consciousplanet` tag, and synced `Production Status` across all tables.
+- **Files Modified / Created:**
+  - `outputs/published_log.json` — Recorded Day `202` (`media_id: 17921648109518017`).
+  - `part4.py`, `Save_Soil_Reel_Content_Plan.xlsx`, `.csv`, `.md`, `PROGRESS.md` — Synced Day `202` status to `"Posted (IG)"`.
+- **Verification:** `python scripts/publish_instagram.py --day 202 --tag consciousplanet` succeeded (`Instagram Media ID: 17921648109518017`); `build_excel.py` exported `217` items (`218` rows).
+- **Next Steps:** Publish Day `203` tomorrow (`python scripts/publish_instagram.py --day 203 --tag consciousplanet`), and generate **Days 207–220** in Gemini Chat.
 
 ### 2026-12-14 (Session 9) — Added Local RAG Content Planner, Project Rules & Daily Automation
 - **Summary:** Merged `debug_unexpected_error` into `main`, added `scripts/rag_content_planner.py` (BM25 + uniqueness validator indexing `803` chunks from both PDFs in `Source_documents/`), codified mandatory table status-sync and no-overlay rules in `AGENT.md`, and created the **Daily Save Soil Reels** scheduled automation (9:00 AM IST daily).
