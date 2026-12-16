@@ -7,17 +7,17 @@ Update this file at the end of every work session so no context or progress is l
 
 ## 1. Current Baseline & Inventory
 
-- **Last Updated:** 2026-12-15
+- **Last Updated:** 2026-12-16
 - **Total Structured Entries:** **227** (`225` numbered days + `2` Bonus 9:16 packages)
   - [`part1.py`](part1.py): `60` entries (Days `1–60` — `Posted`)
   - [`part2.py`](part2.py): `65` entries (Days `61–125` — `Posted`)
   - [`part3.py`](part3.py): `72` entries (Days `126–155`, Days `161–200` — `Posted`; `Bonus 1`, `Bonus 2` — `Not Started`)
-  - [`part4.py`](part4.py): `30` entries (Days `201–202` — `Posted (IG)`; Days `203–209` — `Video Generated`; Days `210–230` — `Script Ready` 9:16 animated editorial cartoons from `Source_documents/`)
+  - [`part4.py`](part4.py): `30` entries (Days `201–203` — `Posted (IG)`; Days `204–212` — `Video Generated`; Days `213–230` — `Script Ready` 9:16 animated editorial cartoons from `Source_documents/`)
 - **Compiled Outputs:**
-  - [`Save_Soil_Reel_Content_Plan.xlsx`](Save_Soil_Reel_Content_Plan.xlsx) (`114,534` bytes, 3 sheets: `Content Calendar`, `Overview & Gaps`, `System Prompt & Tips`; `Day`, `Prompt`, `Caption` in Columns A–C)
-  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`274,215` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
-  - [`Save_Soil_Reel_Content_Plan.md`](Save_Soil_Reel_Content_Plan.md) (`615,984` bytes, Markdown mirror with overview tables, full 15-column `Content Calendar` table with `Day`, `Prompt`, `Caption` first, and raw copy-paste cards)
-- **Production Status (Reels Filmed/Generated/Posted):** `197 / 227` marked `Posted` / `Posted (IG)` (`Days 1–155`, `161–202`), `7 / 227` `Video Generated` (`Days 203–209` in `result_videos/`), `21 / 227` `Script Ready` (`Days 210–230`), `2 / 227` `Not Started` (`Bonus 1–2`).
+  - [`Save_Soil_Reel_Content_Plan.xlsx`](Save_Soil_Reel_Content_Plan.xlsx) (`114,533` bytes, 3 sheets: `Content Calendar`, `Overview & Gaps`, `System Prompt & Tips`; `Day`, `Prompt`, `Caption` in Columns A–C)
+  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`274,220` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
+  - [`Save_Soil_Reel_Content_Plan.md`](Save_Soil_Reel_Content_Plan.md) (`615,994` bytes, Markdown mirror with overview tables, full 15-column `Content Calendar` table with `Day`, `Prompt`, `Caption` first, and raw copy-paste cards)
+- **Production Status (Reels Filmed/Generated/Posted):** `198 / 227` marked `Posted` / `Posted (IG)` (`Days 1–155`, `161–203`), `9 / 227` `Video Generated` (`Days 204–212` in `result_videos/`), `18 / 227` `Script Ready` (`Days 213–230`), `2 / 227` `Not Started` (`Bonus 1–2`).
 
 ---
 
@@ -43,7 +43,7 @@ Update this file at the end of every work session so no context or progress is l
 | Global Policy, Carbon & Micro-Heroes (Days 161–180) | 20 | `part3.py` | Yes | Posted |
 | Untapped Science & Policy Narratives (Days 181–190) | 10 | `part3.py` | Yes | Posted |
 | Untapped Soil, Food & Policy Angles (Days 191–200) | 10 | `part3.py` | Yes | Posted |
-| Global & Asia Policy Cartoon Reels (Days 201–220) | 20 | `part4.py` | Yes | 2 Posted (`201–202`), 7 Generated (`203–209`), 11 Script Ready (`210–220`) |
+| Global & Asia Policy Cartoon Reels (Days 201–220) | 20 | `part4.py` | Yes | 3 Posted (`201–203`), 9 Generated (`204–212`), 8 Script Ready (`213–220`) |
 | Global Policy & Regional Soil Insights (Days 221–230) | 10 | `part4.py` | Yes | 10 Script Ready (`221–230`) |
 | Bonus Production Reels (Viral 9:16 Packages) | 2 | `part3.py` | Yes | Not Started |
 
@@ -61,6 +61,21 @@ Update this file at the end of every work session so no context or progress is l
 ---
 
 ## 4. Session Log
+
+### 2026-12-16 (Session 15) — Upgraded RAG Pipeline Across All 8 Regional & Global PDFs
+- **Summary:** Indexed all 8 PDFs in `Source_documents/` (`Africa`, `Asia`, `Europe`, `LAC`, `MENA`, `North America`, `Oceania`, and `Global` Policy Drafts -> `725` clean chunks in `scripts/rag_index.json`) and upgraded `scripts/rag_content_planner.py` with regional tagging/filtering (`--region`), bibliography/DOI noise filtering, cross-PDF boilerplate deduplication, auto-stale index rebuilds, and a new `coverage` command.
+- **Files Modified:**
+  - `scripts/rag_content_planner.py` — Added `infer_region_from_pdf()`, `is_noise_chunk()`, auto-stale `load_index()`, `--region` flags on `query`/`suggest-untapped`, and `cmd_coverage()`.
+  - `PROGRESS.md` — Logged Session 15.
+- **Verification:** `python scripts/rag_content_planner.py index` (`725` chunks from `8` PDFs), `coverage`, and `suggest-untapped --count 3 --region Africa` all passed.
+
+### 2026-12-16 (Session 14) — Generated Days 210–212 & Published Day 203 to Instagram
+- **Summary:** Published **Day 203** (*The Biomagnification Kitchen*) live to Instagram (`Media ID: 18096647522703300`) with `@consciousplanet` tag, and generated + staged 3 new vertical `9:16` animated editorial cartoon reels (**Days 210–212**) via Gemini Chat (`Portrait 9:16`) + `scripts/generate_reels.py --from-raw`.
+- **Files Produced / Updated:**
+  - `outputs/published_log.json` — Recorded Day `203` (`media_id: 18096647522703300`).
+  - `result_videos/day_210.mp4`..`day_212.mp4` & `outputs/ready_to_post/day_210`..`day_212` — Verified `9:16` H.264/AAC final reels (`motion_mad`: `41.31`, `23.49`, `58.58`; `0` duplicates).
+  - `Save_Soil_Reel_Content_Plan.csv`, `.xlsx`, `.md`, `PROGRESS.md` — Synced Day `203` to `"Posted (IG)"` and Days `210–212` to `"Video Generated"` (`227` items, `228` rows).
+- **Next Steps:** Publish Day `204` tomorrow (`python scripts/publish_instagram.py --day 204 --tag consciousplanet`), and generate **Days 213–215** in Gemini Chat.
 
 ### 2026-12-15 (Session 13) — Consolidated Pipeline Around `Save_Soil_Reel_Content_Plan.csv` as Single Source of Truth
 - **Summary:** Refactored `scripts/config.py`, `build_excel.py`, `scripts/rag_content_planner.py`, and `scripts/extract_pdf_facts.py` so `Save_Soil_Reel_Content_Plan.csv` is the single source of truth for all 227 entries, while `build_excel.py` continues to keep `Save_Soil_Reel_Content_Plan.xlsx` and `Save_Soil_Reel_Content_Plan.md` synchronized from the CSV.

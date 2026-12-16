@@ -63,6 +63,32 @@ def chunk_text(text: str, max_words: int = 180, overlap_words: int = 40) -> list
     return chunks
 
 
+def infer_region_from_pdf(pdf_name: str) -> str:
+    prefix = pdf_name.split(" - ", 1)[0].strip() if " - " in pdf_name else ""
+    mapping = {
+        "Africa": "Africa",
+        "Asia": "Asia",
+        "Europe": "Europe",
+        "LAC": "LAC",
+        "MENA": "MENA",
+        "North America": "North America",
+        "Oceania": "Oceania",
+    }
+    return mapping.get(prefix, "Global")
+
+
+def is_noise_chunk(text: str) -> bool:
+    low = text.lower()
+    if any(skip in low for skip in ("table of contents", "acknowledgement", "list of figures", "list of tables")):
+        return True
+    # Filter bibliography / reference list chunks packed with DOIs, URLs, or et al. citations
+    url_hits = len(re.findall(r"https?://|doi\.org", low))
+    year_parens = len(re.findall(r"\(\d{4}\)\.", text))
+    if url_hits >= 2 or year_parens >= 2:
+        return True
+    return False
+
+
 def build_index() -> dict:
     """Extract and index all pages from PDFs in Source_documents/."""
     pdf_files = sorted(glob.glob(os.path.join(SOURCE_DIR, "*.pdf")))
@@ -71,15 +97,20 @@ def build_index() -> dict:
 
     chunks = []
     df = Counter()
+    sources_meta = {}
     for pdf_path in pdf_files:
         pdf_name = os.path.basename(pdf_path)
+        region = infer_region_from_pdf(pdf_name)
+        sources_meta[pdf_name] = int(os.path.getmtime(pdf_path))
         reader = PdfReader(pdf_path)
         for page_idx, page in enumerate(reader.pages, start=1):
             raw = (page.extract_text() or "").strip()
             cleaned = re.sub(r"\s+", " ", raw)
-            if len(cleaned) < 100:
+            if len(cleaned) < 100 or is_noise_chunk(cleaned):
                 continue
             for sub_idx, chunk in enumerate(chunk_text(cleaned), start=1):
+                if is_noise_chunk(chunk):
+                    continue
                 tokens = tokenize(chunk)
                 if len(tokens) < 15:
                     continue
@@ -90,6 +121,7 @@ def build_index() -> dict:
                     {
                         "id": f"{pdf_name}#p{page_idx}c{sub_idx}",
                         "source": pdf_name,
+                        "region": region,
                         "page": page_idx,
                         "text": chunk,
                         "len": len(tokens),
@@ -101,6 +133,7 @@ def build_index() -> dict:
     index = {
         "total_chunks": len(chunks),
         "avg_len": avg_len,
+        "sources": sources_meta,
         "df": dict(df),
         "chunks": chunks,
     }
@@ -111,10 +144,16 @@ def build_index() -> dict:
 
 
 def load_index() -> dict:
+    pdf_files = sorted(glob.glob(os.path.join(SOURCE_DIR, "*.pdf")))
+    current_sources = {os.path.basename(p): int(os.path.getmtime(p)) for p in pdf_files}
     if not os.path.exists(INDEX_PATH):
         return build_index()
     with open(INDEX_PATH, encoding="utf-8") as f:
-        return json.load(f)
+        index = json.load(f)
+    if index.get("sources") != current_sources:
+        print("[RAG] Detected new or updated PDFs in Source_documents/ — rebuilding index...")
+        return build_index()
+    return index
 
 
 def bm25_score(query_tokens: list[str], chunk: dict, index: dict, k1: float = 1.5, b: float = 0.75) -> float:
@@ -141,23 +180,27 @@ def jaccard_similarity(tokens_a: set[str], tokens_b: set[str]) -> float:
     return len(tokens_a & tokens_b) / len(tokens_a | tokens_b)
 
 
-def cmd_query(query: str, top_k: int) -> None:
+def cmd_query(query: str, top_k: int, region: str | None = None) -> None:
     index = load_index()
     q_tokens = tokenize(query)
     if not q_tokens:
         print("Query has no searchable tokens after stopword removal.")
         return
 
+    region_norm = region.strip().lower() if region else None
     scored = []
     for chunk in index["chunks"]:
+        if region_norm and chunk.get("region", "").lower() != region_norm:
+            continue
         s = bm25_score(q_tokens, chunk, index)
         if s > 0:
             scored.append((s, chunk))
     scored.sort(key=lambda x: x[0], reverse=True)
 
-    print(f"Top {min(top_k, len(scored))} RAG matches for '{query}':\n")
+    scope = f" (region={region})" if region else ""
+    print(f"Top {min(top_k, len(scored))} RAG matches for '{query}'{scope}:\n")
     for rank, (score, chunk) in enumerate(scored[:top_k], start=1):
-        print(f"[{rank}] ({score:.2f}) {chunk['source']} — Page {chunk['page']}")
+        print(f"[{rank}] ({score:.2f}) [{chunk.get('region', 'Global')}] {chunk['source']} — Page {chunk['page']}")
         print(f"    {chunk['text'][:380]}...\n")
 
     entries = load_all_calendar_entries()
@@ -175,7 +218,7 @@ def cmd_query(query: str, top_k: int) -> None:
             print(f"  - Day {item['day']}: {item['theme']} ({item['region']})")
 
 
-def cmd_suggest_untapped(count: int) -> None:
+def cmd_suggest_untapped(count: int, region: str | None = None) -> None:
     index = load_index()
     entries = load_all_calendar_entries()
 
@@ -187,10 +230,13 @@ def cmd_suggest_untapped(count: int) -> None:
     for e in entries:
         existing_nums.update(re.findall(r"\d+(?:\.\d+)?%", f"{e['theme']} {e.get('stat', '')} {e['caption']}"))
 
+    region_norm = region.strip().lower() if region else None
     candidates = []
     for chunk in index["chunks"]:
+        if region_norm and chunk.get("region", "").lower() != region_norm:
+            continue
         text = chunk["text"]
-        if any(skip in text.lower() for skip in ("table of contents", "references", "bibliography", "acknowledgement")):
+        if is_noise_chunk(text):
             continue
         c_tokens = set(chunk["tf"].keys())
         max_sim = max((jaccard_similarity(c_tokens, et) for et in existing_token_sets), default=0.0)
@@ -198,25 +244,63 @@ def cmd_suggest_untapped(count: int) -> None:
         new_nums = chunk_nums - existing_nums
         # Prefer fact-rich chunks with low overlap to existing entries
         novelty = (1.0 - max_sim) + 0.15 * min(3, len(new_nums))
-        candidates.append((novelty, max_sim, sorted(new_nums), chunk))
+        candidates.append((novelty, max_sim, sorted(new_nums), c_tokens, chunk))
 
     candidates.sort(key=lambda x: x[0], reverse=True)
     selected = []
     seen_pages = set()
-    for novelty, max_sim, new_nums, chunk in candidates:
+    selected_token_sets = []
+    for novelty, max_sim, new_nums, c_tokens, chunk in candidates:
         page_key = (chunk["source"], chunk["page"] // 3)
         if page_key in seen_pages:
             continue
+        # Deduplicate shared boilerplate across Global & Regional drafts
+        if any(jaccard_similarity(c_tokens, st) >= 0.45 for st in selected_token_sets):
+            continue
         seen_pages.add(page_key)
+        selected_token_sets.append(c_tokens)
         selected.append((novelty, max_sim, new_nums, chunk))
         if len(selected) >= count:
             break
 
-    print(f"Top {len(selected)} untapped source passages (low overlap with existing {len(entries)} entries):\n")
+    scope = f" in region '{region}'" if region else ""
+    print(f"Top {len(selected)} untapped source passages{scope} (low overlap with existing {len(entries)} entries):\n")
     for idx, (novelty, max_sim, new_nums, chunk) in enumerate(selected, start=1):
         nums_str = ", ".join(new_nums[:5]) if new_nums else "none"
-        print(f"[{idx}] {chunk['source']} — Page {chunk['page']} (overlap={max_sim:.2f}, new % stats={nums_str})")
+        print(f"[{idx}] [{chunk.get('region', 'Global')}] {chunk['source']} — Page {chunk['page']} (overlap={max_sim:.2f}, new % stats={nums_str})")
         print(f"    {chunk['text'][:420]}...\n")
+
+
+def cmd_coverage() -> None:
+    index = load_index()
+    entries = load_all_calendar_entries()
+
+    chunk_counts = Counter(c.get("region", "Global") for c in index["chunks"])
+    entry_counts = Counter()
+    for e in entries:
+        reg = e.get("region", "").lower()
+        if "mena" in reg or "middle east" in reg or "iran" in reg or "egypt" in reg:
+            entry_counts["MENA"] += 1
+        elif any(k in reg for k in ("africa", "kenya", "ethiopia", "nigeria")):
+            entry_counts["Africa"] += 1
+        elif any(k in reg for k in ("india", "asia", "china", "japan", "mongolia", "indonesia", "kazakhstan")):
+            entry_counts["Asia"] += 1
+        elif any(k in reg for k in ("europe", "eu", "ukraine", "uk", "france")):
+            entry_counts["Europe"] += 1
+        elif any(k in reg for k in ("latin", "lac", "argentina", "brazil", "caribbean", "amazon")):
+            entry_counts["LAC"] += 1
+        elif "north america" in reg or "us" in reg:
+            entry_counts["North America"] += 1
+        elif "oceania" in reg or "pacific" in reg or "australia" in reg or "fiji" in reg:
+            entry_counts["Oceania"] += 1
+        else:
+            entry_counts["Global"] += 1
+
+    print(f"RAG Coverage Report ({len(index['sources'])} PDFs, {index['total_chunks']} chunks | {len(entries)} calendar entries):\n")
+    print(f"{'Region':<16} {'PDF Chunks':>12} {'Calendar Reels':>16}")
+    print("-" * 46)
+    for region in sorted(set(chunk_counts) | set(entry_counts)):
+        print(f"{region:<16} {chunk_counts[region]:>12} {entry_counts[region]:>16}")
 
 
 def cmd_check_unique(json_path: str, threshold: float) -> None:
@@ -272,9 +356,13 @@ def main() -> None:
     q_p = sub.add_parser("query", help="Search PDF chunks by topic/region and show related existing days")
     q_p.add_argument("text", help="Search query")
     q_p.add_argument("--top", type=int, default=6, help="Number of results")
+    q_p.add_argument("--region", help="Optional region filter (Africa, Asia, Europe, LAC, MENA, North America, Oceania, Global)")
 
     s_p = sub.add_parser("suggest-untapped", help="Surface untapped PDF passages for new 10-day batches")
     s_p.add_argument("--count", type=int, default=10, help="Number of passages to suggest")
+    s_p.add_argument("--region", help="Optional region filter (Africa, Asia, Europe, LAC, MENA, North America, Oceania, Global)")
+
+    sub.add_parser("coverage", help="Show indexed PDF chunk counts vs calendar reel counts by region")
 
     c_p = sub.add_parser("check-unique", help="Validate a JSON list of candidate entries for uniqueness")
     c_p.add_argument("json_path", help="Path to candidate JSON list")
@@ -284,9 +372,11 @@ def main() -> None:
     if args.cmd == "index":
         build_index()
     elif args.cmd == "query":
-        cmd_query(args.text, args.top)
+        cmd_query(args.text, args.top, region=args.region)
     elif args.cmd == "suggest-untapped":
-        cmd_suggest_untapped(args.count)
+        cmd_suggest_untapped(args.count, region=args.region)
+    elif args.cmd == "coverage":
+        cmd_coverage()
     elif args.cmd == "check-unique":
         cmd_check_unique(args.json_path, args.threshold)
 
