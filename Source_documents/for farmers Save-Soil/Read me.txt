@@ -1,0 +1,10 @@
+Conscious Planet | Sustainable Soil Management
+https://consciousplanet.org/en/save-soil/soil-policy/sustainable-soil-management
+
+Open Practices.csv in Excel and turn on Filter and Wrap Text. Each row represents one practice button in one land-use panel. Use the tab ID to find its complete context and bibliography in Soil-data.csv. Economic benefits may include case studies that follow that heading. Source wording and spelling vary. The three unnamed buttons contain only empty headings.
+
+For a crop, open Soil-data.csv and filter Record type to Crop filter. Search Selection or soils for the crop. Filter results can contain multiple zones or land uses. The first match columns are for convenience. Read the full text for all matches. Practice filter works the same way. The filters were selected individually per country. The export does not enumerate combinations of multiple filters.
+
+The master file includes country previews, zone previews, expanded tabs with references, filter results and the government overview with eight handbook links. Consecutive parts of a record join in numerical order without a separator. Links.csv lists link occurrences in page order by record ID. The linked documents and external pages are not embedded. Coverage.csv includes every country and territory menu entry, including those with no published zone. Counts include repetitions across regions. The site lists two sets of cards under Vietnam's Tropical - Lowland option. Both are retained. Finland and Germany each include an unnamed tab.
+
+CSV files use UTF-8 with BOM. A leading apostrophe protects formula-like text in spreadsheets. The source website provides the recommendations. No independent agronomic validation was performed.
