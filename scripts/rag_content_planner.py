@@ -6,6 +6,7 @@ that new 10-day batches have no duplicate or near-duplicate ideas.
 """
 
 import argparse
+import csv
 import glob
 import json
 import math
@@ -27,6 +28,7 @@ except ImportError:
     from PyPDF2 import PdfReader
 
 SOURCE_DIR = os.path.join(BASE_DIR, "Source_documents")
+PRACTICES_CSV = os.path.join(SOURCE_DIR, "for farmers Save-Soil", "Practices.csv")
 INDEX_PATH = os.path.join(SCRIPT_DIR, "rag_index.json")
 
 STOPWORDS = {
@@ -89,19 +91,47 @@ def is_noise_chunk(text: str) -> bool:
     return False
 
 
-def build_index() -> dict:
-    """Extract and index all pages from PDFs in Source_documents/."""
+def _current_sources_meta() -> dict[str, int]:
     pdf_files = sorted(glob.glob(os.path.join(SOURCE_DIR, "*.pdf")))
-    if not pdf_files:
-        raise FileNotFoundError(f"No PDF files found in {SOURCE_DIR}")
+    meta = {os.path.basename(p): int(os.path.getmtime(p)) for p in pdf_files}
+    if os.path.exists(PRACTICES_CSV):
+        meta["Practices.csv"] = int(os.path.getmtime(PRACTICES_CSV))
+    return meta
+
+
+def build_index() -> dict:
+    """Extract and index all PDFs in Source_documents/ and farmer Practices.csv."""
+    pdf_files = sorted(glob.glob(os.path.join(SOURCE_DIR, "*.pdf")))
+    if not pdf_files and not os.path.exists(PRACTICES_CSV):
+        raise FileNotFoundError(f"No PDF files or Practices.csv found in {SOURCE_DIR}")
 
     chunks = []
     df = Counter()
-    sources_meta = {}
+    sources_meta = _current_sources_meta()
+
+    def _add_chunk(cid: str, source: str, source_type: str, region: str, page: int, text: str) -> None:
+        tokens = tokenize(text)
+        if len(tokens) < 15:
+            return
+        tf = Counter(tokens)
+        for term in tf:
+            df[term] += 1
+        chunks.append(
+            {
+                "id": cid,
+                "source": source,
+                "source_type": source_type,
+                "region": region,
+                "page": page,
+                "text": text,
+                "len": len(tokens),
+                "tf": dict(tf),
+            }
+        )
+
     for pdf_path in pdf_files:
         pdf_name = os.path.basename(pdf_path)
         region = infer_region_from_pdf(pdf_name)
-        sources_meta[pdf_name] = int(os.path.getmtime(pdf_path))
         reader = PdfReader(pdf_path)
         for page_idx, page in enumerate(reader.pages, start=1):
             raw = (page.extract_text() or "").strip()
@@ -111,23 +141,32 @@ def build_index() -> dict:
             for sub_idx, chunk in enumerate(chunk_text(cleaned), start=1):
                 if is_noise_chunk(chunk):
                     continue
-                tokens = tokenize(chunk)
-                if len(tokens) < 15:
+                _add_chunk(f"{pdf_name}#p{page_idx}c{sub_idx}", pdf_name, "pdf", region, page_idx, chunk)
+
+    practice_count = 0
+    if os.path.exists(PRACTICES_CSV):
+        with open(PRACTICES_CSV, encoding="utf-8-sig", newline="") as f:
+            reader = csv.DictReader(f)
+            for row_idx, row in enumerate(reader, start=1):
+                country = (row.get("Country or territory") or "").strip()
+                practice = (row.get("Practice") or "").strip()
+                desc = re.sub(r"\s+", " ", (row.get("Description and supporting text") or "")).strip()
+                econ = re.sub(r"\s+", " ", (row.get("Economic benefits and following case studies") or "")).strip()
+                if not practice or (not desc and not econ):
                     continue
-                tf = Counter(tokens)
-                for term in tf:
-                    df[term] += 1
-                chunks.append(
-                    {
-                        "id": f"{pdf_name}#p{page_idx}c{sub_idx}",
-                        "source": pdf_name,
-                        "region": region,
-                        "page": page_idx,
-                        "text": chunk,
-                        "len": len(tokens),
-                        "tf": dict(tf),
-                    }
-                )
+                zone = (row.get("Agroecological zone") or "").strip()
+                soils = (row.get("Soils") or "").strip()
+                land_use = (row.get("Land use") or "").strip()
+                parts = [f"{country} ({zone}, {land_use}, Soils: {soils}) — Practice: {practice}."]
+                if desc:
+                    parts.append(desc)
+                if econ:
+                    parts.append(f"Economic benefits & case studies: {econ}")
+                full_text = " ".join(parts)
+                # Keep chunks concise for BM25 parity with PDF chunks
+                for sub_idx, chunk in enumerate(chunk_text(full_text, max_words=220, overlap_words=30), start=1):
+                    _add_chunk(f"Practices.csv#r{row_idx}c{sub_idx}", "Practices.csv", "practice", country or "Global", row_idx, chunk)
+                practice_count += 1
 
     avg_len = sum(c["len"] for c in chunks) / max(1, len(chunks))
     index = {
@@ -139,19 +178,18 @@ def build_index() -> dict:
     }
     with open(INDEX_PATH, "w", encoding="utf-8") as f:
         json.dump(index, f, ensure_ascii=False)
-    print(f"Indexed {len(chunks)} chunks from {len(pdf_files)} PDFs -> {INDEX_PATH}")
+    print(f"Indexed {len(chunks)} chunks ({len(pdf_files)} PDFs + {practice_count} farmer practices) -> {INDEX_PATH}")
     return index
 
 
 def load_index() -> dict:
-    pdf_files = sorted(glob.glob(os.path.join(SOURCE_DIR, "*.pdf")))
-    current_sources = {os.path.basename(p): int(os.path.getmtime(p)) for p in pdf_files}
+    current_sources = _current_sources_meta()
     if not os.path.exists(INDEX_PATH):
         return build_index()
     with open(INDEX_PATH, encoding="utf-8") as f:
         index = json.load(f)
     if index.get("sources") != current_sources:
-        print("[RAG] Detected new or updated PDFs in Source_documents/ — rebuilding index...")
+        print("[RAG] Detected new or updated sources in Source_documents/ — rebuilding index...")
         return build_index()
     return index
 
@@ -180,7 +218,7 @@ def jaccard_similarity(tokens_a: set[str], tokens_b: set[str]) -> float:
     return len(tokens_a & tokens_b) / len(tokens_a | tokens_b)
 
 
-def cmd_query(query: str, top_k: int, region: str | None = None) -> None:
+def cmd_query(query: str, top_k: int, region: str | None = None, source_type: str = "all") -> None:
     index = load_index()
     q_tokens = tokenize(query)
     if not q_tokens:
@@ -190,7 +228,9 @@ def cmd_query(query: str, top_k: int, region: str | None = None) -> None:
     region_norm = region.strip().lower() if region else None
     scored = []
     for chunk in index["chunks"]:
-        if region_norm and chunk.get("region", "").lower() != region_norm:
+        if source_type != "all" and chunk.get("source_type", "pdf") != source_type:
+            continue
+        if region_norm and region_norm not in chunk.get("region", "").lower():
             continue
         s = bm25_score(q_tokens, chunk, index)
         if s > 0:
@@ -198,9 +238,10 @@ def cmd_query(query: str, top_k: int, region: str | None = None) -> None:
     scored.sort(key=lambda x: x[0], reverse=True)
 
     scope = f" (region={region})" if region else ""
-    print(f"Top {min(top_k, len(scored))} RAG matches for '{query}'{scope}:\n")
+    print(f"Top {min(top_k, len(scored))} RAG matches for '{query}'{scope} [source_type={source_type}]:\n")
     for rank, (score, chunk) in enumerate(scored[:top_k], start=1):
-        print(f"[{rank}] ({score:.2f}) [{chunk.get('region', 'Global')}] {chunk['source']} — Page {chunk['page']}")
+        loc_label = "Row" if chunk.get("source_type") == "practice" else "Page"
+        print(f"[{rank}] ({score:.2f}) [{chunk.get('region', 'Global')}] {chunk['source']} — {loc_label} {chunk['page']}")
         print(f"    {chunk['text'][:380]}...\n")
 
     entries = load_all_calendar_entries()
@@ -218,7 +259,7 @@ def cmd_query(query: str, top_k: int, region: str | None = None) -> None:
             print(f"  - Day {item['day']}: {item['theme']} ({item['region']})")
 
 
-def cmd_suggest_untapped(count: int, region: str | None = None) -> None:
+def cmd_suggest_untapped(count: int, region: str | None = None, source_type: str = "all") -> None:
     index = load_index()
     entries = load_all_calendar_entries()
 
@@ -233,10 +274,12 @@ def cmd_suggest_untapped(count: int, region: str | None = None) -> None:
     region_norm = region.strip().lower() if region else None
     candidates = []
     for chunk in index["chunks"]:
-        if region_norm and chunk.get("region", "").lower() != region_norm:
+        if source_type != "all" and chunk.get("source_type", "pdf") != source_type:
+            continue
+        if region_norm and region_norm not in chunk.get("region", "").lower():
             continue
         text = chunk["text"]
-        if is_noise_chunk(text):
+        if chunk.get("source_type", "pdf") == "pdf" and is_noise_chunk(text):
             continue
         c_tokens = set(chunk["tf"].keys())
         max_sim = max((jaccard_similarity(c_tokens, et) for et in existing_token_sets), default=0.0)
@@ -251,7 +294,8 @@ def cmd_suggest_untapped(count: int, region: str | None = None) -> None:
     seen_pages = set()
     selected_token_sets = []
     for novelty, max_sim, new_nums, c_tokens, chunk in candidates:
-        page_key = (chunk["source"], chunk["page"] // 3)
+        bucket = chunk["page"] if chunk.get("source_type") == "practice" else chunk["page"] // 3
+        page_key = (chunk["source"], bucket)
         if page_key in seen_pages:
             continue
         # Deduplicate shared boilerplate across Global & Regional drafts
@@ -264,10 +308,11 @@ def cmd_suggest_untapped(count: int, region: str | None = None) -> None:
             break
 
     scope = f" in region '{region}'" if region else ""
-    print(f"Top {len(selected)} untapped source passages{scope} (low overlap with existing {len(entries)} entries):\n")
+    print(f"Top {len(selected)} untapped source passages{scope} [source_type={source_type}] (low overlap with existing {len(entries)} entries):\n")
     for idx, (novelty, max_sim, new_nums, chunk) in enumerate(selected, start=1):
         nums_str = ", ".join(new_nums[:5]) if new_nums else "none"
-        print(f"[{idx}] [{chunk.get('region', 'Global')}] {chunk['source']} — Page {chunk['page']} (overlap={max_sim:.2f}, new % stats={nums_str})")
+        loc_label = "Row" if chunk.get("source_type") == "practice" else "Page"
+        print(f"[{idx}] [{chunk.get('region', 'Global')}] {chunk['source']} — {loc_label} {chunk['page']} (overlap={max_sim:.2f}, new % stats={nums_str})")
         print(f"    {chunk['text'][:420]}...\n")
 
 
@@ -275,7 +320,8 @@ def cmd_coverage() -> None:
     index = load_index()
     entries = load_all_calendar_entries()
 
-    chunk_counts = Counter(c.get("region", "Global") for c in index["chunks"])
+    pdf_counts = Counter(c.get("region", "Global") for c in index["chunks"] if c.get("source_type", "pdf") == "pdf")
+    practice_total = sum(1 for c in index["chunks"] if c.get("source_type") == "practice")
     entry_counts = Counter()
     for e in entries:
         reg = e.get("region", "").lower()
@@ -296,11 +342,11 @@ def cmd_coverage() -> None:
         else:
             entry_counts["Global"] += 1
 
-    print(f"RAG Coverage Report ({len(index['sources'])} PDFs, {index['total_chunks']} chunks | {len(entries)} calendar entries):\n")
+    print(f"RAG Coverage Report ({len(index['sources'])} sources, {index['total_chunks']} chunks | {practice_total} farmer practice chunks | {len(entries)} calendar entries):\n")
     print(f"{'Region':<16} {'PDF Chunks':>12} {'Calendar Reels':>16}")
     print("-" * 46)
-    for region in sorted(set(chunk_counts) | set(entry_counts)):
-        print(f"{region:<16} {chunk_counts[region]:>12} {entry_counts[region]:>16}")
+    for region in sorted(set(pdf_counts) | set(entry_counts)):
+        print(f"{region:<16} {pdf_counts[region]:>12} {entry_counts[region]:>16}")
 
 
 def cmd_check_unique(json_path: str, threshold: float) -> None:
@@ -353,16 +399,18 @@ def main() -> None:
 
     sub.add_parser("index", help="Build/rebuild RAG index from Source_documents/*.pdf")
 
-    q_p = sub.add_parser("query", help="Search PDF chunks by topic/region and show related existing days")
+    q_p = sub.add_parser("query", help="Search PDF & farmer practice chunks by topic/region")
     q_p.add_argument("text", help="Search query")
     q_p.add_argument("--top", type=int, default=6, help="Number of results")
-    q_p.add_argument("--region", help="Optional region filter (Africa, Asia, Europe, LAC, MENA, North America, Oceania, Global)")
+    q_p.add_argument("--region", help="Optional region/country filter")
+    q_p.add_argument("--source-type", choices=["all", "pdf", "practice"], default="all", help="Filter by source type")
 
-    s_p = sub.add_parser("suggest-untapped", help="Surface untapped PDF passages for new 10-day batches")
+    s_p = sub.add_parser("suggest-untapped", help="Surface untapped passages for new 10-day batches")
     s_p.add_argument("--count", type=int, default=10, help="Number of passages to suggest")
-    s_p.add_argument("--region", help="Optional region filter (Africa, Asia, Europe, LAC, MENA, North America, Oceania, Global)")
+    s_p.add_argument("--region", help="Optional region/country filter")
+    s_p.add_argument("--source-type", choices=["all", "pdf", "practice"], default="all", help="Filter by source type")
 
-    sub.add_parser("coverage", help="Show indexed PDF chunk counts vs calendar reel counts by region")
+    sub.add_parser("coverage", help="Show indexed PDF & practice chunk counts vs calendar reel counts")
 
     c_p = sub.add_parser("check-unique", help="Validate a JSON list of candidate entries for uniqueness")
     c_p.add_argument("json_path", help="Path to candidate JSON list")
@@ -372,9 +420,9 @@ def main() -> None:
     if args.cmd == "index":
         build_index()
     elif args.cmd == "query":
-        cmd_query(args.text, args.top, region=args.region)
+        cmd_query(args.text, args.top, region=args.region, source_type=args.source_type)
     elif args.cmd == "suggest-untapped":
-        cmd_suggest_untapped(args.count, region=args.region)
+        cmd_suggest_untapped(args.count, region=args.region, source_type=args.source_type)
     elif args.cmd == "coverage":
         cmd_coverage()
     elif args.cmd == "check-unique":

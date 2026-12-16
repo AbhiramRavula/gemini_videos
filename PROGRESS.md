@@ -62,6 +62,13 @@ Update this file at the end of every work session so no context or progress is l
 
 ## 4. Session Log
 
+### 2026-12-16 (Session 16) — Added Farmer `Practices.csv` Indexing to RAG Pipeline
+- **Summary:** Integrated `Source_documents/for farmers Save-Soil/Practices.csv` (`1,196` non-empty farmer practice & economic case-study entries) into `scripts/rag_content_planner.py`, bringing the RAG index to `3,542` total chunks (`725` PDF chunks across 8 PDFs + `2,817` farmer practice chunks). Added `--source-type` (`all` | `pdf` | `practice`) filtering on `query` and `suggest-untapped`.
+- **Files Modified:**
+  - `scripts/rag_content_planner.py` — Added `PRACTICES_CSV` indexing, `source_type` tagging/filtering, and updated `cmd_coverage()`.
+  - `PROGRESS.md` — Logged Session 16.
+- **Verification:** `python scripts/rag_content_planner.py index` (`3,542` chunks), `coverage`, and `suggest-untapped --count 4 --source-type practice` all passed.
+
 ### 2026-12-16 (Session 15) — Upgraded RAG Pipeline Across All 8 Regional & Global PDFs
 - **Summary:** Indexed all 8 PDFs in `Source_documents/` (`Africa`, `Asia`, `Europe`, `LAC`, `MENA`, `North America`, `Oceania`, and `Global` Policy Drafts -> `725` clean chunks in `scripts/rag_index.json`) and upgraded `scripts/rag_content_planner.py` with regional tagging/filtering (`--region`), bibliography/DOI noise filtering, cross-PDF boilerplate deduplication, auto-stale index rebuilds, and a new `coverage` command.
 - **Files Modified:**
