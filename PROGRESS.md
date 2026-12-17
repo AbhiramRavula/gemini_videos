@@ -7,17 +7,17 @@ Update this file at the end of every work session so no context or progress is l
 
 ## 1. Current Baseline & Inventory
 
-- **Last Updated:** 2026-12-16
+- **Last Updated:** 2026-12-17
 - **Total Structured Entries:** **227** (`225` numbered days + `2` Bonus 9:16 packages)
   - [`part1.py`](part1.py): `60` entries (Days `1–60` — `Posted`)
   - [`part2.py`](part2.py): `65` entries (Days `61–125` — `Posted`)
   - [`part3.py`](part3.py): `72` entries (Days `126–155`, Days `161–200` — `Posted`; `Bonus 1`, `Bonus 2` — `Not Started`)
-  - [`part4.py`](part4.py): `30` entries (Days `201–203` — `Posted (IG)`; Days `204–212` — `Video Generated`; Days `213–230` — `Script Ready` 9:16 animated editorial cartoons from `Source_documents/`)
+  - [`part4.py`](part4.py): `30` entries (Days `201–204` — `Posted (IG)`; Days `205–218` — `Video Generated`; Days `219–230` — `Script Ready` 9:16 animated editorial cartoons from `Source_documents/`)
 - **Compiled Outputs:**
-  - [`Save_Soil_Reel_Content_Plan.xlsx`](Save_Soil_Reel_Content_Plan.xlsx) (`114,533` bytes, 3 sheets: `Content Calendar`, `Overview & Gaps`, `System Prompt & Tips`; `Day`, `Prompt`, `Caption` in Columns A–C)
-  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`274,220` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
-  - [`Save_Soil_Reel_Content_Plan.md`](Save_Soil_Reel_Content_Plan.md) (`615,994` bytes, Markdown mirror with overview tables, full 15-column `Content Calendar` table with `Day`, `Prompt`, `Caption` first, and raw copy-paste cards)
-- **Production Status (Reels Filmed/Generated/Posted):** `198 / 227` marked `Posted` / `Posted (IG)` (`Days 1–155`, `161–203`), `9 / 227` `Video Generated` (`Days 204–212` in `result_videos/`), `18 / 227` `Script Ready` (`Days 213–230`), `2 / 227` `Not Started` (`Bonus 1–2`).
+  - [`Save_Soil_Reel_Content_Plan.xlsx`](Save_Soil_Reel_Content_Plan.xlsx) (`114,534` bytes, 3 sheets: `Content Calendar`, `Overview & Gaps`, `System Prompt & Tips`; `Day`, `Prompt`, `Caption` in Columns A–C)
+  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`274,234` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
+  - [`Save_Soil_Reel_Content_Plan.md`](Save_Soil_Reel_Content_Plan.md) (`616,022` bytes, Markdown mirror with overview tables, full 15-column `Content Calendar` table with `Day`, `Prompt`, `Caption` first, and raw copy-paste cards)
+- **Production Status (Reels Filmed/Generated/Posted):** `199 / 227` marked `Posted` / `Posted (IG)` (`Days 1–155`, `161–204`), `14 / 227` `Video Generated` (`Days 205–218` in `result_videos/`), `12 / 227` `Script Ready` (`Days 219–230`), `2 / 227` `Not Started` (`Bonus 1–2`).
 
 ---
 
@@ -43,7 +43,7 @@ Update this file at the end of every work session so no context or progress is l
 | Global Policy, Carbon & Micro-Heroes (Days 161–180) | 20 | `part3.py` | Yes | Posted |
 | Untapped Science & Policy Narratives (Days 181–190) | 10 | `part3.py` | Yes | Posted |
 | Untapped Soil, Food & Policy Angles (Days 191–200) | 10 | `part3.py` | Yes | Posted |
-| Global & Asia Policy Cartoon Reels (Days 201–220) | 20 | `part4.py` | Yes | 3 Posted (`201–203`), 9 Generated (`204–212`), 8 Script Ready (`213–220`) |
+| Global & Asia Policy Cartoon Reels (Days 201–220) | 20 | `part4.py` | Yes | 4 Posted (`201–204`), 14 Generated (`205–218`), 2 Script Ready (`219–220`) |
 | Global Policy & Regional Soil Insights (Days 221–230) | 10 | `part4.py` | Yes | 10 Script Ready (`221–230`) |
 | Bonus Production Reels (Viral 9:16 Packages) | 2 | `part3.py` | Yes | Not Started |
 
@@ -61,6 +61,21 @@ Update this file at the end of every work session so no context or progress is l
 ---
 
 ## 4. Session Log
+
+### 2026-12-17 (Session 18) — Generated & Staged Days 216–218 via Gemini Chat
+- **Summary:** Generated and staged 3 more vertical `9:16` animated editorial cartoon reels (**Days 216–218**) via Gemini Chat (`Portrait 9:16`, quota hit right after Day 218 -> resets Dec 17 3:15 PM) and processed them with `scripts/generate_reels.py --from-raw`.
+- **Files Produced / Updated:**
+  - `result_videos/day_216.mp4`..`day_218.mp4` & `outputs/ready_to_post/day_216`..`day_218` — Verified `9:16` H.264/AAC final reels (`motion_mad`: `25.38`, `70.46`, `30.07`; `0` duplicates).
+  - `Save_Soil_Reel_Content_Plan.csv`, `.xlsx`, `.md`, `PROGRESS.md` — Synced Days `216–218` to `"Video Generated"` (`227` items, `228` rows).
+- **Next Steps:** Publish Day `205` tomorrow at 9:00 AM IST, and generate **Days 219–221** after **3:15 PM IST**.
+
+### 2026-12-17 (Session 17) — Published Day 204 to Instagram & Generated Days 213–215
+- **Summary:** Published **Day 204** (*Japan's 20,000-Site Report Card*) live to Instagram (`Media ID: 18082381559451218`) with `@consciousplanet` tag, generated + staged 3 new vertical `9:16` animated editorial cartoon reels (**Days 213–215**) via Gemini Chat (`Portrait 9:16`, quota hit right after Day 215 -> resets Dec 17 10:15 AM) + `scripts/generate_reels.py --from-raw`, and re-armed the daily `0 9 * * *` (9:00 AM IST) schedule (`task-242`).
+- **Files Produced / Updated:**
+  - `outputs/published_log.json` — Recorded Day `204` (`media_id: 18082381559451218`).
+  - `result_videos/day_213.mp4`..`day_215.mp4` & `outputs/ready_to_post/day_213`..`day_215` — Verified `9:16` H.264/AAC final reels (`motion_mad`: `33.46`, `47.86`, `27.49`; `0` duplicates).
+  - `Save_Soil_Reel_Content_Plan.csv`, `.xlsx`, `.md`, `PROGRESS.md` — Synced Day `204` to `"Posted (IG)"` and Days `213–215` to `"Video Generated"` (`227` items, `228` rows).
+- **Next Steps:** Publish Day `205` tomorrow (`python scripts/publish_instagram.py --day 205 --tag consciousplanet`), and generate **Days 216–218** in Gemini Chat.
 
 ### 2026-12-16 (Session 16) — Added Farmer `Practices.csv` Indexing to RAG Pipeline
 - **Summary:** Integrated `Source_documents/for farmers Save-Soil/Practices.csv` (`1,196` non-empty farmer practice & economic case-study entries) into `scripts/rag_content_planner.py`, bringing the RAG index to `3,542` total chunks (`725` PDF chunks across 8 PDFs + `2,817` farmer practice chunks). Added `--source-type` (`all` | `pdf` | `practice`) filtering on `query` and `suggest-untapped`.
