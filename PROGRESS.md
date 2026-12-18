@@ -12,12 +12,12 @@ Update this file at the end of every work session so no context or progress is l
   - [`part1.py`](part1.py): `60` entries (Days `1–60` — `Posted`)
   - [`part2.py`](part2.py): `65` entries (Days `61–125` — `Posted`)
   - [`part3.py`](part3.py): `72` entries (Days `126–155`, Days `161–200` — `Posted`; `Bonus 1`, `Bonus 2` — `Not Started`)
-  - [`part4.py`](part4.py): `30` entries (Days `201–205` — `Posted (IG)`; Days `206–227` — `Video Generated`; Days `228–230` — `Script Ready` 9:16 animated editorial cartoons from `Source_documents/`)
+  - [`part4.py`](part4.py): `30` entries (Days `201–205` — `Posted (IG)`; Days `206–230` — `Video Generated` 9:16 animated editorial cartoons from `Source_documents/`)
 - **Compiled Outputs:**
-  - [`Save_Soil_Reel_Content_Plan.xlsx`](Save_Soil_Reel_Content_Plan.xlsx) (`114,534` bytes, 3 sheets: `Content Calendar`, `Overview & Gaps`, `System Prompt & Tips`; `Day`, `Prompt`, `Caption` in Columns A–C)
-  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`274,257` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
-  - [`Save_Soil_Reel_Content_Plan.md`](Save_Soil_Reel_Content_Plan.md) (`616,068` bytes, Markdown mirror with overview tables, full 15-column `Content Calendar` table with `Day`, `Prompt`, `Caption` first, and raw copy-paste cards)
-- **Production Status (Reels Filmed/Generated/Posted):** `200 / 227` marked `Posted` / `Posted (IG)` (`Days 1–155`, `161–205`), `22 / 227` `Video Generated` (`Days 206–227` in `result_videos/`), `3 / 227` `Script Ready` (`Days 228–230`), `2 / 227` `Not Started` (`Bonus 1–2`).
+  - [`Save_Soil_Reel_Content_Plan.xlsx`](Save_Soil_Reel_Content_Plan.xlsx) (`114,526` bytes, 3 sheets: `Content Calendar`, `Overview & Gaps`, `System Prompt & Tips`; `Day`, `Prompt`, `Caption` in Columns A–C)
+  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`274,266` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
+  - [`Save_Soil_Reel_Content_Plan.md`](Save_Soil_Reel_Content_Plan.md) (`616,086` bytes, Markdown mirror with overview tables, full 15-column `Content Calendar` table with `Day`, `Prompt`, `Caption` first, and raw copy-paste cards)
+- **Production Status (Reels Filmed/Generated/Posted):** `200 / 227` marked `Posted` / `Posted (IG)` (`Days 1–155`, `161–205`), `25 / 227` `Video Generated` (`Days 206–230` in `result_videos/`), `0 / 227` `Script Ready` (next batch `231–240` to be drafted via RAG), `2 / 227` `Not Started` (`Bonus 1–2`).
 
 ---
 
@@ -44,7 +44,7 @@ Update this file at the end of every work session so no context or progress is l
 | Untapped Science & Policy Narratives (Days 181–190) | 10 | `part3.py` | Yes | Posted |
 | Untapped Soil, Food & Policy Angles (Days 191–200) | 10 | `part3.py` | Yes | Posted |
 | Global & Asia Policy Cartoon Reels (Days 201–220) | 20 | `part4.py` | Yes | 5 Posted (`201–205`), 15 Generated (`206–220`) |
-| Global Policy & Regional Soil Insights (Days 221–230) | 10 | `part4.py` | Yes | 7 Generated (`221–227`), 3 Script Ready (`228–230`) |
+| Global Policy & Regional Soil Insights (Days 221–230) | 10 | `part4.py` | Yes | 10 Generated (`221–230`) |
 | Bonus Production Reels (Viral 9:16 Packages) | 2 | `part3.py` | Yes | Not Started |
 
 ---
@@ -61,6 +61,14 @@ Update this file at the end of every work session so no context or progress is l
 ---
 
 ## 4. Session Log
+
+### 2026-12-18 (Session 22) — Generated Days 228–230 & Codified Quota-Resume Rule
+- **Summary:** Added Rule 4 (continuous video generation & automatic quota-reset timer) to `AGENT.md`, generated and staged **Days 228–230** via Gemini Chat (`Portrait 9:16`, quota hit right after Day 230 -> resets Dec 18 4:15 PM) + `scripts/generate_reels.py --from-raw`, and scheduled `task-389` for **4:16 PM IST** today to draft **Days 231–240** via RAG and generate **Days 231–233**.
+- **Files Produced / Updated:**
+  - `AGENT.md` — Added Rule 4 in Section 7.
+  - `result_videos/day_228.mp4`..`day_230.mp4` & `outputs/ready_to_post/day_228`..`day_230` — Verified `9:16` H.264/AAC final reels (`motion_mad`: `40.62`, `53.78`, `50.64`; `0` duplicates).
+  - `Save_Soil_Reel_Content_Plan.csv`, `.xlsx`, `.md`, `PROGRESS.md` — Synced Days `228–230` to `"Video Generated"` (`227` items, `228` rows).
+- **Next Steps:** At **4:16 PM IST** (`task-389`), auto-draft **Days 231–240** via `scripts/rag_content_planner.py` (targeting under-covered regions & `Practices.csv`) and generate **Days 231–233**.
 
 ### 2026-12-18 (Session 21) — Published Day 205 to Instagram & Generated Days 225–227
 - **Summary:** Re-armed the `9:00 AM IST` daily schedule (`task-356`) after a server restart, published **Day 205** (*Mongolia's Article 8 Soil Shield*) live to Instagram (`Media ID: 18234356053331861`) with `@consciousplanet` tag, and generated + staged 3 more vertical `9:16` animated editorial cartoon reels (**Days 225–227**) via Gemini Chat (`Portrait 9:16`, no quota hit) + `scripts/generate_reels.py --from-raw`.
