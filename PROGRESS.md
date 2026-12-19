@@ -65,6 +65,11 @@ Update this file at the end of every work session so no context or progress is l
 
 ## 4. Session Log
 
+### 2026-12-19 (Session 33) — Added GitHub Actions Daily 9:00 AM IST Instagram Publisher
+- **Summary:** Implemented `.github/workflows/daily_instagram_post.yml` (`cron: "30 3 * * *"` = 9:00 AM IST daily + `workflow_dispatch`), added `--next` & CSV/result_videos fallbacks + retry logic to `scripts/publish_instagram.py`, created `scripts/sync_staged_release.py`, tracked `outputs/published_log.json` in `.gitignore`, set `IG_USER_ID` and `IG_ACCESS_TOKEN` GitHub secrets, pushed to `main` (`adc1d08`), and uploaded all **45 staged reels (`Days 207–251`)** to the `staged-reels` GitHub Release.
+- **Files Modified / Created:** `.github/workflows/daily_instagram_post.yml`, `scripts/sync_staged_release.py`, `scripts/publish_instagram.py`, `.gitignore`, `AGENT.md`, `outputs/published_log.json`, `PROGRESS.md`.
+- **Verification:** `python scripts/publish_instagram.py --next --tag consciousplanet --dry-run` (selected Day `207`), `python scripts/sync_staged_release.py` (`45` reels uploaded), and GitHub Actions `dry_run=true` workflow dispatch triggered.
+
 ### 2026-12-19 (Session 32) — Generated & Staged Day 251 (Quota Hit on Day 252)
 - **Summary:** Generated and staged **Day 251** (*China's Permanent Raised Beds*) via Gemini Chat (`Portrait 9:16`) + `scripts/generate_reels.py --from-raw` before hitting the quota on Day 252 (`"Videos will be available again on Dec 20 at 3:15 AM"`). Scheduled `task-610` for **3:16 AM IST on Dec 20** to resume with **Days 252–254**.
 - **Files Produced / Updated:**
