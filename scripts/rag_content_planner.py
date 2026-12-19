@@ -50,18 +50,30 @@ def load_all_calendar_entries() -> list[dict]:
     return load_all_items()
 
 
-def chunk_text(text: str, max_words: int = 180, overlap_words: int = 40) -> list[str]:
-    words = text.split()
-    if not words:
+def chunk_text(text: str, max_words: int = 180, overlap_sentences: int = 1, prefix: str = "") -> list[str]:
+    """Split text into chunks aligned to sentence boundaries so passages never start mid-thought."""
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s.strip()]
+    if not sentences:
         return []
     chunks = []
-    step = max(1, max_words - overlap_words)
-    for start in range(0, len(words), step):
-        chunk = " ".join(words[start : start + max_words])
-        if len(chunk) >= 80:
-            chunks.append(chunk)
-        if start + max_words >= len(words):
-            break
+    cur: list[str] = []
+    cur_words = 0
+    for sent in sentences:
+        w = len(sent.split())
+        if cur and cur_words + w > max_words:
+            body = " ".join(cur)
+            full = f"{prefix}{body}".strip() if (prefix and not body.startswith(prefix.strip())) else body
+            if len(full) >= 80:
+                chunks.append(full)
+            cur = cur[-overlap_sentences:] if overlap_sentences > 0 else []
+            cur_words = sum(len(s.split()) for s in cur)
+        cur.append(sent)
+        cur_words += w
+    if cur:
+        body = " ".join(cur)
+        full = f"{prefix}{body}".strip() if (prefix and not body.startswith(prefix.strip())) else body
+        if len(full) >= 80:
+            chunks.append(full)
     return chunks
 
 
@@ -157,14 +169,15 @@ def build_index() -> dict:
                 zone = (row.get("Agroecological zone") or "").strip()
                 soils = (row.get("Soils") or "").strip()
                 land_use = (row.get("Land use") or "").strip()
-                parts = [f"{country} ({zone}, {land_use}, Soils: {soils}) — Practice: {practice}."]
+                header = f"{country} ({zone}, {land_use}, Soils: {soils}) — Practice: {practice}. "
+                parts = [header.strip()]
                 if desc:
                     parts.append(desc)
                 if econ:
                     parts.append(f"Economic benefits & case studies: {econ}")
                 full_text = " ".join(parts)
-                # Keep chunks concise for BM25 parity with PDF chunks
-                for sub_idx, chunk in enumerate(chunk_text(full_text, max_words=220, overlap_words=30), start=1):
+                # Keep each sub-chunk coherent with Country + Practice header
+                for sub_idx, chunk in enumerate(chunk_text(full_text, max_words=220, overlap_sentences=1, prefix=header), start=1):
                     _add_chunk(f"Practices.csv#r{row_idx}c{sub_idx}", "Practices.csv", "practice", country or "Global", row_idx, chunk)
                 practice_count += 1
 
@@ -259,7 +272,32 @@ def cmd_query(query: str, top_k: int, region: str | None = None, source_type: st
             print(f"  - Day {item['day']}: {item['theme']} ({item['region']})")
 
 
-def cmd_suggest_untapped(count: int, region: str | None = None, source_type: str = "all") -> None:
+STORY_FORMATS = [
+    ("Side-by-Side Split-Screen Trial", "Compare Practice A vs. Practice B with a clear measurable outcome."),
+    ("Receipt / Cost-Benefit Breakdown", "Show an itemized farm bill or yield receipt before vs. after 3–6% SOM."),
+    ("Myth-vs-Data Duel", "Open with a common farming myth, then debunk it with one hard number."),
+    ("Satirical Infomercial / Product Ad", "Parody a chemical 'quick fix' before revealing the biological solution."),
+    ("Courtroom Cross-Examination", "Put a soil-depleting habit on trial with earthworms/crops as witnesses."),
+    ("Nature-Documentary Parody", "Narrate a tiny soil organism's daily job like a high-stakes wildlife film."),
+    ("Time-Lapse Cause-and-Effect Chain", "Trace a 3-step chain reaction from soil practice -> water/nutrients -> harvest."),
+    ("Historical Policy Flashback", "Show the exact year/law that turned degradation around in a real country."),
+    ("Microscope / Underground POV", "Camera dives below the boots into root-microbe trade highways."),
+    ("Farmer Roundtable / Field Lab", "Two farmers compare notes over a real soil test or crop trial."),
+]
+
+BANNED_AI_SLOP = [
+    "tapestry", "delve", "game-changer", "game changer", "unlock the secret",
+    "symphony", "testament", "in today's fast-paced", "fast-paced world",
+    "breathtaking", "awe-inspiring", "beacon of hope", "paradigm shift",
+]
+
+REPEATED_TROPES = [
+    "earthworm wearing", "tiny beret", "traffic-cop", "piggy bank",
+    "gauge flashes", "meter ticks", "blinks red", "farmers smile as",
+]
+
+
+def _select_untapped(count: int, region: str | None = None, source_type: str = "all") -> tuple[list, int]:
     index = load_index()
     entries = load_all_calendar_entries()
 
@@ -285,7 +323,6 @@ def cmd_suggest_untapped(count: int, region: str | None = None, source_type: str
         max_sim = max((jaccard_similarity(c_tokens, et) for et in existing_token_sets), default=0.0)
         chunk_nums = set(re.findall(r"\d+(?:\.\d+)?%", text))
         new_nums = chunk_nums - existing_nums
-        # Prefer fact-rich chunks with low overlap to existing entries
         novelty = (1.0 - max_sim) + 0.15 * min(3, len(new_nums))
         candidates.append((novelty, max_sim, sorted(new_nums), c_tokens, chunk))
 
@@ -298,7 +335,6 @@ def cmd_suggest_untapped(count: int, region: str | None = None, source_type: str
         page_key = (chunk["source"], bucket)
         if page_key in seen_pages:
             continue
-        # Deduplicate shared boilerplate across Global & Regional drafts
         if any(jaccard_similarity(c_tokens, st) >= 0.45 for st in selected_token_sets):
             continue
         seen_pages.add(page_key)
@@ -306,14 +342,86 @@ def cmd_suggest_untapped(count: int, region: str | None = None, source_type: str
         selected.append((novelty, max_sim, new_nums, chunk))
         if len(selected) >= count:
             break
+    return selected, len(entries)
 
+
+def cmd_suggest_untapped(count: int, region: str | None = None, source_type: str = "all") -> None:
+    selected, total_entries = _select_untapped(count, region=region, source_type=source_type)
     scope = f" in region '{region}'" if region else ""
-    print(f"Top {len(selected)} untapped source passages{scope} [source_type={source_type}] (low overlap with existing {len(entries)} entries):\n")
+    print(f"Top {len(selected)} untapped source passages{scope} [source_type={source_type}] (low overlap with existing {total_entries} entries):\n")
     for idx, (novelty, max_sim, new_nums, chunk) in enumerate(selected, start=1):
         nums_str = ", ".join(new_nums[:5]) if new_nums else "none"
         loc_label = "Row" if chunk.get("source_type") == "practice" else "Page"
         print(f"[{idx}] [{chunk.get('region', 'Global')}] {chunk['source']} — {loc_label} {chunk['page']} (overlap={max_sim:.2f}, new % stats={nums_str})")
         print(f"    {chunk['text'][:420]}...\n")
+
+
+def cmd_draft_brief(count: int, region: str | None = None, source_type: str = "all") -> None:
+    """Pair untapped RAG passages with rotated non-repeating storytelling formats & anti-slop rules."""
+    selected, total_entries = _select_untapped(count, region=region, source_type=source_type)
+    entries = load_all_calendar_entries()
+    recent_text = " ".join(
+        f"{e.get('style', '')} {e.get('hook', '')} {e.get('prompt', '')}".lower()
+        for e in entries[-10:]
+    )
+    # Put formats not seen in the last 10 days first
+    ranked_formats = sorted(
+        STORY_FORMATS,
+        key=lambda f: 1 if f[0].split()[0].lower() in recent_text else 0,
+    )
+
+    print(f"Creative Draft Briefs ({len(selected)} slots | avoiding tropes from last 10 of {total_entries} days):\n")
+    for idx, (_, max_sim, new_nums, chunk) in enumerate(selected):
+        fmt_name, fmt_guide = ranked_formats[idx % len(ranked_formats)]
+        loc_label = "Row" if chunk.get("source_type") == "practice" else "Page"
+        print(f"--- Slot {idx + 1}: {fmt_name} ---")
+        print(f"  Format Goal : {fmt_guide}")
+        print(f"  Source      : [{chunk.get('region', 'Global')}] {chunk['source']} ({loc_label} {chunk['page']}, overlap={max_sim:.2f})")
+        print(f"  New % Stats : {', '.join(new_nums[:5]) if new_nums else 'use concrete number/law from excerpt'}")
+        print(f"  Excerpt     : {chunk['text'][:460]}...\n")
+
+
+def lint_entries(candidates: list[dict], existing: list[dict]) -> list[str]:
+    """Check candidate entries for AI-slop clichés, trope repetition, missing 3-beat arc, and ungrounded stats."""
+    warnings: list[str] = []
+    recent_prompts = " ".join(e.get("prompt", "").lower() for e in existing[-5:])
+    batch_tropes: Counter = Counter()
+
+    for cand in candidates:
+        day = cand.get("day")
+        prompt = cand.get("prompt", "")
+        caption = cand.get("caption", "")
+        stat = (cand.get("stat") or "").strip()
+        combined = f"{prompt} {caption} {cand.get('hook', '')}".lower()
+
+        for phrase in BANNED_AI_SLOP:
+            if phrase in combined:
+                warnings.append(f"[SLOP] Day {day}: banned cliché '{phrase}'")
+
+        for buzz in ("vibrant", "glowing", "thriving"):
+            if combined.count(buzz) > 1:
+                warnings.append(f"[SLOP] Day {day}: overused filler '{buzz}' ({combined.count(buzz)}x)")
+
+        for trope in REPEATED_TROPES:
+            if trope in prompt.lower():
+                batch_tropes[trope] += 1
+                if trope in recent_prompts or batch_tropes[trope] > 1:
+                    warnings.append(f"[TROPE] Day {day}: repeated visual trope '{trope}'")
+
+        for marker in ("[0-2s]", "[2-6s]", "[6-8s]", "SFX:", "Text overlay:"):
+            if marker.lower() not in prompt.lower():
+                warnings.append(f"[LOGIC] Day {day}: missing '{marker}' in prompt")
+
+        m_ov = re.search(r'Text overlay\s*:\s*"([^"]+)"', prompt, re.IGNORECASE)
+        if m_ov:
+            ov_words = len(m_ov.group(1).split())
+            if ov_words > 15:
+                warnings.append(f"[OVERLAY] Day {day}: Text overlay too long ({ov_words} words > 15)")
+
+        if not stat or stat == "—" or not re.search(r"\d|law|act|unccd|fao|cap|policy", stat, re.IGNORECASE):
+            warnings.append(f"[UNGROUNDED] Day {day}: 'stat' lacks concrete number, law, or case reference")
+
+    return warnings
 
 
 def cmd_coverage() -> None:
@@ -386,10 +494,31 @@ def cmd_check_unique(json_path: str, threshold: float) -> None:
         existing_themes[theme.lower()] = day
         existing_sets.append((day, theme, c_set))
 
+    lint_issues = lint_entries(candidates, existing)
+    for w in lint_issues:
+        print(w)
+    issues += len(lint_issues)
+
     if issues == 0:
-        print(f"[PASS] All {len(candidates)} candidate entries are unique (threshold={threshold:.2f}).")
+        print(f"[PASS] All {len(candidates)} candidate entries are unique and passed anti-slop lint (threshold={threshold:.2f}).")
     else:
-        print(f"\nFound {issues} uniqueness issue(s). Revise flagged entries before adding.")
+        print(f"\nFound {issues} issue(s). Revise flagged entries before adding.")
+        sys.exit(1)
+
+
+def cmd_lint_batch(json_path: str) -> None:
+    with open(json_path, encoding="utf-8") as f:
+        candidates = json.load(f)
+    if not isinstance(candidates, list):
+        raise ValueError("Candidate JSON must be a list of entry dicts.")
+    existing = load_all_calendar_entries()
+    warnings = lint_entries(candidates, existing)
+    if not warnings:
+        print(f"[PASS] All {len(candidates)} entries passed anti-slop, trope, 3-beat logic, and stat checks.")
+    else:
+        for w in warnings:
+            print(w)
+        print(f"\nFound {len(warnings)} anti-slop warning(s).")
         sys.exit(1)
 
 
@@ -410,9 +539,17 @@ def main() -> None:
     s_p.add_argument("--region", help="Optional region/country filter")
     s_p.add_argument("--source-type", choices=["all", "pdf", "practice"], default="all", help="Filter by source type")
 
+    b_p = sub.add_parser("draft-brief", help="Generate creative draft briefs rotating non-repeating storytelling formats")
+    b_p.add_argument("--count", type=int, default=10, help="Number of briefs to generate")
+    b_p.add_argument("--region", help="Optional region/country filter")
+    b_p.add_argument("--source-type", choices=["all", "pdf", "practice"], default="all", help="Filter by source type")
+
+    l_p = sub.add_parser("lint-batch", help="Run anti-slop, trope-repetition, 3-beat logic, and stat checks on candidate JSON")
+    l_p.add_argument("json_path", help="Path to candidate JSON list")
+
     sub.add_parser("coverage", help="Show indexed PDF & practice chunk counts vs calendar reel counts")
 
-    c_p = sub.add_parser("check-unique", help="Validate a JSON list of candidate entries for uniqueness")
+    c_p = sub.add_parser("check-unique", help="Validate a JSON list of candidate entries for uniqueness & anti-slop")
     c_p.add_argument("json_path", help="Path to candidate JSON list")
     c_p.add_argument("--threshold", type=float, default=0.38, help="Jaccard similarity warning threshold")
 
@@ -423,6 +560,10 @@ def main() -> None:
         cmd_query(args.text, args.top, region=args.region, source_type=args.source_type)
     elif args.cmd == "suggest-untapped":
         cmd_suggest_untapped(args.count, region=args.region, source_type=args.source_type)
+    elif args.cmd == "draft-brief":
+        cmd_draft_brief(args.count, region=args.region, source_type=args.source_type)
+    elif args.cmd == "lint-batch":
+        cmd_lint_batch(args.json_path)
     elif args.cmd == "coverage":
         cmd_coverage()
     elif args.cmd == "check-unique":
