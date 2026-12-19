@@ -6,8 +6,9 @@ __pycache__/
 *.pyc
 *.pyo
 
-# Generated videos & staging artifacts
-outputs/
+# Generated videos & staging artifacts (keep published_log.json tracked for GitHub Actions)
+outputs/*
+!outputs/published_log.json
 *.tmp
 
 # Generated PDF digest cache

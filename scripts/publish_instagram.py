@@ -15,7 +15,7 @@ BASE_DIR = os.path.dirname(SCRIPT_DIR)
 if BASE_DIR not in sys.path:
     sys.path.insert(0, BASE_DIR)
 
-from scripts.config import PUBLISHED_LOG_PATH, READY_DIR, get_settings, update_entry_status
+from scripts.config import PUBLISHED_LOG_PATH, READY_DIR, RESULT_VIDEOS_DIR, get_settings, load_all_items, update_entry_status
 
 
 def probe_video(video_path: str) -> dict:
@@ -89,29 +89,38 @@ def publish_to_instagram_graph(
             raise RuntimeError(f"Instagram container creation failed ({resp.status_code}): {resp.text}")
         creation_id = resp.json()["id"]
     else:
-        # Zero-tunnel Resumable Upload directly from local disk to Meta rupload
+        # Zero-tunnel Resumable Upload directly from local disk to Meta rupload (retry once on transient 400/5xx)
         payload["upload_type"] = "resumable"
-        resp = requests.post(create_url, data=payload, timeout=30)
-        if not resp.ok:
-            raise RuntimeError(f"Instagram resumable container init failed ({resp.status_code}): {resp.text}")
-        container_data = resp.json()
-        creation_id = container_data["id"]
-        upload_uri = container_data.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{api_ver}/{creation_id}"
-        file_size = os.path.getsize(video_path)
-        with open(video_path, "rb") as vf:
-            up_resp = requests.post(
-                upload_uri,
-                headers={
-                    "Authorization": f"OAuth {token}",
-                    "offset": "0",
-                    "file_size": str(file_size),
-                    "Content-Type": "application/octet-stream",
-                },
-                data=vf,
-                timeout=300,
-            )
-        if not up_resp.ok:
-            raise RuntimeError(f"Instagram resumable upload failed ({up_resp.status_code}): {up_resp.text}")
+        last_err: Exception | None = None
+        for attempt in range(1, 3):
+            resp = requests.post(create_url, data=payload, timeout=30)
+            if not resp.ok:
+                raise RuntimeError(f"Instagram resumable container init failed ({resp.status_code}): {resp.text}")
+            container_data = resp.json()
+            creation_id = container_data["id"]
+            upload_uri = container_data.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{api_ver}/{creation_id}"
+            file_size = os.path.getsize(video_path)
+            with open(video_path, "rb") as vf:
+                up_resp = requests.post(
+                    upload_uri,
+                    headers={
+                        "Authorization": f"OAuth {token}",
+                        "offset": "0",
+                        "file_size": str(file_size),
+                        "Content-Type": "application/octet-stream",
+                    },
+                    data=vf,
+                    timeout=300,
+                )
+            if up_resp.ok:
+                last_err = None
+                break
+            last_err = RuntimeError(f"Instagram resumable upload failed ({up_resp.status_code}): {up_resp.text}")
+            if attempt < 2:
+                print(f"  [Retry] Attempt {attempt} failed ({up_resp.status_code}); retrying in 5s...")
+                time.sleep(5)
+        if last_err is not None:
+            raise last_err
         video_url = f"resumable://{os.path.basename(video_path)}"
 
     # Poll until Meta finishes ingesting the video
@@ -144,26 +153,58 @@ def publish_to_instagram_graph(
     return {"creation_id": creation_id, "media_id": pub_resp.json()["id"], "video_url": video_url}
 
 
+def resolve_next_day(pub_log: dict) -> int:
+    candidates = [
+        item["day"]
+        for item in load_all_items()
+        if isinstance(item["day"], int)
+        and item.get("status") == "Video Generated"
+        and str(item["day"]) not in pub_log
+    ]
+    if not candidates:
+        raise RuntimeError("No unposted 'Video Generated' days found in Save_Soil_Reel_Content_Plan.csv.")
+    return min(candidates)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Validate & publish a staged 9:16 Save Soil Reel to Instagram.")
-    parser.add_argument("--day", type=int, required=True, help="Day number to validate/publish (e.g., 201).")
+    parser.add_argument("--day", type=int, help="Day number to validate/publish (e.g., 201).")
+    parser.add_argument("--next", action="store_true", help="Auto-select the next unposted 'Video Generated' day from CSV.")
     parser.add_argument("--tag", nargs="*", default=[], help="Instagram username(s) to tag on the reel (e.g., --tag consciousplanet).")
     parser.add_argument("--dry-run", action="store_true", help="Validate staged bundle and show API payload without posting.")
     parser.add_argument("--mark-manual-posted", action="store_true", help="Mark a manually uploaded reel as 'Posted (IG)' in tables.")
     args = parser.parse_args()
 
+    pub_log = load_published_log()
+    if args.next:
+        target_day = resolve_next_day(pub_log)
+    elif args.day is not None:
+        target_day = args.day
+    else:
+        parser.error("Provide --day <N> or --next.")
+    args.day = target_day
+
     bundle_dir = os.path.join(READY_DIR, f"day_{args.day}")
     video_path = os.path.join(bundle_dir, "final_reel.mp4")
-    caption_path = os.path.join(bundle_dir, "caption_instagram.txt")
+    if not os.path.exists(video_path):
+        video_path = os.path.join(RESULT_VIDEOS_DIR, f"day_{args.day}.mp4")
 
-    if not os.path.exists(video_path) or not os.path.exists(caption_path):
+    caption_path = os.path.join(bundle_dir, "caption_instagram.txt")
+    if os.path.exists(caption_path):
+        with open(caption_path, encoding="utf-8") as f:
+            caption = f.read().strip()
+    else:
+        match = next((x for x in load_all_items() if x["day"] == args.day), None)
+        if not match or not match.get("caption"):
+            raise FileNotFoundError(f"Caption not found for Day {args.day} in {caption_path} or CSV.")
+        caption = match["caption"].strip()
+
+    if not os.path.exists(video_path):
         raise FileNotFoundError(
-            f"Staged bundle incomplete for Day {args.day}. Run scripts/generate_reels.py --days {args.day} first."
+            f"Video not found for Day {args.day} in {bundle_dir} or {RESULT_VIDEOS_DIR}."
         )
 
     info = probe_video(video_path)
-    with open(caption_path, encoding="utf-8") as f:
-        caption = f.read().strip()
 
     tag_usernames = [u.strip().lstrip("@") for u in args.tag if u.strip()]
     for uname in tag_usernames:
@@ -177,8 +218,6 @@ def main() -> None:
         if info.get("width") and info.get("height") and (info["width"], info["height"]) != (1080, 1920):
             raise ValueError(f"Expected 1080x1920 9:16 reel, got {info['width']}x{info['height']}")
     print(f"  Caption length: {len(caption)} chars")
-
-    pub_log = load_published_log()
     if str(args.day) in pub_log and not args.dry_run:
         print(f"  [Skipped] Day {args.day} is already recorded in {PUBLISHED_LOG_PATH}.")
         return

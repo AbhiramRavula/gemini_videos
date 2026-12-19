@@ -1,0 +1,84 @@
+name: Daily Save Soil Instagram Reel
+
+on:
+  schedule:
+    # 9:00 AM IST = 03:30 UTC daily
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+    inputs:
+      day:
+        description: "Optional specific day number to publish (leave blank for next Video Generated day)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Validate and print payload without publishing live"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish-reel:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install --no-cache-dir requests
+
+      - name: Resolve target day & download staged MP4 from release
+        id: resolve
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_DAY: ${{ github.event.inputs.day }}
+        run: |
+          DAY=$(python -c '
+          import json, os, sys
+          sys.path.insert(0, ".")
+          from scripts.config import PUBLISHED_LOG_PATH, load_all_items
+          inp = os.environ.get("INPUT_DAY", "").strip()
+          if inp:
+              print(int(inp))
+              sys.exit(0)
+          pub = json.load(open(PUBLISHED_LOG_PATH, encoding="utf-8")) if os.path.exists(PUBLISHED_LOG_PATH) else {}
+          cands = [x["day"] for x in load_all_items() if isinstance(x["day"], int) and x.get("status") == "Video Generated" and str(x["day"]) not in pub]
+          if not cands:
+              raise SystemExit("No unposted Video Generated days found.")
+          print(min(cands))
+          ')
+          echo "day=$DAY" >> "$GITHUB_OUTPUT"
+          mkdir -p result_videos
+          gh release download staged-reels --pattern "day_${DAY}.mp4" --dir result_videos --clobber
+
+      - name: Publish reel to Instagram
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_GRAPH_API_VERSION: "v21.0"
+          DAY: ${{ steps.resolve.outputs.day }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          FLAGS="--day $DAY --tag consciousplanet"
+          if [ "$DRY_RUN" = "true" ]; then
+            FLAGS="$FLAGS --dry-run"
+          fi
+          python scripts/publish_instagram.py $FLAGS
+
+      - name: Commit & push updated status tables
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Save_Soil_Reel_Content_Plan.csv Save_Soil_Reel_Content_Plan.xlsx Save_Soil_Reel_Content_Plan.md outputs/published_log.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: publish Day ${{ steps.resolve.outputs.day }} to Instagram [skip ci]"
+            git push
+          fi
