@@ -398,6 +398,7 @@ def main():
         "Global Policy & Regional Soil Insights (Days 221–230)": "RAG-sourced 9:16 2D animated editorial cartoons (micronutrient decline, Amazon flying rivers, Central Asia pastures, land reform, Ukraine LDN, MENA/Pacific/Caribbean/Tenure/Eurasia)",
         "Farmer Practices & Regional Policy Wins (Days 231–240)": "RAG-sourced 9:16 animated cartoons from Practices.csv & Regional Policy Drafts (Australia shelterbelts, EU CAP €387B, East Timor biochar, Lablab intercropping, Ghana bamboo, Turkey no-till, Kenya/Ethiopia, Mongolia dairy, Africa science, Thailand silage)",
         "Creative Formats & Farmer Case Studies (Days 241–250)": "Anti-slop rotated storytelling formats from Practices.csv & Policy Drafts (Mali receipt, Libya myth-vs-data, Kazakhstan infomercial, Albania courtroom, Italy nature-doc, Venezuela chain, Sudan field lab, Vietnam micro-POV, Sri Lanka split-screen, 4-pillar blueprint)",
+        "Global Practices & Anti-Slop Series (Days 251–260)": "Anti-slop rotated storytelling formats from Practices.csv (China PRB, Australia no-till ledger, NZ wet-soil myth, US contour strips & rotational grazing, India pigeon-pea, Caucasus pastures, Ireland dairy, Kazakhstan phytoremediation, Cambodia silage)",
         "Bonus Production Reels (Viral 9:16 Packages)": "Complete multi-scene 9:16 8K AI prompts + Voiceover scripts (Bank Account & 1,000-yr Terra Preta Biochar)",
     }
 
