@@ -41,8 +41,25 @@ def main() -> None:
         data = json.loads(check.stdout or "{}")
         existing_assets = {a["name"] for a in data.get("assets", [])}
 
+    items = load_all_items()
+    posted_days = {
+        item["day"]
+        for item in items
+        if isinstance(item["day"], int) and str(item.get("status", "")).startswith("Posted")
+    }
+    to_prune = sorted(
+        fname for fname in existing_assets
+        if fname.startswith("day_") and fname.endswith(".mp4")
+        and fname[4:-4].isdigit() and int(fname[4:-4]) in posted_days
+    )
+    for fname in to_prune:
+        subprocess.run(["gh", "release", "delete-asset", RELEASE_TAG, fname, "--yes"], check=False)
+        existing_assets.discard(fname)
+    if to_prune:
+        print(f"[Prune] Removed {len(to_prune)} already-posted asset(s) from '{RELEASE_TAG}': {', '.join(to_prune)}")
+
     to_upload = []
-    for item in load_all_items():
+    for item in items:
         if isinstance(item["day"], int) and item.get("status") == "Video Generated":
             fname = f"day_{item['day']}.mp4"
             fpath = os.path.join(RESULT_VIDEOS_DIR, fname)

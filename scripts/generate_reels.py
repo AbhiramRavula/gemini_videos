@@ -359,16 +359,24 @@ def postprocess_with_ffmpeg(raw_path: str, final_path: str, overlay_text: str, a
         os.remove(overlay_txt_file)
 
 
-def stage_ready_bundle(item: dict, final_path: str, bundle_dir: str, overlay_text: str, veo_prompt: str) -> None:
+def stage_ready_bundle(
+    item: dict,
+    final_path: str,
+    bundle_dir: str,
+    overlay_text: str,
+    veo_prompt: str,
+    all_platforms: bool = False,
+) -> None:
     os.makedirs(bundle_dir, exist_ok=True)
     copies = parse_platform_copies(item)
 
     with open(os.path.join(bundle_dir, "caption_instagram.txt"), "w", encoding="utf-8") as f:
         f.write(copies["instagram"])
-    with open(os.path.join(bundle_dir, "caption_youtube_shorts.txt"), "w", encoding="utf-8") as f:
-        f.write(copies["youtube_shorts"])
-    with open(os.path.join(bundle_dir, "caption_x.txt"), "w", encoding="utf-8") as f:
-        f.write(copies["x"])
+    if all_platforms:
+        with open(os.path.join(bundle_dir, "caption_youtube_shorts.txt"), "w", encoding="utf-8") as f:
+            f.write(copies["youtube_shorts"])
+        with open(os.path.join(bundle_dir, "caption_x.txt"), "w", encoding="utf-8") as f:
+            f.write(copies["x"])
 
     meta = {
         "day": item["day"],
@@ -470,6 +478,22 @@ def check_video_quality(video_path: str) -> dict:
     if mad < 0.8:
         raise ValueError(f"Video appears frozen/static (frame diff MAD={mad:.2f}): {video_path}")
 
+    a_streams = [s for s in streams if s.get("codec_type") == "audio"]
+    mean_volume_db: float | None = None
+    if not a_streams:
+        print(f"  [WARN] No audio stream found in {video_path} — reel will be silent.")
+    else:
+        vol_res = subprocess.run(
+            ["ffmpeg", "-i", video_path, "-af", "volumedetect", "-vn", "-f", "null", "-"],
+            capture_output=True,
+            text=True,
+        )
+        m_vol = re.search(r"mean_volume:\s*([-\d.]+)\s*dB", vol_res.stderr)
+        if m_vol:
+            mean_volume_db = float(m_vol.group(1))
+            if mean_volume_db <= -65.0:
+                print(f"  [WARN] Audio appears near-silent (mean_volume={mean_volume_db:.1f} dB) in {video_path}.")
+
     return {
         "width": width,
         "height": height,
@@ -477,8 +501,48 @@ def check_video_quality(video_path: str) -> dict:
         "size_bytes": size_bytes,
         "mean_luma": round(mean_luma, 1),
         "motion_mad": round(mad, 2),
+        "mean_volume_db": mean_volume_db,
         "frames": frames,
     }
+
+
+def generate_preview_strip(video_path: str, bundle_dir: str, duration: float = 8.0) -> str:
+    """Create a 3-frame contact sheet (15%, 50%, 85%) in bundle_dir/preview.jpg for quick visual QA."""
+    os.makedirs(bundle_dir, exist_ok=True)
+    preview_path = os.path.join(bundle_dir, "preview.jpg")
+    t1 = max(0.2, duration * 0.15)
+    t2 = max(0.5, duration * 0.50)
+    t3 = max(0.8, duration * 0.85)
+    cmd = [
+        "ffmpeg", "-y",
+        "-ss", f"{t1:.2f}", "-i", video_path,
+        "-ss", f"{t2:.2f}", "-i", video_path,
+        "-ss", f"{t3:.2f}", "-i", video_path,
+        "-filter_complex",
+        "[0:v]scale=360:640[v0];[1:v]scale=360:640[v1];[2:v]scale=360:640[v2];[v0][v1][v2]hstack=inputs=3",
+        "-frames:v", "1", "-q:v", "3", preview_path,
+    ]
+    subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+    return preview_path
+
+
+def _find_latest_gemini_download(max_age_minutes: int = 15) -> str:
+    """Return the single most recently downloaded gemini_generated_video_*.mp4 from ~/Downloads."""
+    downloads_dir = os.path.join(os.path.expanduser("~"), "Downloads")
+    if not os.path.isdir(downloads_dir):
+        raise FileNotFoundError(f"Downloads directory not found: {downloads_dir}")
+    cutoff = time.time() - max_age_minutes * 60
+    candidates = [
+        os.path.join(downloads_dir, f)
+        for f in os.listdir(downloads_dir)
+        if f.startswith("gemini_generated_video_") and f.endswith(".mp4")
+    ]
+    recent = [p for p in candidates if os.path.getmtime(p) >= cutoff]
+    if not recent:
+        raise FileNotFoundError(
+            f"No recent gemini_generated_video_*.mp4 (within {max_age_minutes} min) found in {downloads_dir}."
+        )
+    return max(recent, key=os.path.getmtime)
 
 
 def compute_video_fingerprint(video_path: str, frames: list[bytes] | None = None) -> dict:
@@ -542,6 +606,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Generate 9:16 Save Soil Cartoon Reels via Veo + ffmpeg.")
     parser.add_argument("--days", help="Day or range, e.g. '201', '201-205', '201,204'.")
     parser.add_argument("--from-raw", help="Path to a raw .mp4 (or directory of day_<N>.mp4) downloaded from Gemini Chat.")
+    parser.add_argument("--from-latest-download", action="store_true", help="Pick the single newest gemini_generated_video_*.mp4 from ~/Downloads (requires exactly 1 day in --days).")
+    parser.add_argument("--all-platforms", action="store_true", help="Also write caption_youtube_shorts.txt and caption_x.txt (off by default).")
     parser.add_argument("--list-models", action="store_true", help="List available Veo / video models for your GEMINI_API_KEY.")
     parser.add_argument("--limit", type=int, default=0, help="Max number of reels to process in this run.")
     parser.add_argument("--model", help="Override Veo model ID (default from .env).")
@@ -586,6 +652,8 @@ def main() -> None:
     target_days = parse_day_selection(args.days)
     if args.limit > 0:
         target_days = target_days[: args.limit]
+    if args.from_latest_download and len(target_days) != 1:
+        parser.error("--from-latest-download requires exactly 1 day in --days to prevent timestamp mismatches.")
 
     items_by_day = {x["day"]: x for x in load_all_items() if isinstance(x["day"], int)}
     missing = [d for d in target_days if d not in items_by_day]
@@ -610,6 +678,11 @@ def main() -> None:
         if args.dry_run:
             create_synthetic_test_clip(raw_path, duration=3)
             print(f"  [Dry-Run] Created synthetic 9:16 clip -> {raw_path}")
+        elif args.from_latest_download:
+            src_raw = _find_latest_gemini_download()
+            os.makedirs(os.path.dirname(raw_path), exist_ok=True)
+            shutil.copy2(src_raw, raw_path)
+            print(f"  [Browser Raw] Matched latest download {src_raw} -> {raw_path}")
         elif args.from_raw:
             src_raw = args.from_raw
             if os.path.isdir(src_raw):
@@ -626,18 +699,20 @@ def main() -> None:
         quality = None
         if not args.skip_quality_check:
             quality = check_video_quality(raw_path)
+            vol_str = f" | audio={quality['mean_volume_db']}dB" if quality.get("mean_volume_db") is not None else " | audio=none"
             print(
                 f"  [Quality OK] {quality['width']}x{quality['height']} | {quality['duration']}s | "
-                f"luma={quality['mean_luma']} | motion_mad={quality['motion_mad']}"
+                f"luma={quality['mean_luma']} | motion_mad={quality['motion_mad']}{vol_str}"
             )
             fp = check_duplicate_video(raw_path, day, frames=quality["frames"])
             print(f"  [Unique OK] sha256={fp['sha256'][:12]}... (not a duplicate)")
 
         postprocess_with_ffmpeg(raw_path, final_path, overlay, add_overlay=args.with_overlay and not args.no_overlay)
         shutil.copy2(final_path, result_video_path)
-        stage_ready_bundle(item, final_path, bundle_dir, overlay, veo_prompt)
+        stage_ready_bundle(item, final_path, bundle_dir, overlay, veo_prompt, all_platforms=args.all_platforms)
+        preview_path = generate_preview_strip(final_path, bundle_dir, duration=quality["duration"] if quality else 8.0)
         print(f"  [Saved] Final 9:16 reel -> {result_video_path}")
-        print(f"  [Staged] Ready-to-post bundle -> {bundle_dir}")
+        print(f"  [Staged] Ready-to-post bundle -> {bundle_dir} (preview: {os.path.basename(preview_path)})")
 
         if not args.dry_run:
             if fp and quality:

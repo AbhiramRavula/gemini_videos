@@ -51,6 +51,59 @@ def save_published_log(log: dict) -> None:
         json.dump(log, f, indent=2, ensure_ascii=False)
 
 
+def check_token_expiry(settings: dict, dry_run: bool = False) -> None:
+    """Warn <=14 days before IG_ACCESS_TOKEN expires (or fail if already expired)."""
+    token = settings.get("ig_access_token", "")
+    api_ver = settings.get("ig_graph_api_version", "v21.0")
+    expires_dt: datetime.datetime | None = None
+
+    if token:
+        try:
+            resp = requests.get(
+                f"https://graph.facebook.com/{api_ver}/debug_token",
+                params={"input_token": token, "access_token": token},
+                timeout=10,
+            )
+            if resp.ok:
+                exp_ts = resp.json().get("data", {}).get("expires_at")
+                if exp_ts == 0:
+                    print("  [Auth] IG_ACCESS_TOKEN does not expire (System User / permanent token).")
+                    return
+                if isinstance(exp_ts, (int, float)) and exp_ts > 0:
+                    expires_dt = datetime.datetime.fromtimestamp(exp_ts, tz=datetime.timezone.utc)
+        except Exception:
+            pass
+
+    if expires_dt is None:
+        raw_exp = os.getenv("IG_TOKEN_EXPIRES_AT", "2027-02-12").strip()
+        if not raw_exp or raw_exp.lower() in {"never", "none", "0"}:
+            return
+        try:
+            expires_dt = datetime.datetime.strptime(raw_exp, "%Y-%m-%d").replace(tzinfo=datetime.timezone.utc)
+        except ValueError:
+            return
+
+    now = datetime.datetime.now(datetime.timezone.utc)
+    days_left = (expires_dt - now).days
+    exp_str = expires_dt.strftime("%Y-%m-%d")
+    if days_left < 0:
+        msg = (
+            f"IG_ACCESS_TOKEN expired on {exp_str} ({-days_left} days ago). "
+            "Replace it with a non-expiring Meta System User Token in .env and GitHub Secrets."
+        )
+        if dry_run:
+            print(f"  [ERROR] {msg}")
+        else:
+            raise RuntimeError(msg)
+    elif days_left <= 14:
+        print(
+            f"  [WARN] IG_ACCESS_TOKEN expires in {days_left} day(s) on {exp_str}! "
+            "Rotate to a non-expiring Meta System User Token soon."
+        )
+    else:
+        print(f"  [Auth] IG_ACCESS_TOKEN valid ({days_left} days left, expires {exp_str}).")
+
+
 def publish_to_instagram_graph(
     day: int,
     caption: str,
@@ -223,6 +276,7 @@ def main() -> None:
         return
 
     settings = get_settings()
+    check_token_expiry(settings, dry_run=args.dry_run)
     if args.dry_run:
         base_url = settings["ig_media_base_url"]
         print("  [Dry-Run] Graph API Payload Preview:")

@@ -6,19 +6,19 @@
 
 ## Priority Fix Matrix
 
-| Priority | Flaw                                                                    | Impact                                      | Effort      |
-| -------- | ----------------------------------------------------------------------- | ------------------------------------------- | ----------- |
-| **P0**   | #1 Silent 60-day Instagram token expiry (`2027-02-12`)                  | Daily posting stops completely              | 15 min      |
-| **P0**   | #3 Blind chronological MP4 matching in `Downloads/`                     | Wrong video published with wrong caption    | 20 min      |
-| **P0**   | #6 Binary `.xlsx` + `736 KB` `.md` merge conflicts & repo bloat         | Git push failures / slow repo               | 15 min      |
-| **P1**   | #8 Missing `ffmpeg`/`ffprobe` + `-movflags +faststart` in cloud & local | Meta `400 ProcessingFailedError` rejections | 15 min      |
-| **P1**   | #7 `staged-reels` GitHub Release has no cleanup (1,000-asset cap)       | Release hits asset limit over time          | 10 min      |
-| **P1**   | #9 Zero visual/audio QA on generated videos                             | Gibberish text or bad renders go live       | 1 min/batch |
-| **P2**   | #2 Local Antigravity `schedule` timers die on server restart            | Unattended local generation stops           | 30 min      |
-| **P2**   | #4 Fragile Gemini browser UI automation                                 | Breaks on UI/login/DevTools changes         | Ongoing     |
-| **P2**   | #5 GitHub Actions `cron` drifts 15–60+ min late                         | Posts land ~9:00–10:00 AM IST               | 10 min      |
-| **P2**   | #10 Keyword-only RAG + `\ufffd` encoding artifacts + shallow lint       | Near-duplicate ideas / noisy excerpts       | 30 min      |
-| **P2**   | #11 Unused YT/X captions & legacy `part1.py`–`part4.py`                 | Confusion / stale-data risk                 | 10 min      |
+| Priority | Flaw                                                                    | Impact                                      | Effort      | Status |
+| -------- | ----------------------------------------------------------------------- | ------------------------------------------- | ----------- | ------ |
+| **P0**   | #1 Silent 60-day Instagram token expiry (`2027-02-12`)                  | Daily posting stops completely              | 15 min      | `[~]` Expiry check & 14-day warning added; manual System User Token pending |
+| **P0**   | #3 Blind chronological MP4 matching in `Downloads/`                     | Wrong video published with wrong caption    | 20 min      | `[x]` Single-day `--from-latest-download` + `AGENT.md` Rule 4 |
+| **P0**   | #6 Binary `.xlsx` + `736 KB` `.md` merge conflicts & repo bloat         | Git push failures / slow repo               | 15 min      | `[x]` `.xlsx`/`.md` gitignored, untracked, CI uses `git pull --rebase` |
+| **P1**   | #8 Missing `ffmpeg`/`ffprobe` + `-movflags +faststart` in cloud & local | Meta `400 ProcessingFailedError` rejections | 15 min      | `[x]` `ffmpeg` in CI + `-movflags +faststart -pix_fmt yuv420p -c:a aac` |
+| **P1**   | #7 `staged-reels` GitHub Release has no cleanup (1,000-asset cap)       | Release hits asset limit over time          | 10 min      | `[x]` Auto-pruned in CI & `sync_staged_release.py` |
+| **P1**   | #9 Zero visual/audio QA on generated videos                             | Gibberish text or bad renders go live       | 1 min/batch | `[x]` `volumedetect` audio check + 3-frame `preview.jpg` strip |
+| **P2**   | #2 Local Antigravity `schedule` timers die on server restart            | Unattended local generation stops           | 30 min      | `[ ]` Manual Windows Task Scheduler if PC-unattended needed |
+| **P2**   | #4 Fragile Gemini browser UI automation                                 | Breaks on UI/login/DevTools changes         | Ongoing     | `[~]` 50-day buffer staged; browser UI remains inherently brittle |
+| **P2**   | #5 GitHub Actions `cron` drifts 15–60+ min late                         | Posts land ~7:00–8:00 AM IST               | 10 min      | `[ ]` Optional free `cron-job.org` `workflow_dispatch` pinger |
+| **P2**   | #10 Keyword-only RAG + `\ufffd` encoding artifacts + shallow lint       | Near-duplicate ideas / noisy excerpts       | 30 min      | `[~]` `\ufffd` + NFKC cleaned & indexed; semantic embeddings optional |
+| **P2**   | #11 Unused YT/X captions & legacy `part1.py`–`part4.py`                 | Confusion / stale-data risk                 | 10 min      | `[x]` Archived to `archive/`; `--all-platforms` opt-in |
 
 ---
 
@@ -117,3 +117,20 @@
 - **Solution:**
   1. **Archive legacy files:** Move `part1.py`–`part4.py` and `Save Soil Reel Content Plan - Copy.md` into an `archive/` folder so the root directory stays clean.
   2. **Either wire up YouTube Shorts / X** (YouTube Data API v3 upload is free!) or skip generating unused `.txt` files unless `--all-platforms` is passed.
+
+---
+
+## Implementation Checklist
+
+- [x] **Flaw 1 (Safety Net):** Added `check_token_expiry()` in `scripts/publish_instagram.py` (queries `/debug_token` with `IG_TOKEN_EXPIRES_AT` fallback, warns <= 14 days, fails if expired).
+- [ ] **Flaw 1 (Permanent Fix — Manual):** Generate a never-expiring Meta System User Token in Meta Business Suite and update `IG_ACCESS_TOKEN` in `.env` and GitHub Secrets.
+- [ ] **Flaw 2 (Optional — Manual):** Register a Windows Task Scheduler job (`schtasks`) if you want unattended local video generation across PC/IDE restarts.
+- [x] **Flaw 3:** Added `--from-latest-download` (enforces 1 day per run) in `scripts/generate_reels.py` and updated `AGENT.md` Rule 4 to process 1 video immediately per download.
+- [x] **Flaw 4 (Mitigation):** 50-day buffer (`Days 208–257`) staged on `staged-reels`.
+- [ ] **Flaw 5 (Optional — Manual):** Configure a free `cron-job.org` or Cloudflare Worker trigger for `workflow_dispatch` at `01:29 UTC` if exact 7:00 AM IST timing is required.
+- [x] **Flaw 6:** Added `Save_Soil_Reel_Content_Plan.xlsx` and `.md` to `.gitignore`, untracked them from Git, and updated `.github/workflows/daily_instagram_post.yml` to commit only `.csv` + `outputs/published_log.json` with `git pull --rebase`.
+- [x] **Flaw 7:** Added `gh release delete-asset staged-reels "day_${DAY}.mp4"` in `.github/workflows/daily_instagram_post.yml` and auto-pruning of `Posted*` assets in `scripts/sync_staged_release.py`.
+- [x] **Flaw 8:** Verified `-movflags +faststart -pix_fmt yuv420p -c:a aac` in `scripts/generate_reels.py` and added `ffmpeg` installation in `.github/workflows/daily_instagram_post.yml`.
+- [x] **Flaw 9:** Added `volumedetect` audio check and 3-frame `preview.jpg` contact sheet generation in `scripts/generate_reels.py`.
+- [x] **Flaw 10 (Encoding & Index):** Sanitized `\ufffd` / NFKC encoding artifacts in `scripts/rag_content_planner.py`, added `\ufffd` lint check, and rebuilt `rag_index.json` (`3,590` chunks). *(Semantic embeddings remain optional.)*
+- [x] **Flaw 11:** Archived `part1.py`–`part4.py` and `Save Soil Reel Content Plan - Copy.md` into `archive/`, and gated `caption_youtube_shorts.txt` / `caption_x.txt` behind `--all-platforms`.

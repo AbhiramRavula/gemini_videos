@@ -16,3 +16,7 @@ result_videos/raw/
 # Generated PDF digest cache
 scripts/pdf_digest.json
 scripts/rag_index.json
+
+# Derived exports (CSV is the single source of truth; regenerate via build_excel.py)
+Save_Soil_Reel_Content_Plan.xlsx
+Save_Soil_Reel_Content_Plan.md

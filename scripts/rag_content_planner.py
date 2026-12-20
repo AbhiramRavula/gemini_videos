@@ -13,6 +13,7 @@ import math
 import os
 import re
 import sys
+import unicodedata
 from collections import Counter
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -147,7 +148,7 @@ def build_index() -> dict:
         reader = PdfReader(pdf_path)
         for page_idx, page in enumerate(reader.pages, start=1):
             raw = (page.extract_text() or "").strip()
-            cleaned = re.sub(r"\s+", " ", raw)
+            cleaned = re.sub(r"\s+", " ", unicodedata.normalize("NFKC", raw).replace("\ufffd", "")).strip()
             if len(cleaned) < 100 or is_noise_chunk(cleaned):
                 continue
             for sub_idx, chunk in enumerate(chunk_text(cleaned), start=1):
@@ -155,20 +156,24 @@ def build_index() -> dict:
                     continue
                 _add_chunk(f"{pdf_name}#p{page_idx}c{sub_idx}", pdf_name, "pdf", region, page_idx, chunk)
 
+    def _clean_field(val: str | None) -> str:
+        text = unicodedata.normalize("NFKC", val or "").replace("\ufffd", "")
+        return re.sub(r"\s+", " ", text).strip()
+
     practice_count = 0
     if os.path.exists(PRACTICES_CSV):
-        with open(PRACTICES_CSV, encoding="utf-8-sig", newline="") as f:
+        with open(PRACTICES_CSV, encoding="utf-8-sig", errors="replace", newline="") as f:
             reader = csv.DictReader(f)
             for row_idx, row in enumerate(reader, start=1):
-                country = (row.get("Country or territory") or "").strip()
-                practice = (row.get("Practice") or "").strip()
-                desc = re.sub(r"\s+", " ", (row.get("Description and supporting text") or "")).strip()
-                econ = re.sub(r"\s+", " ", (row.get("Economic benefits and following case studies") or "")).strip()
+                country = _clean_field(row.get("Country or territory"))
+                practice = _clean_field(row.get("Practice"))
+                desc = _clean_field(row.get("Description and supporting text"))
+                econ = _clean_field(row.get("Economic benefits and following case studies"))
                 if not practice or (not desc and not econ):
                     continue
-                zone = (row.get("Agroecological zone") or "").strip()
-                soils = (row.get("Soils") or "").strip()
-                land_use = (row.get("Land use") or "").strip()
+                zone = _clean_field(row.get("Agroecological zone"))
+                soils = _clean_field(row.get("Soils"))
+                land_use = _clean_field(row.get("Land use"))
                 header = f"{country} ({zone}, {land_use}, Soils: {soils}) — Practice: {practice}. "
                 parts = [header.strip()]
                 if desc:
@@ -420,6 +425,10 @@ def lint_entries(candidates: list[dict], existing: list[dict]) -> list[str]:
 
         if not stat or stat == "—" or not re.search(r"\d|law|act|unccd|fao|cap|policy", stat, re.IGNORECASE):
             warnings.append(f"[UNGROUNDED] Day {day}: 'stat' lacks concrete number, law, or case reference")
+
+        for field_name in ("theme", "hook", "prompt", "stat", "caption"):
+            if "\ufffd" in (e.get(field_name) or ""):
+                warnings.append(f"[ENCODING] Day {day}: '{field_name}' contains replacement char '\\ufffd'")
 
     return warnings
 
