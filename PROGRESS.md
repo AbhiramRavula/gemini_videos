@@ -67,7 +67,7 @@ Update this file at the end of every work session so no context or progress is l
 
 ### 2026-12-20 (Session 36) — Hardened Pipeline Against Audited Flaws
 - **Summary:** Implemented all code-actionable fixes from `FLAWS_AND_SOLUTIONS.md` and updated its implementation checklist:
-  - **Flaw 1:** Added `check_token_expiry()` in `scripts/publish_instagram.py` (`/debug_token` + `IG_TOKEN_EXPIRES_AT` fallback `2027-02-12`, 14-day warning, error if expired).
+  - **Flaw 1:** Added `check_token_expiry()` in `scripts/publish_instagram.py` (`/debug_token` + `IG_TOKEN_EXPIRES_AT` fallback `2027-02-12`, 14-day warning, error if expired), created never-expiring Meta System User `SaveSoilAutoPoster` (`61597601950507`), and updated `IG_ACCESS_TOKEN` + `IG_TOKEN_EXPIRES_AT=never` in `.env` and GitHub Secrets.
   - **Flaw 3 & 9 & 11:** Updated `scripts/generate_reels.py` with `--from-latest-download` (enforces 1 day per run), `volumedetect` audio QA, 3-frame `preview.jpg` contact sheet, and `--all-platforms` opt-in for unused YT/X captions; updated `AGENT.md` Rule 4.
   - **Flaw 6, 7 & 8:** Gitignored & untracked `Save_Soil_Reel_Content_Plan.xlsx` and `.md`; added `ffmpeg` install, `staged-reels` asset pruning, and `git pull --rebase` in `.github/workflows/daily_instagram_post.yml` and `scripts/sync_staged_release.py`.
   - **Flaw 10 & 11:** Sanitized `\ufffd` / NFKC encoding in `scripts/rag_content_planner.py`, rebuilt `rag_index.json` (`3,590` chunks), and archived `part1.py`–`part4.py` + `Save Soil Reel Content Plan - Copy.md` into `archive/`.

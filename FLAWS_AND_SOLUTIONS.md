@@ -8,7 +8,7 @@
 
 | Priority | Flaw                                                                    | Impact                                      | Effort      | Status |
 | -------- | ----------------------------------------------------------------------- | ------------------------------------------- | ----------- | ------ |
-| **P0**   | #1 Silent 60-day Instagram token expiry (`2027-02-12`)                  | Daily posting stops completely              | 15 min      | `[~]` Expiry check & 14-day warning added; manual System User Token pending |
+| **P0**   | #1 Silent 60-day Instagram token expiry (`2027-02-12`)                  | Daily posting stops completely              | 15 min      | `[x]` Non-expiring `SaveSoilAutoPoster` System User token + expiry check |
 | **P0**   | #3 Blind chronological MP4 matching in `Downloads/`                     | Wrong video published with wrong caption    | 20 min      | `[x]` Single-day `--from-latest-download` + `AGENT.md` Rule 4 |
 | **P0**   | #6 Binary `.xlsx` + `736 KB` `.md` merge conflicts & repo bloat         | Git push failures / slow repo               | 15 min      | `[x]` `.xlsx`/`.md` gitignored, untracked, CI uses `git pull --rebase` |
 | **P1**   | #8 Missing `ffmpeg`/`ffprobe` + `-movflags +faststart` in cloud & local | Meta `400 ProcessingFailedError` rejections | 15 min      | `[x]` `ffmpeg` in CI + `-movflags +faststart -pix_fmt yuv420p -c:a aac` |
@@ -123,7 +123,7 @@
 ## Implementation Checklist
 
 - [x] **Flaw 1 (Safety Net):** Added `check_token_expiry()` in `scripts/publish_instagram.py` (queries `/debug_token` with `IG_TOKEN_EXPIRES_AT` fallback, warns <= 14 days, fails if expired).
-- [ ] **Flaw 1 (Permanent Fix — Manual):** Generate a never-expiring Meta System User Token in Meta Business Suite and update `IG_ACCESS_TOKEN` in `.env` and GitHub Secrets.
+- [x] **Flaw 1 (Permanent Fix):** Generated never-expiring Meta System User Token (`SaveSoilAutoPoster`, `61597601950507`) in Meta Business Suite and updated `IG_ACCESS_TOKEN` + `IG_TOKEN_EXPIRES_AT=never` in `.env` and GitHub Secrets.
 - [ ] **Flaw 2 (Optional — Manual):** Register a Windows Task Scheduler job (`schtasks`) if you want unattended local video generation across PC/IDE restarts.
 - [x] **Flaw 3:** Added `--from-latest-download` (enforces 1 day per run) in `scripts/generate_reels.py` and updated `AGENT.md` Rule 4 to process 1 video immediately per download.
 - [x] **Flaw 4 (Mitigation):** 50-day buffer (`Days 208–257`) staged on `staged-reels`.
