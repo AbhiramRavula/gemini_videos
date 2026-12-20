@@ -661,5 +661,83 @@
     "resolution": "720x1280",
     "motion_mad": 26.69,
     "file": "day_251.mp4"
+  },
+  "252": {
+    "sha256": "bb9961db1bd0feaf691e03c6e45c6f130f18ba3f149668f13cb4d46389e27f9c",
+    "dhashes": [
+      "88f8e06c666460c4",
+      "8cc9637e69c9ce8c",
+      "989c771f1e9c98b0",
+      "8c995359494b0b0f"
+    ],
+    "duration": 10.0,
+    "resolution": "720x1280",
+    "motion_mad": 59.26,
+    "file": "day_252.mp4"
+  },
+  "253": {
+    "sha256": "d9e02da04f8d7a556a8d8aef817424184387b9cce279578d7b99e684a6880867",
+    "dhashes": [
+      "f0785b9ebc7070e5",
+      "cc652476dc9d9f4f",
+      "c0b2977474d0f060",
+      "c08c77e070060f3f"
+    ],
+    "duration": 10.0,
+    "resolution": "720x1280",
+    "motion_mad": 36.22,
+    "file": "day_253.mp4"
+  },
+  "254": {
+    "sha256": "f78595177f1ea11d23347af44830e62dc628ddf60eadc2a7f00869a79f671fb6",
+    "dhashes": [
+      "e426747c45c3e06e",
+      "c0f27f4272aae2e8",
+      "f8df499058627350",
+      "c0be8fd06e863317"
+    ],
+    "duration": 10.0,
+    "resolution": "720x1280",
+    "motion_mad": 32.51,
+    "file": "day_254.mp4"
+  },
+  "255": {
+    "sha256": "59034204d9f5b578a617fd2979268416e878ad5ad4397171cbaf0c05449ff4f3",
+    "dhashes": [
+      "f0cc76541c968c81",
+      "840504456577f67e",
+      "b7275fcca4246404",
+      "212894954d328ec4"
+    ],
+    "duration": 10.0,
+    "resolution": "720x1280",
+    "motion_mad": 42.31,
+    "file": "day_255.mp4"
+  },
+  "256": {
+    "sha256": "311c70ae0bfa985ebf225347acf465467b6e2c3c566233005eedf3d377d86f67",
+    "dhashes": [
+      "092b6786c18b0801",
+      "fb7f3946bb5bd9e7",
+      "7fe8694ccaaaf2f3",
+      "e9faaaaabaf33b29"
+    ],
+    "duration": 10.0,
+    "resolution": "720x1280",
+    "motion_mad": 55.67,
+    "file": "day_256.mp4"
+  },
+  "257": {
+    "sha256": "41d88c2a058dacc8dc13f61aaaa33d9e8e9db4cad6cb0bec3da288ff47e0bea2",
+    "dhashes": [
+      "693587833533c31e",
+      "6371ccd9fdccec7f",
+      "7970bc36309047e0",
+      "615cace47bf2172d"
+    ],
+    "duration": 10.0,
+    "resolution": "720x1280",
+    "motion_mad": 34.76,
+    "file": "day_257.mp4"
   }
 }

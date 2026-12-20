@@ -9,6 +9,8 @@ __pycache__/
 # Generated videos & staging artifacts (keep published_log.json tracked for GitHub Actions)
 outputs/*
 !outputs/published_log.json
+result_videos/*.mp4
+result_videos/raw/
 *.tmp
 
 # Generated PDF digest cache
