@@ -66,6 +66,7 @@ Update this file at the end of every work session so no context or progress is l
 ## 4. Session Log
 
 ### 2026-12-20 (Session 36) — Hardened Pipeline Against Audited Flaws
+
 - **Summary:** Implemented all code-actionable fixes from `FLAWS_AND_SOLUTIONS.md` and updated its implementation checklist:
   - **Flaw 1:** Added `check_token_expiry()` in `scripts/publish_instagram.py` (`/debug_token` + `IG_TOKEN_EXPIRES_AT` fallback `2027-02-12`, 14-day warning, error if expired), created never-expiring Meta System User `SaveSoilAutoPoster` (`61597601950507`), and updated `IG_ACCESS_TOKEN` + `IG_TOKEN_EXPIRES_AT=never` in `.env` and GitHub Secrets.
   - **Flaw 3 & 9 & 11:** Updated `scripts/generate_reels.py` with `--from-latest-download` (enforces 1 day per run), `volumedetect` audio QA, 3-frame `preview.jpg` contact sheet, and `--all-platforms` opt-in for unused YT/X captions; updated `AGENT.md` Rule 4.
