@@ -31,18 +31,12 @@ Save Soil Reel Content Plan - Copy.md   (Raw 84-message Gemini brainstorming exp
 
 ## 2. File Inventory
 
-- [`Save Soil Reel Content Plan - Copy.md`](Save%20Soil%20Reel%20Content%20Plan%20-%20Copy.md): Source transcript (1,956 lines, exported Nov 30, 2026). Treat as historical source reference unless explicitly asked to append to it.
-- [`part1.py`](part1.py): Exports `DAYS_1_60` (60 dicts).
-- [`part2.py`](part2.py): Exports `DAYS_61_125` (65 dicts).
-- [`part3.py`](part3.py): Exports `DAYS_126_END` (72 dicts; Days `161–200` marked `"Posted"`).
-- [`part4.py`](part4.py): Exports `DAYS_201_220` (20 dicts; 9:16 animated editorial cartoons sourced from `Source_documents/`, marked `"Script Ready"`).
-- [`scripts/`](scripts/generate_reels.py): Automation scripts (`extract_pdf_facts.py`, `config.py`, `generate_reels.py`, `publish_instagram.py`) for PDF indexing, Veo 9:16 generation + `ffmpeg` overlay burn-in, and Instagram Graph API publishing.
-- [`build_excel.py`](build_excel.py): Reads all four data modules, validates uniqueness of `day`, sorts numeric days (`1..220`) followed by non-integer bonus entries, extracts `On-Screen Text Overlay` and `Hashtags`, builds 3 worksheets, writes `Save_Soil_Reel_Content_Plan.xlsx`, parses every internal XML file to verify integrity, and exports synchronized `Save_Soil_Reel_Content_Plan.csv` and `Save_Soil_Reel_Content_Plan.md` mirrors.
-- [`Save_Soil_Reel_Content_Plan.xlsx`](Save_Soil_Reel_Content_Plan.xlsx): Generated 3-sheet Excel deliverable (`107,498` bytes).
-- [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv): Generated UTF-8-SIG CSV mirror of the `Content Calendar` sheet (`254,968` bytes) with `Day`, `Prompt`, `Caption` as Columns 1–3.
-- [`Save_Soil_Reel_Content_Plan.md`](Save_Soil_Reel_Content_Plan.md): Generated Markdown mirror of all 3 sheets with a full 15-column Content Calendar table (`Day`, `Prompt`, `Caption` first) and copy-paste per-day cards (`574,588` bytes). Read this file (or `.csv` / `part*.py`) instead of trying to read `.xlsx` directly.
-- [`README.md`](README.md): Human-readable project overview and quick-start guide.
-- [`PROGRESS.md`](PROGRESS.md): Persistent progress tracker, backlog, and session log.
+- [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv): **Single source of truth** tracked in Git (15-column UTF-8-SIG Content Calendar with `Day`, `Prompt`, `Caption` first).
+- [`build_excel.py`](build_excel.py): Reads `Save_Soil_Reel_Content_Plan.csv` and builds `.gitignore`d local `Save_Soil_Reel_Content_Plan.xlsx` and `Save_Soil_Reel_Content_Plan.md` views on demand (stdlib only).
+- [`scripts/`](scripts/generate_reels.py): Automation scripts (`config.py`, `rag_content_planner.py`, `extract_pdf_facts.py`, `generate_reels.py`, `sync_staged_release.py`, `publish_instagram.py`).
+- [`.github/workflows/daily_instagram_post.yml`](.github/workflows/daily_instagram_post.yml): Daily **8:45 AM IST** (`03:15 UTC`) & manual `workflow_dispatch` GitHub Actions Instagram publisher.
+- [`README.md`](README.md), [`PROGRESS.md`](PROGRESS.md), [`FLAWS_AND_SOLUTIONS.md`](FLAWS_AND_SOLUTIONS.md): Project documentation, persistent session log, and audited flaw/fix checklist.
+- `archive/`: Archived legacy `part1.py`–`part4.py` and `Save Soil Reel Content Plan - Copy.md`.
 
 ---
 
