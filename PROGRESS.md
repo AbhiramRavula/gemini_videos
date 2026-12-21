@@ -12,12 +12,12 @@ Update this file at the end of every work session so no context or progress is l
   - [`part1.py`](archive/part1.py): `60` entries (Days `1–60` — `Posted`)
   - [`part2.py`](archive/part2.py): `65` entries (Days `61–125` — `Posted`)
   - [`part3.py`](archive/part3.py): `72` entries (Days `126–155`, Days `161–200` — `Posted`; `Bonus 1`, `Bonus 2` — `Not Started`)
-  - CSV Days `201–270`: `70` entries (Days `201–209` — `Posted (IG)`; Days `210–261` — `Video Generated`; Days `262–270` — `Script Ready` 9:16 animated editorial cartoons from `Source_documents/`)
+  - CSV Days `201–270`: `70` entries (Days `201–209` — `Posted (IG)`; Days `210–263` — `Video Generated`; Days `264–270` — `Script Ready` 9:16 animated editorial cartoons from `Source_documents/`)
 - **Compiled Outputs (Local via `build_excel.py`, `.gitignore`d):**
   - `Save_Soil_Reel_Content_Plan.xlsx` (`140,379` bytes, 3 sheets)
-  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`344,653` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
-  - `Save_Soil_Reel_Content_Plan.md` (`768,961` bytes, Markdown mirror)
-- **Production Status (Reels Filmed/Generated/Posted):** `204 / 267` marked `Posted` / `Posted (IG)` (`Days 1–155`, `161–209`), `52 / 267` `Video Generated` (`Days 210–261` in `result_videos/`), `9 / 267` `Script Ready` (`Days 262–270`), `2 / 267` `Not Started` (`Bonus 1–2`).
+  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`344,659` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
+  - `Save_Soil_Reel_Content_Plan.md` (`768,973` bytes, Markdown mirror)
+- **Production Status (Reels Filmed/Generated/Posted):** `204 / 267` marked `Posted` / `Posted (IG)` (`Days 1–155`, `161–209`), `54 / 267` `Video Generated` (`Days 210–263` in `result_videos/`), `7 / 267` `Script Ready` (`Days 264–270`), `2 / 267` `Not Started` (`Bonus 1–2`).
 
 ---
 
@@ -48,7 +48,7 @@ Update this file at the end of every work session so no context or progress is l
 | Farmer Practices & Regional Policy Wins (Days 231–240) | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`231–240`)                            |
 | Creative Formats & Farmer Case Studies (Days 241–250)  | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`241–250`)                            |
 | Global Practices & Anti-Slop Series (Days 251–260)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`251–260`)                            |
-| Global Practices & Anti-Slop Series (Days 261–270)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 1 Generated (`261`), 9 Script Ready (`262–270`)     |
+| Global Practices & Anti-Slop Series (Days 261–270)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 3 Generated (`261–263`), 7 Script Ready (`264–270`) |
 | Bonus Production Reels (Viral 9:16 Packages)           | 2         | `part3.py`                        | Yes                      | Not Started                                         |
 
 ---
@@ -65,6 +65,13 @@ Update this file at the end of every work session so no context or progress is l
 ---
 
 ## 4. Session Log
+
+### 2026-12-21 (Session 39) — Generated & Synced Days 262–263
+- **Summary:** Generated and verified **Days 262–263** (`--from-latest-download`, `Create video` -> `Portrait 9:16`), hit Gemini's video quota right before **Day 264** (resets **Dec 21 at 7:15 PM IST**), deleted the temporary Gemini chat, synced `day_262.mp4`–`day_263.mp4` to `staged-reels`, and armed a one-shot timer for **7:16 PM IST** today.
+- **Files Produced / Updated:**
+  - `result_videos/day_262.mp4`..`day_263.mp4` & `outputs/ready_to_post/day_262`..`day_263` (with `preview.jpg`) — Verified `720x1280` H.264/AAC final reels (`motion_mad`: `31.24`, `81.31`; `audio`: `-33.1dB`, `-32.1dB`; `0` duplicates).
+  - `Save_Soil_Reel_Content_Plan.csv`, `result_videos/video_fingerprints.json`, `PROGRESS.md` — Synced `267` entries (`54` `Video Generated` `Days 210–263`, `7` `Script Ready` `Days 264–270`).
+- **Next Steps:** Resume with **Days 264–266** at **7:16 PM IST** today (`task-1138`).
 
 ### 2026-12-21 (Session 38) — Published Day 209 (Auto-Reencode Fix) & Generated Day 261
 - **Summary:** Diagnosed today's failed GitHub Actions run (`50752191970`: Meta `rupload` `400 ProcessingFailedError` on `day_209.mp4`), added automatic `_reencode_meta_safe()` fallback in `scripts/publish_instagram.py`, and re-ran CI (`50766631896`) to publish **Day 209** to Instagram. Generated & verified **Day 261** (`720x1280`, `motion_mad=72.76`, `audio=-31.9dB`); **Day 262** hit Gemini's transient high-traffic capacity limit and was scheduled to retry in 30 minutes.
