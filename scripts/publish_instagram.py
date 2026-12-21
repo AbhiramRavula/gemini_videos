@@ -104,6 +104,23 @@ def check_token_expiry(settings: dict, dry_run: bool = False) -> None:
         print(f"  [Auth] IG_ACCESS_TOKEN valid ({days_left} days left, expires {exp_str}).")
 
 
+def _reencode_meta_safe(video_path: str) -> str:
+    """Re-encode MP4 with strict Meta Reels H.264/AAC/faststart settings into a temp file."""
+    tmp_path = f"{video_path}.meta_safe.mp4"
+    cmd = [
+        "ffmpeg", "-y", "-i", video_path,
+        "-map", "0:v:0", "-map", "0:a:0?",
+        "-vf", "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,setsar=1",
+        "-c:v", "libx264", "-profile:v", "high", "-level", "4.1",
+        "-pix_fmt", "yuv420p", "-r", "30", "-crf", "21",
+        "-c:a", "aac", "-ar", "44100", "-ac", "2", "-b:a", "128k",
+        "-movflags", "+faststart",
+        tmp_path,
+    ]
+    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+    return tmp_path
+
+
 def publish_to_instagram_graph(
     day: int,
     caption: str,
@@ -142,36 +159,47 @@ def publish_to_instagram_graph(
             raise RuntimeError(f"Instagram container creation failed ({resp.status_code}): {resp.text}")
         creation_id = resp.json()["id"]
     else:
-        # Zero-tunnel Resumable Upload directly from local disk to Meta rupload (retry once on transient 400/5xx)
+        # Zero-tunnel Resumable Upload directly from local disk to Meta rupload (auto-reencode & retry on 400/5xx)
         payload["upload_type"] = "resumable"
         last_err: Exception | None = None
-        for attempt in range(1, 3):
-            resp = requests.post(create_url, data=payload, timeout=30)
-            if not resp.ok:
-                raise RuntimeError(f"Instagram resumable container init failed ({resp.status_code}): {resp.text}")
-            container_data = resp.json()
-            creation_id = container_data["id"]
-            upload_uri = container_data.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{api_ver}/{creation_id}"
-            file_size = os.path.getsize(video_path)
-            with open(video_path, "rb") as vf:
-                up_resp = requests.post(
-                    upload_uri,
-                    headers={
-                        "Authorization": f"OAuth {token}",
-                        "offset": "0",
-                        "file_size": str(file_size),
-                        "Content-Type": "application/octet-stream",
-                    },
-                    data=vf,
-                    timeout=300,
-                )
-            if up_resp.ok:
-                last_err = None
-                break
-            last_err = RuntimeError(f"Instagram resumable upload failed ({up_resp.status_code}): {up_resp.text}")
-            if attempt < 2:
-                print(f"  [Retry] Attempt {attempt} failed ({up_resp.status_code}); retrying in 5s...")
-                time.sleep(5)
+        upload_path = video_path
+        tmp_reencoded: str | None = None
+        try:
+            for attempt in range(1, 3):
+                resp = requests.post(create_url, data=payload, timeout=30)
+                if not resp.ok:
+                    raise RuntimeError(f"Instagram resumable container init failed ({resp.status_code}): {resp.text}")
+                container_data = resp.json()
+                creation_id = container_data["id"]
+                upload_uri = container_data.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{api_ver}/{creation_id}"
+                file_size = os.path.getsize(upload_path)
+                with open(upload_path, "rb") as vf:
+                    up_resp = requests.post(
+                        upload_uri,
+                        headers={
+                            "Authorization": f"OAuth {token}",
+                            "offset": "0",
+                            "file_size": str(file_size),
+                            "Content-Type": "application/octet-stream",
+                        },
+                        data=vf,
+                        timeout=300,
+                    )
+                if up_resp.ok:
+                    last_err = None
+                    break
+                last_err = RuntimeError(f"Instagram resumable upload failed ({up_resp.status_code}): {up_resp.text}")
+                if attempt < 2:
+                    if up_resp.status_code == 400 and shutil.which("ffmpeg") and tmp_reencoded is None:
+                        print("  [Retry] Attempt 1 rejected (400); re-encoding Meta-safe H.264/AAC MP4 with ffmpeg...")
+                        tmp_reencoded = _reencode_meta_safe(video_path)
+                        upload_path = tmp_reencoded
+                    else:
+                        print(f"  [Retry] Attempt {attempt} failed ({up_resp.status_code}); retrying in 5s...")
+                        time.sleep(5)
+        finally:
+            if tmp_reencoded and os.path.exists(tmp_reencoded):
+                os.remove(tmp_reencoded)
         if last_err is not None:
             raise last_err
         video_url = f"resumable://{os.path.basename(video_path)}"
