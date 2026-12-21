@@ -427,7 +427,7 @@ def lint_entries(candidates: list[dict], existing: list[dict]) -> list[str]:
             warnings.append(f"[UNGROUNDED] Day {day}: 'stat' lacks concrete number, law, or case reference")
 
         for field_name in ("theme", "hook", "prompt", "stat", "caption"):
-            if "\ufffd" in (e.get(field_name) or ""):
+            if "\ufffd" in (cand.get(field_name) or ""):
                 warnings.append(f"[ENCODING] Day {day}: '{field_name}' contains replacement char '\\ufffd'")
 
     return warnings
