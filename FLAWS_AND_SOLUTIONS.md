@@ -16,7 +16,7 @@
 | **P1**   | #9 Zero visual/audio QA on generated videos                             | Gibberish text or bad renders go live       | 1 min/batch | `[x]` `volumedetect` audio check + 3-frame `preview.jpg` strip |
 | **P2**   | #2 Local Antigravity `schedule` timers die on server restart            | Unattended local generation stops           | 30 min      | `[ ]` Manual Windows Task Scheduler if PC-unattended needed |
 | **P2**   | #4 Fragile Gemini browser UI automation                                 | Breaks on UI/login/DevTools changes         | Ongoing     | `[~]` 50-day buffer staged; browser UI remains inherently brittle |
-| **P2**   | #5 GitHub Actions `cron` drifts 15–60+ min late                         | Posts land ~7:00–8:00 AM IST               | 10 min      | `[ ]` Optional free `cron-job.org` `workflow_dispatch` pinger |
+| **P2**   | #5 GitHub Actions `cron` drifts 15–60+ min late                         | Posts land ~7:00–8:00 AM IST               | 10 min      | `[x]` Switched to `cron-job.org` -> `workflow_dispatch` (8:00 AM IST) |
 | **P2**   | #10 Keyword-only RAG + `\ufffd` encoding artifacts + shallow lint       | Near-duplicate ideas / noisy excerpts       | 30 min      | `[~]` `\ufffd` + NFKC cleaned & indexed; semantic embeddings optional |
 | **P2**   | #11 Unused YT/X captions & legacy `part1.py`–`part4.py`                 | Confusion / stale-data risk                 | 10 min      | `[x]` Archived to `archive/`; `--all-platforms` opt-in |
 
@@ -127,7 +127,7 @@
 - [ ] **Flaw 2 (Optional — Manual):** Register a Windows Task Scheduler job (`schtasks`) if you want unattended local video generation across PC/IDE restarts.
 - [x] **Flaw 3:** Added `--from-latest-download` (enforces 1 day per run) in `scripts/generate_reels.py` and updated `AGENT.md` Rule 4 to process 1 video immediately per download.
 - [x] **Flaw 4 (Mitigation):** 50-day buffer (`Days 208–257`) staged on `staged-reels`.
-- [ ] **Flaw 5 (Optional — Manual):** Configure a free `cron-job.org` or Cloudflare Worker trigger for `workflow_dispatch` at `01:29 UTC` if exact 7:00 AM IST timing is required.
+- [x] **Flaw 5:** Removed `on.schedule` from `.github/workflows/daily_instagram_post.yml` and configured `cron-job.org` to trigger `workflow_dispatch` daily at **8:00 AM IST** (`Asia/Kolkata`).
 - [x] **Flaw 6:** Added `Save_Soil_Reel_Content_Plan.xlsx` and `.md` to `.gitignore`, untracked them from Git, and updated `.github/workflows/daily_instagram_post.yml` to commit only `.csv` + `outputs/published_log.json` with `git pull --rebase`.
 - [x] **Flaw 7:** Added `gh release delete-asset staged-reels "day_${DAY}.mp4"` in `.github/workflows/daily_instagram_post.yml` and auto-pruning of `Posted*` assets in `scripts/sync_staged_release.py`.
 - [x] **Flaw 8:** Verified `-movflags +faststart -pix_fmt yuv420p -c:a aac` in `scripts/generate_reels.py` and added `ffmpeg` installation in `.github/workflows/daily_instagram_post.yml`.
