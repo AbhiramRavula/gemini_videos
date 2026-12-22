@@ -1,9 +1,6 @@
 name: Daily Save Soil Instagram Reel
 
 on:
-  schedule:
-    # 8:45 AM IST = 03:15 UTC daily (low-load GitHub window + morning IG peak)
-    - cron: "15 3 * * *"
   workflow_dispatch:
     inputs:
       day:
