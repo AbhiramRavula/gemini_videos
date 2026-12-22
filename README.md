@@ -45,7 +45,7 @@ The project centers on a **single source of truth** ([`Save_Soil_Reel_Content_Pl
 |         +---> Prune already-posted MP4s from 'staged-reels'                 |
 +-----------------------------------------------------------------------------+
                                         |
-                                        | Daily 8:45 AM IST (03:15 UTC) or
+                                        | Daily 8:00 AM IST (cron-job.org) or
                                         | 1-tap workflow_dispatch from phone
                                         v
 +-----------------------------------------------------------------------------+
@@ -84,7 +84,7 @@ All scripts read and update [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_C
 - **Cloud Staging (`scripts/sync_staged_release.py`):** Uploads new `Video Generated` MP4s to the `staged-reels` GitHub Release and prunes already-`Posted*` assets to stay well below GitHub's 1,000-asset release cap.
 
 ### Stage 4: Automated GitHub Actions Instagram Publishing
-- **Schedule & 1-Tap Phone Trigger:** [`.github/workflows/daily_instagram_post.yml`](.github/workflows/daily_instagram_post.yml) runs daily at **8:45 AM IST (`03:15 UTC`)** and can also be triggered anytime in seconds via `workflow_dispatch` from GitHub Mobile / browser.
+- **Schedule & 1-Tap Phone Trigger:** [`.github/workflows/daily_instagram_post.yml`](.github/workflows/daily_instagram_post.yml) runs via `workflow_dispatch`—triggered daily at **8:00 AM IST** sharp by `cron-job.org` (zero GitHub cron queue delay) or anytime in seconds from GitHub Mobile / browser.
 - **Permanent Auth & Auto-Recovery:** `check_token_expiry()` verifies the non-expiring Meta System User Token (`SaveSoilAutoPoster`) via `/debug_token`. If Meta's `rupload.facebook.com` rejects an upload with `400`, `_reencode_meta_safe()` automatically re-encodes with `ffmpeg` (`1080x1920`, `libx264` High@4.1, `yuv420p`, `30 fps`, `aac 44.1 kHz`, `+faststart`) and retries.
 - **Clean Sync:** Prunes the published `day_<N>.mp4` from `staged-reels` and commits only `Save_Soil_Reel_Content_Plan.csv` + `outputs/published_log.json` via `git pull --rebase`.
 
