@@ -12,12 +12,12 @@ Update this file at the end of every work session so no context or progress is l
   - [`part1.py`](archive/part1.py): `60` entries (Days `1–60` — `Posted`)
   - [`part2.py`](archive/part2.py): `65` entries (Days `61–125` — `Posted`)
   - [`part3.py`](archive/part3.py): `72` entries (Days `126–155`, Days `161–200` — `Posted`; `Bonus 1`, `Bonus 2` — `Not Started`)
-  - CSV Days `201–270`: `70` entries (Days `201–209` — `Posted (IG)`; Days `210–263` — `Video Generated`; Days `264–270` — `Script Ready` 9:16 animated editorial cartoons from `Source_documents/`)
+  - CSV Days `201–270`: `70` entries (Days `201–209` — `Posted (IG)`; Days `210–266` — `Video Generated`; Days `267–270` — `Script Ready` 9:16 animated editorial cartoons from `Source_documents/`)
 - **Compiled Outputs (Local via `build_excel.py`, `.gitignore`d):**
   - `Save_Soil_Reel_Content_Plan.xlsx` (`140,379` bytes, 3 sheets)
-  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`344,659` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
-  - `Save_Soil_Reel_Content_Plan.md` (`768,973` bytes, Markdown mirror)
-- **Production Status (Reels Filmed/Generated/Posted):** `204 / 267` marked `Posted` / `Posted (IG)` (`Days 1–155`, `161–209`), `54 / 267` `Video Generated` (`Days 210–263` in `result_videos/`), `7 / 267` `Script Ready` (`Days 264–270`), `2 / 267` `Not Started` (`Bonus 1–2`).
+  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`344,668` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
+  - `Save_Soil_Reel_Content_Plan.md` (`768,991` bytes, Markdown mirror)
+- **Production Status (Reels Filmed/Generated/Posted):** `204 / 267` marked `Posted` / `Posted (IG)` (`Days 1–155`, `161–209`), `57 / 267` `Video Generated` (`Days 210–266` in `result_videos/`), `4 / 267` `Script Ready` (`Days 267–270`), `2 / 267` `Not Started` (`Bonus 1–2`).
 
 ---
 
@@ -48,7 +48,7 @@ Update this file at the end of every work session so no context or progress is l
 | Farmer Practices & Regional Policy Wins (Days 231–240) | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`231–240`)                            |
 | Creative Formats & Farmer Case Studies (Days 241–250)  | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`241–250`)                            |
 | Global Practices & Anti-Slop Series (Days 251–260)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`251–260`)                            |
-| Global Practices & Anti-Slop Series (Days 261–270)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 3 Generated (`261–263`), 7 Script Ready (`264–270`) |
+| Global Practices & Anti-Slop Series (Days 261–270)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 6 Generated (`261–266`), 4 Script Ready (`267–270`) |
 | Bonus Production Reels (Viral 9:16 Packages)           | 2         | `part3.py`                        | Yes                      | Not Started                                         |
 
 ---
@@ -65,6 +65,13 @@ Update this file at the end of every work session so no context or progress is l
 ---
 
 ## 4. Session Log
+
+### 2026-12-22 (Session 40) — Generated & Synced Days 264–266
+- **Summary:** Generated and verified **Days 264–266** (`--from-latest-download`, `Create video` -> `Portrait 9:16`), deleted the temporary Gemini chat, and uploaded `day_264.mp4`–`day_266.mp4` to `staged-reels`.
+- **Files Produced / Updated:**
+  - `result_videos/day_264.mp4`..`day_266.mp4` & `outputs/ready_to_post/day_264`..`day_266` (with `preview.jpg`) — Verified `720x1280` H.264/AAC final reels (`motion_mad`: `114.28`, `59.92`, `49.88`; `audio`: `-22.4dB`, `-25.6dB`, `-25.2dB`; `0` duplicates).
+  - `Save_Soil_Reel_Content_Plan.csv`, `result_videos/video_fingerprints.json`, `PROGRESS.md` — Synced `267` entries (`57` `Video Generated` `Days 210–266`, `4` `Script Ready` `Days 267–270`).
+- **Next Steps:** Draft **Days 271–280** via `rag_content_planner.py` (`< 6` `Script Ready` remain) and generate **Days 267–269** at the next quota window.
 
 ### 2026-12-21 (Session 39) — Generated & Synced Days 262–263
 - **Summary:** Generated and verified **Days 262–263** (`--from-latest-download`, `Create video` -> `Portrait 9:16`), hit Gemini's video quota right before **Day 264** (resets **Dec 21 at 7:15 PM IST**), deleted the temporary Gemini chat, synced `day_262.mp4`–`day_263.mp4` to `staged-reels`, and armed a one-shot timer for **7:16 PM IST** today.
