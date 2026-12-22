@@ -8,16 +8,16 @@ Update this file at the end of every work session so no context or progress is l
 ## 1. Current Baseline & Inventory
 
 - **Last Updated:** 2026-12-20
-- **Total Structured Entries:** **267** (`265` numbered days + `2` Bonus 9:16 packages; `Save_Soil_Reel_Content_Plan.csv` is single source of truth)
+- **Total Structured Entries:** **277** (`275` numbered days + `2` Bonus 9:16 packages; `Save_Soil_Reel_Content_Plan.csv` is single source of truth)
   - [`part1.py`](archive/part1.py): `60` entries (Days `1–60` — `Posted`)
   - [`part2.py`](archive/part2.py): `65` entries (Days `61–125` — `Posted`)
   - [`part3.py`](archive/part3.py): `72` entries (Days `126–155`, Days `161–200` — `Posted`; `Bonus 1`, `Bonus 2` — `Not Started`)
-  - CSV Days `201–270`: `70` entries (Days `201–210` — `Posted (IG)`; Days `211–266` — `Video Generated`; Days `267–270` — `Script Ready` 9:16 animated editorial cartoons from `Source_documents/`)
+  - CSV Days `201–280`: `80` entries (Days `201–210` — `Posted (IG)`; Days `211–269` — `Video Generated`; Days `270–280` — `Script Ready` 9:16 animated editorial cartoons from `Source_documents/`)
 - **Compiled Outputs (Local via `build_excel.py`, `.gitignore`d):**
-  - `Save_Soil_Reel_Content_Plan.xlsx` (`140,381` bytes, 3 sheets)
-  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`344,664` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
-  - `Save_Soil_Reel_Content_Plan.md` (`768,983` bytes, Markdown mirror)
-- **Production Status (Reels Filmed/Generated/Posted):** `205 / 267` marked `Posted` / `Posted (IG)` (`Days 1–155`, `161–210`), `56 / 267` `Video Generated` (`Days 211–266` in `result_videos/`), `4 / 267` `Script Ready` (`Days 267–270`), `2 / 267` `Not Started` (`Bonus 1–2`).
+  - `Save_Soil_Reel_Content_Plan.xlsx` (`145,832` bytes, 3 sheets)
+  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`359,765` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
+  - `Save_Soil_Reel_Content_Plan.md` (`802,147` bytes, Markdown mirror)
+- **Production Status (Reels Filmed/Generated/Posted):** `205 / 277` marked `Posted` / `Posted (IG)` (`Days 1–155`, `161–210`), `59 / 277` `Video Generated` (`Days 211–269` in `result_videos/`), `11 / 277` `Script Ready` (`Days 270–280`), `2 / 277` `Not Started` (`Bonus 1–2`).
 
 ---
 
@@ -48,7 +48,8 @@ Update this file at the end of every work session so no context or progress is l
 | Farmer Practices & Regional Policy Wins (Days 231–240) | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`231–240`)                            |
 | Creative Formats & Farmer Case Studies (Days 241–250)  | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`241–250`)                            |
 | Global Practices & Anti-Slop Series (Days 251–260)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`251–260`)                            |
-| Global Practices & Anti-Slop Series (Days 261–270)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 6 Generated (`261–266`), 4 Script Ready (`267–270`) |
+| Global Practices & Anti-Slop Series (Days 261–270)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 9 Generated (`261–269`), 1 Script Ready (`270`)      |
+| Global Practices & Anti-Slop Series (Days 271–280)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Script Ready (`271–280`)                          |
 | Bonus Production Reels (Viral 9:16 Packages)           | 2         | `part3.py`                        | Yes                      | Not Started                                         |
 
 ---
@@ -65,6 +66,13 @@ Update this file at the end of every work session so no context or progress is l
 ---
 
 ## 4. Session Log
+
+### 2026-12-22 (Session 41) — Drafted Days 271–280 & Generated/Synced Days 267–269
+- **Summary:** Drafted **Days 271–280** via `scripts/rag_content_planner.py draft-brief` + `check-unique` + `lint-batch` (`10/10` passed), generated and verified **Days 267–269** (`--from-latest-download`, `Create video` -> `Portrait 9:16`), deleted the temporary Gemini chat, synced `day_267.mp4`–`day_269.mp4` to `staged-reels`, and armed a one-shot timer for **8:16 PM IST** today (quota resets **Dec 22 at 8:15 PM IST**).
+- **Files Produced / Updated:**
+  - `result_videos/day_267.mp4`..`day_269.mp4` & `outputs/ready_to_post/day_267`..`day_269` (with `preview.jpg`) — Verified `720x1280` H.264/AAC final reels (`motion_mad`: `23.75`, `42.11`, `Day 269` verified; `0` duplicates).
+  - `Save_Soil_Reel_Content_Plan.csv`, `result_videos/video_fingerprints.json`, `PROGRESS.md` — Synced `277` entries (`59` `Video Generated` `Days 211–269`, `11` `Script Ready` `Days 270–280`).
+- **Next Steps:** Resume with **Days 270–272** at **8:16 PM IST** today.
 
 ### 2026-12-22 (Session 40) — Generated & Synced Days 264–266
 - **Summary:** Generated and verified **Days 264–266** (`--from-latest-download`, `Create video` -> `Portrait 9:16`), deleted the temporary Gemini chat, and uploaded `day_264.mp4`–`day_266.mp4` to `staged-reels`.
