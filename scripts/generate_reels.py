@@ -240,7 +240,7 @@ def generate_veo_video(prompt_for_veo: str, raw_path: str, settings: dict) -> No
         from google import genai
         from google.genai import types
 
-        client = genai.Client(enterprise=True, project=project, location=location)
+        client = genai.Client(vertexai=True, project=project, location=location)
         config = types.GenerateVideosConfig(
             aspect_ratio=settings["aspect_ratio"],
             resolution=settings["resolution"],
