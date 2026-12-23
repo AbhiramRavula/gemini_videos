@@ -463,6 +463,11 @@ def check_video_quality(video_path: str) -> dict:
 
     if duration < 2.5:
         raise ValueError(f"Video duration too short ({duration:.2f}s < 2.5s): {video_path}")
+    if duration > 12.5:
+        raise ValueError(
+            f"Video duration too long ({duration:.2f}s > 12.5s): {video_path} — "
+            "likely extended/concatenated in a reused Gemini chat. Use a fresh New chat per video or trim the last 10s."
+        )
     if width < 480 or height < 480:
         raise ValueError(f"Video resolution too low ({width}x{height}): {video_path}")
 

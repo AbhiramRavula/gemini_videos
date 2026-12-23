@@ -884,16 +884,16 @@
     "file": "day_268.mp4"
   },
   "269": {
-    "sha256": "2959e919d461335d5987eeeec1f11e0f139559a038357a94b6ce455fc8c1d448",
+    "sha256": "5d60bc178dee1b95c707325a00a5a77837085e10a72444a670158ee3aabcf45b",
     "dhashes": [
-      "9694bebe9c9918e8",
-      "a0c84d5a6c40080a",
-      "8886ce4ee5646479",
-      "caca4eca60ccf9f9"
+      "a226656466293061",
+      "8b209989ad99d961",
+      "b4949c94cdd6d9f1",
+      "e8e8aeb0307e7df9"
     ],
-    "duration": 20.0,
+    "duration": 10.0,
     "resolution": "720x1280",
-    "motion_mad": 62.47,
+    "motion_mad": 28.06,
     "file": "day_269.mp4"
   },
   "270": {
@@ -910,29 +910,29 @@
     "file": "day_270.mp4"
   },
   "271": {
-    "sha256": "8cd01c35dfad250b4967f3135389f7ec29b66bd994eb0159b229152ecd9f9f23",
+    "sha256": "9cecfe9b0a73c68632cbbeac5769cb33aead0351971874d5790b8d7f834a884e",
     "dhashes": [
-      "70c20ece4b498dc8",
-      "26868e0e4d8c4c06",
-      "84037357b3ab3c34",
-      "be4dcd4c8ccb78f6"
+      "1f4ee2d2d6327266",
+      "8383195bdf4e3899",
+      "dc390f3b38a4237b",
+      "b713cb0cccc9f8e6"
     ],
-    "duration": 20.0,
+    "duration": 10.0,
     "resolution": "720x1280",
-    "motion_mad": 47.14,
+    "motion_mad": 25.11,
     "file": "day_271.mp4"
   },
   "272": {
-    "sha256": "7130a928596f02c26f02f599290bbdbc98e82ec3a1789522489f63f29462d59d",
+    "sha256": "e45929f025fc46b9c0dc36945a70aaa118b1c1e36ef4eac7399b7c25a1db1a54",
     "dhashes": [
-      "f39609070787c7c6",
-      "8f2be3eb7a1d7a6a",
-      "bf9bc206c6c9f8e6",
-      "e08c0f0f29496d03"
+      "b0c46d92f0d0dc5b",
+      "e0cd0f2f2949c117",
+      "e8cec635d62d4c2d",
+      "c29266b66c494d1d"
     ],
-    "duration": 30.0,
+    "duration": 10.0,
     "resolution": "720x1280",
-    "motion_mad": 48.81,
+    "motion_mad": 77.26,
     "file": "day_272.mp4"
   }
 }
