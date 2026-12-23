@@ -19,6 +19,7 @@
 | **P2**   | #5 GitHub Actions `cron` drifts 15–60+ min late                         | Posts land ~7:00–8:00 AM IST               | 10 min      | `[x]` Switched to `cron-job.org` -> `workflow_dispatch` (7:15 AM IST) |
 | **P2**   | #10 Keyword-only RAG + `\ufffd` encoding artifacts + shallow lint       | Near-duplicate ideas / noisy excerpts       | 30 min      | `[~]` `\ufffd` + NFKC cleaned & indexed; semantic embeddings optional |
 | **P2**   | #11 Unused YT/X captions & legacy `part1.py`–`part4.py`                 | Confusion / stale-data risk                 | 10 min      | `[x]` Archived to `archive/`; `--all-platforms` opt-in |
+| **P1**   | #12 Reused Gemini chat extending videos (`20s`/`30s` amalgamations)     | Multiple days merged into one reel          | 10 min      | `[x]` `> 12.5s` QA guard + 1-video-per-chat rule in `AGENT.md` |
 
 ---
 
@@ -134,3 +135,4 @@
 - [x] **Flaw 9:** Added `volumedetect` audio check and 3-frame `preview.jpg` contact sheet generation in `scripts/generate_reels.py`.
 - [x] **Flaw 10 (Encoding & Index):** Sanitized `\ufffd` / NFKC encoding artifacts in `scripts/rag_content_planner.py`, added `\ufffd` lint check, and rebuilt `rag_index.json` (`3,590` chunks). *(Semantic embeddings remain optional.)*
 - [x] **Flaw 11:** Archived `part1.py`–`part4.py` and `Save Soil Reel Content Plan - Copy.md` into `archive/`, and gated `caption_youtube_shorts.txt` / `caption_x.txt` behind `--all-platforms`.
+- [x] **Flaw 12:** Added `duration > 12.5s` rejection guard in `scripts/generate_reels.py`, mandated 1 fresh `New chat` per video in `AGENT.md` Rule 4, and documented `ffmpeg` tail-trim recovery in `README.md`.

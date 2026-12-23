@@ -67,8 +67,8 @@ Update this file at the end of every work session so no context or progress is l
 
 ## 4. Session Log
 
-### 2026-12-23 (Session 42) — Day 211 Auto-Posted (7:15 AM IST) & Generated/Synced Days 270–272
-- **Summary:** Pulled **Day 211**'s `7:15 AM IST` `cron-job.org` Instagram publish (`ef6d4c3`), generated and verified **Days 270–272** (`--from-latest-download`, `Create video` -> `Portrait 9:16`), deleted the temporary Gemini chat, and uploaded `day_270.mp4`–`day_272.mp4` to `staged-reels`.
+### 2026-12-23 (Session 42) — Day 211 Auto-Posted (7:15 AM IST), Generated Days 270–272 & Fixed Chat-Extension Guard
+- **Summary:** Pulled **Day 211**'s `7:15 AM IST` `cron-job.org` Instagram publish (`ef6d4c3`), generated **Days 270–272**, caught and trimmed chat-extended clips (**Days 269, 271, 272** trimmed to final `10.0s` and replaced on `staged-reels` via `--clobber`), added a `duration > 12.5s` rejection guard in `scripts/generate_reels.py`, and updated `AGENT.md` / `README.md` / `FLAWS_AND_SOLUTIONS.md` to require 1 fresh `New chat` per video.
 - **Files Produced / Updated:**
   - `result_videos/day_270.mp4`..`day_272.mp4` & `outputs/ready_to_post/day_270`..`day_272` (with `preview.jpg`) — Verified `720x1280` H.264/AAC final reels (`0` duplicates).
   - `Save_Soil_Reel_Content_Plan.csv`, `result_videos/video_fingerprints.json`, `PROGRESS.md` — Synced `277` entries (`61` `Video Generated` `Days 212–272`, `8` `Script Ready` `Days 273–280`).

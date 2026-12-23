@@ -78,8 +78,8 @@ All scripts read and update [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_C
 - **Anti-Slop & Uniqueness Gate (`lint-batch`, `check-unique`):** Rejects AI-slop clichés, repeated cartoon tropes, missing 3-beat arcs (`[0-2s]`, `[2-6s]`, `[6-8s]`, `SFX:`, `Text overlay:`), ungrounded stats, `\ufffd` artifacts, and token Jaccard overlap `>= 0.38`.
 
 ### Stage 3: Video Generation, QA Gate & Release Sync
-- **One-at-a-Time Matching (`--from-latest-download`):** Processes a single downloaded Gemini MP4 immediately after render (`len(target_days) == 1` enforced) to eliminate chronological filename mismatches.
-- **Quality & Audio Gate:** Checks resolution, duration, brightness (`luma`), pixel motion (`motion_mad`), audio stream presence + `volumedetect` (`mean_volume > -65 dB`), and SHA-256 + 4-frame dHash uniqueness against `result_videos/video_fingerprints.json`.
+- **One-at-a-Time & Fresh Chat Per Video (`--from-latest-download`):** Always start a **brand-new `New chat`** for every single video (reusing a Gemini chat causes `Create video` to extend/concatenate previous clips into `20s`/`30s`), and process that 1 download immediately (`len(target_days) == 1` enforced).
+- **Quality & Audio Gate:** Checks resolution, duration (`2.5s <= duration <= 12.5s`—rejects extended `20s`/`30s` clips), brightness (`luma`), pixel motion (`motion_mad`), audio stream presence + `volumedetect` (`mean_volume > -65 dB`), and SHA-256 + 4-frame dHash uniqueness against `result_videos/video_fingerprints.json`.
 - **Visual Skim Strip:** Generates a 3-frame contact sheet (`outputs/ready_to_post/day_<N>/preview.jpg`) alongside `final_reel.mp4` (`1080x1920` H.264/AAC `+faststart`) and `caption_instagram.txt` (`--all-platforms` adds YouTube Shorts / X captions).
 - **Cloud Staging (`scripts/sync_staged_release.py`):** Uploads new `Video Generated` MP4s to the `staged-reels` GitHub Release and prunes already-`Posted*` assets to stay well below GitHub's 1,000-asset release cap.
 
@@ -144,4 +144,9 @@ python scripts/sync_staged_release.py
 # 4. Validate and publish today's reel to Instagram
 python scripts/publish_instagram.py --next --tag consciousplanet --dry-run
 python scripts/publish_instagram.py --next --tag consciousplanet
+
+# 5. Recovery if a video was accidentally extended (> 12.5s) in a reused chat
+ffmpeg -y -ss 10 -i outputs/raw/day_N.mp4 -t 10 -c copy outputs/raw/day_N_trim.mp4
+python scripts/generate_reels.py --days N --from-raw outputs/raw/day_N_trim.mp4
+gh release upload staged-reels result_videos/day_N.mp4 --clobber
 ```
