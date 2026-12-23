@@ -12,45 +12,45 @@ Update this file at the end of every work session so no context or progress is l
   - [`part1.py`](archive/part1.py): `60` entries (Days `1–60` — `Posted`)
   - [`part2.py`](archive/part2.py): `65` entries (Days `61–125` — `Posted`)
   - [`part3.py`](archive/part3.py): `72` entries (Days `126–155`, Days `161–200` — `Posted`; `Bonus 1`, `Bonus 2` — `Not Started`)
-  - CSV Days `201–280`: `80` entries (Days `201–211` — `Posted (IG)`; Days `212–273` — `Video Generated`; Days `274–280` — `Script Ready` 9:16 animated editorial cartoons from `Source_documents/`)
+  - CSV Days `201–280`: `80` entries (Days `201–211` — `Posted (IG)`; Days `212–276` — `Video Generated`; Days `277–280` — `Script Ready` 9:16 animated editorial cartoons from `Source_documents/`)
 - **Compiled Outputs (Local via `build_excel.py`, `.gitignore`d):**
   - `Save_Soil_Reel_Content_Plan.xlsx` (`145,832` bytes, 3 sheets)
-  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`359,776` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
-  - `Save_Soil_Reel_Content_Plan.md` (`802,169` bytes, Markdown mirror)
-- **Production Status (Reels Filmed/Generated/Posted):** `206 / 277` marked `Posted` / `Posted (IG)` (`Days 1–155`, `161–211`), `62 / 277` `Video Generated` (`Days 212–273` in `result_videos/`), `7 / 277` `Script Ready` (`Days 274–280`), `2 / 277` `Not Started` (`Bonus 1–2`).
+  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`359,782` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
+  - `Save_Soil_Reel_Content_Plan.md` (`802,181` bytes, Markdown mirror)
+- **Production Status (Reels Filmed/Generated/Posted):** `206 / 277` marked `Posted` / `Posted (IG)` (`Days 1–155`, `161–211`), `65 / 277` `Video Generated` (`Days 212–276` in `result_videos/`), `4 / 277` `Script Ready` (`Days 277–280`), `2 / 277` `Not Started` (`Bonus 1–2`).
 
 ---
 
 ## 2. Phase / Batch Inventory Status
 
-| Phase / Batch                                          | Entries   | Data Source                       | Workbook Exported        | Reel Production                                 |
-| ------------------------------------------------------ | --------- | --------------------------------- | ------------------------ | ----------------------------------------------- |
-| Core Foundation (Days 1–10)                            | 10        | `part1.py`                        | Yes                      | Posted                                          |
-| Data & Policy Deep-Dive (Days 11–15)                   | 5         | `part1.py`                        | Yes                      | Posted                                          |
-| Viral Relatable Hooks (Days 16–20)                     | 5         | `part1.py`                        | Yes                      | Posted                                          |
-| 2026 Milestones & Urgency (Days 21–25)                 | 5         | `part1.py`                        | Yes                      | Posted                                          |
-| Real-World Solutions & Trends (Days 26–30)             | 5         | `part1.py`                        | Yes                      | Posted                                          |
-| Non-AI Human POV & Experiments (Days 31–50)            | 20        | `part1.py`                        | Yes                      | Posted                                          |
-| Satirical Newspaper Comic (Days 51–75)                 | 25        | `part1.py` / `part2.py`           | Yes                      | Posted                                          |
-| Positive & Uplifting Comic (Days 76–95)                | 20        | `part2.py`                        | Yes                      | Posted                                          |
-| Global Traditional & Policy Solutions (Days 96–110)    | 15        | `part2.py`                        | Yes                      | Posted                                          |
-| River Revitalization & Water Sponge (Days 111–115)     | 5         | `part2.py`                        | Yes                      | Posted                                          |
-| India-Specific Agriculture & Policy (Days 116–125)     | 10        | `part2.py`                        | Yes                      | Posted                                          |
-| Funny & Informative Science Satire (Days 126–140)      | 15        | `part3.py`                        | Yes                      | Posted                                          |
-| Policy-Backed Data & Economics (Days 141–150)          | 10        | `part3.py`                        | Yes                      | Posted                                          |
-| Waste-to-Soil & Urban Loops (Days 151–155)             | 5         | `part3.py`                        | Yes                      | Posted                                          |
-| _Days 156–160_                                         | _0 (Gap)_ | _Missing in source_               | _Documented in Overview_ | —                                               |
-| Global Policy, Carbon & Micro-Heroes (Days 161–180)    | 20        | `part3.py`                        | Yes                      | Posted                                          |
-| Untapped Science & Policy Narratives (Days 181–190)    | 10        | `part3.py`                        | Yes                      | Posted                                          |
-| Untapped Soil, Food & Policy Angles (Days 191–200)     | 10        | `part3.py`                        | Yes                      | Posted                                          |
-| Global & Asia Policy Cartoon Reels (Days 201–220)      | 20        | `part4.py`                        | Yes                      | 11 Posted (`201–211`), 9 Generated (`212–220`)  |
-| Global Policy & Regional Soil Insights (Days 221–230)  | 10        | `part4.py`                        | Yes                      | 10 Generated (`221–230`)                        |
-| Farmer Practices & Regional Policy Wins (Days 231–240) | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`231–240`)                        |
-| Creative Formats & Farmer Case Studies (Days 241–250)  | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`241–250`)                        |
-| Global Practices & Anti-Slop Series (Days 251–260)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`251–260`)                        |
-| Global Practices & Anti-Slop Series (Days 261–270)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`261–270`)                       |
-| Global Practices & Anti-Slop Series (Days 271–280)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 3 Generated (`271–273`), 7 Script Ready (`274–280`) |
-| Bonus Production Reels (Viral 9:16 Packages)           | 2         | `part3.py`                        | Yes                      | Not Started                                     |
+| Phase / Batch                                          | Entries   | Data Source                       | Workbook Exported        | Reel Production                                     |
+| ------------------------------------------------------ | --------- | --------------------------------- | ------------------------ | --------------------------------------------------- |
+| Core Foundation (Days 1–10)                            | 10        | `part1.py`                        | Yes                      | Posted                                              |
+| Data & Policy Deep-Dive (Days 11–15)                   | 5         | `part1.py`                        | Yes                      | Posted                                              |
+| Viral Relatable Hooks (Days 16–20)                     | 5         | `part1.py`                        | Yes                      | Posted                                              |
+| 2026 Milestones & Urgency (Days 21–25)                 | 5         | `part1.py`                        | Yes                      | Posted                                              |
+| Real-World Solutions & Trends (Days 26–30)             | 5         | `part1.py`                        | Yes                      | Posted                                              |
+| Non-AI Human POV & Experiments (Days 31–50)            | 20        | `part1.py`                        | Yes                      | Posted                                              |
+| Satirical Newspaper Comic (Days 51–75)                 | 25        | `part1.py` / `part2.py`           | Yes                      | Posted                                              |
+| Positive & Uplifting Comic (Days 76–95)                | 20        | `part2.py`                        | Yes                      | Posted                                              |
+| Global Traditional & Policy Solutions (Days 96–110)    | 15        | `part2.py`                        | Yes                      | Posted                                              |
+| River Revitalization & Water Sponge (Days 111–115)     | 5         | `part2.py`                        | Yes                      | Posted                                              |
+| India-Specific Agriculture & Policy (Days 116–125)     | 10        | `part2.py`                        | Yes                      | Posted                                              |
+| Funny & Informative Science Satire (Days 126–140)      | 15        | `part3.py`                        | Yes                      | Posted                                              |
+| Policy-Backed Data & Economics (Days 141–150)          | 10        | `part3.py`                        | Yes                      | Posted                                              |
+| Waste-to-Soil & Urban Loops (Days 151–155)             | 5         | `part3.py`                        | Yes                      | Posted                                              |
+| _Days 156–160_                                         | _0 (Gap)_ | _Missing in source_               | _Documented in Overview_ | —                                                   |
+| Global Policy, Carbon & Micro-Heroes (Days 161–180)    | 20        | `part3.py`                        | Yes                      | Posted                                              |
+| Untapped Science & Policy Narratives (Days 181–190)    | 10        | `part3.py`                        | Yes                      | Posted                                              |
+| Untapped Soil, Food & Policy Angles (Days 191–200)     | 10        | `part3.py`                        | Yes                      | Posted                                              |
+| Global & Asia Policy Cartoon Reels (Days 201–220)      | 20        | `part4.py`                        | Yes                      | 11 Posted (`201–211`), 9 Generated (`212–220`)      |
+| Global Policy & Regional Soil Insights (Days 221–230)  | 10        | `part4.py`                        | Yes                      | 10 Generated (`221–230`)                            |
+| Farmer Practices & Regional Policy Wins (Days 231–240) | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`231–240`)                            |
+| Creative Formats & Farmer Case Studies (Days 241–250)  | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`241–250`)                            |
+| Global Practices & Anti-Slop Series (Days 251–260)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`251–260`)                            |
+| Global Practices & Anti-Slop Series (Days 261–270)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`261–270`)                            |
+| Global Practices & Anti-Slop Series (Days 271–280)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 6 Generated (`271–276`), 4 Script Ready (`277–280`) |
+| Bonus Production Reels (Viral 9:16 Packages)           | 2         | `part3.py`                        | Yes                      | Not Started                                         |
 
 ---
 
@@ -67,7 +67,15 @@ Update this file at the end of every work session so no context or progress is l
 
 ## 4. Session Log
 
+### 2026-12-23 (Session 44) — Generated & Synced Days 274–276
+- **Summary:** Recovered **Day 274** and generated **Days 275–276** in separate fresh `New chat` sessions (`10.0s` each, `Create video` -> `Portrait 9:16`), deleted each temporary chat immediately, and uploaded `day_274.mp4`–`day_276.mp4` to `staged-reels`.
+- **Files Produced / Updated:**
+  - `result_videos/day_274.mp4`..`day_276.mp4` & `outputs/ready_to_post/day_274`..`day_276` (with `preview.jpg`) — Verified `720x1280` H.264/AAC final reels (`10.0s` each, `0` duplicates).
+  - `Save_Soil_Reel_Content_Plan.csv`, `result_videos/video_fingerprints.json`, `PROGRESS.md` — Synced `277` entries (`65` `Video Generated` `Days 212–276`, `4` `Script Ready` `Days 277–280`).
+- **Next Steps:** Draft **Days 281–290** via `rag_content_planner.py` (`< 6` `Script Ready` remain) and generate **Days 277–279** at the next quota reset.
+
 ### 2026-12-23 (Session 43) — Generated & Synced Day 273
+
 - **Summary:** Generated and verified **Day 273** (`10.0s`, `motion_mad=42.12`, `audio=-24.8dB`) in a fresh `New chat` and uploaded `day_273.mp4` to `staged-reels`. **Day 274** (`https://gemini.google.com/app/f23b2bfef6a94427`) was interrupted when Chrome disconnected.
 - **Files Produced / Updated:**
   - `result_videos/day_273.mp4` & `outputs/ready_to_post/day_273` (with `preview.jpg`) — Verified `720x1280` H.264/AAC final reel (`0` duplicates).
@@ -75,6 +83,7 @@ Update this file at the end of every work session so no context or progress is l
 - **Next Steps:** Reconnect Chrome, check `https://gemini.google.com/app/f23b2bfef6a94427` for **Day 274**, and continue with **Day 275**.
 
 ### 2026-12-23 (Session 42) — Day 211 Auto-Posted (7:15 AM IST), Generated Days 270–272 & Fixed Chat-Extension Guard
+
 - **Summary:** Pulled **Day 211**'s `7:15 AM IST` `cron-job.org` Instagram publish (`ef6d4c3`), generated **Days 270–272**, caught and trimmed chat-extended clips (**Days 269, 271, 272** trimmed to final `10.0s` and replaced on `staged-reels` via `--clobber`), added a `duration > 12.5s` rejection guard in `scripts/generate_reels.py`, and updated `AGENT.md` / `README.md` / `FLAWS_AND_SOLUTIONS.md` to require 1 fresh `New chat` per video.
 - **Files Produced / Updated:**
   - `result_videos/day_270.mp4`..`day_272.mp4` & `outputs/ready_to_post/day_270`..`day_272` (with `preview.jpg`) — Verified `720x1280` H.264/AAC final reels (`0` duplicates).
