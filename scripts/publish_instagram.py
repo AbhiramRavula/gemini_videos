@@ -165,7 +165,7 @@ def publish_to_instagram_graph(
         upload_path = video_path
         tmp_reencoded: str | None = None
         try:
-            for attempt in range(1, 3):
+            for attempt in range(1, 4):
                 resp = requests.post(create_url, data=payload, timeout=30)
                 if not resp.ok:
                     raise RuntimeError(f"Instagram resumable container init failed ({resp.status_code}): {resp.text}")
@@ -189,14 +189,16 @@ def publish_to_instagram_graph(
                     last_err = None
                     break
                 last_err = RuntimeError(f"Instagram resumable upload failed ({up_resp.status_code}): {up_resp.text}")
-                if attempt < 2:
+                if attempt < 3:
                     if up_resp.status_code == 400 and shutil.which("ffmpeg") and tmp_reencoded is None:
                         print("  [Retry] Attempt 1 rejected (400); re-encoding Meta-safe H.264/AAC MP4 with ffmpeg...")
                         tmp_reencoded = _reencode_meta_safe(video_path)
                         upload_path = tmp_reencoded
+                        time.sleep(10)
                     else:
-                        print(f"  [Retry] Attempt {attempt} failed ({up_resp.status_code}); retrying in 5s...")
-                        time.sleep(5)
+                        wait_s = 10 * attempt
+                        print(f"  [Retry] Attempt {attempt} failed ({up_resp.status_code}); retrying in {wait_s}s...")
+                        time.sleep(wait_s)
         finally:
             if tmp_reencoded and os.path.exists(tmp_reencoded):
                 os.remove(tmp_reencoded)
@@ -231,7 +233,19 @@ def publish_to_instagram_graph(
     )
     if not pub_resp.ok:
         raise RuntimeError(f"Instagram media_publish failed ({pub_resp.status_code}): {pub_resp.text}")
-    return {"creation_id": creation_id, "media_id": pub_resp.json()["id"], "video_url": video_url}
+    media_id = pub_resp.json()["id"]
+    permalink = None
+    try:
+        m_resp = requests.get(
+            f"https://graph.facebook.com/{api_ver}/{media_id}",
+            params={"fields": "permalink,timestamp", "access_token": token},
+            timeout=15,
+        )
+        if m_resp.ok:
+            permalink = m_resp.json().get("permalink")
+    except Exception:
+        pass
+    return {"creation_id": creation_id, "media_id": media_id, "permalink": permalink, "video_url": video_url}
 
 
 def resolve_next_day(pub_log: dict) -> int:
