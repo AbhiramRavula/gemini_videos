@@ -31,13 +31,13 @@ The project centers on a **single source of truth** ([`Save_Soil_Reel_Content_Pl
                                         v
 +-----------------------------------------------------------------------------+
 | 3. 9:16 VIDEO GENERATION, QA GATE & GITHUB RELEASE STAGING                  |
-|    Gemini Chat (Portrait 9:16) or Veo API                                   |
+|    assets/raju_kaka_character_sheet.jpg + Gemini Chat (Portrait 9:16)         |
 |         |                                                                   |
 |         v  Download 1 MP4 at a time                                         |
 |    scripts/generate_reels.py --days N --from-latest-download                |
-|         |---> check_video_quality() (luma, motion_mad, ffmpeg volumedetect) |
+|         |---> check_video_quality() (2.5-12.5s, luma, motion_mad, volumedetect) |
 |         |---> Duplicate check (SHA-256 + 4-frame dHash)                     |
-|         |---> ffmpeg 1080x1920 H.264/AAC +faststart + 3-frame preview.jpg   |
+|         |---> ffmpeg 1080x1920 H.264/AAC + top-hook overlay + preview.jpg   |
 |         |---> Update CSV status -> "Video Generated"                        |
 |         v                                                                   |
 |    scripts/sync_staged_release.py                                           |
@@ -74,7 +74,8 @@ All scripts read and update [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_C
 
 ### Stage 2: Anti-Slop Local RAG Content Planner (`scripts/rag_content_planner.py`)
 - **Indexing (`index`):** Cleans NFKC / `\ufffd` encoding artifacts and chunks **8 Save Soil policy PDFs** + **1,196 farmer case studies** from [`Source_documents/for farmers Save-Soil/Practices.csv`](Source_documents/for%20farmers%20Save-Soil/Practices.csv) into `scripts/rag_index.json` (**3,590** BM25 chunks).
-- **Creative Drafting (`draft-brief`):** Pairs untapped RAG passages with a non-repeating storytelling format (e.g., *Side-by-Side Split-Screen Trial*, *Receipt / Cost-Benefit Breakdown*, *Myth-vs-Data Duel*, *Courtroom Cross-Examination*) while avoiding tropes from the last 10 days.
+- **Serialized Protagonist & Reference Anchoring:** Future batches (`Days 285+`) follow **Raju Kaka**, a recurring Indian smallholder farmer protagonist, anchored via [`assets/raju_kaka_character_sheet.jpg`](assets/raju_kaka_character_sheet.jpg) + a frozen descriptor block in every `New chat` and structured into 5-episode mini-seasons with spoken `Dialogue:` and share-worthy CTAs.
+- **Top-Hook Overlay Default:** `ffmpeg` burns the concise `On-Screen Text Overlay` (<= 9 words) into the top IG safe zone by default (`--no-overlay` to opt out) so muted scrollers get the hook in 0–2s.
 - **Anti-Slop & Uniqueness Gate (`lint-batch`, `check-unique`):** Rejects AI-slop clichés, repeated cartoon tropes, missing 3-beat arcs (`[0-2s]`, `[2-6s]`, `[6-8s]`, `SFX:`, `Text overlay:`), ungrounded stats, `\ufffd` artifacts, and token Jaccard overlap `>= 0.38`.
 
 ### Stage 3: Video Generation, QA Gate & Release Sync

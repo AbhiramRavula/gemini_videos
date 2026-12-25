@@ -277,6 +277,21 @@ def cmd_query(query: str, top_k: int, region: str | None = None, source_type: st
             print(f"  - Day {item['day']}: {item['theme']} ({item['region']})")
 
 
+PROTAGONIST_NAME = "Raju Kaka"
+PROTAGONIST_DESCRIPTOR = (
+    "Raju Kaka, a warm 50-year-old Indian smallholder farmer with sun-weathered skin, "
+    "thick salt-and-pepper handlebar mustache, bright marigold-yellow turban, "
+    "rolled-up indigo cotton kurta, mud-speckled off-white dhoti, and brass soil trowel"
+)
+
+EPISODE_ARCS = [
+    ("Ep 1: The Farm Crisis / Hook", "Open with Raju Kaka facing a relatable Indian farm problem that hooks viewers in 0-2s."),
+    ("Ep 2: Testing the Myth", "Raju Kaka tests a common farming myth on his 1-acre plot and gets surprised by the data."),
+    ("Ep 3: Global-to-Local Proof", "Raju Kaka discovers how farmers abroad solved his exact problem and tries it at home."),
+    ("Ep 4: Underground Discovery", "Raju Kaka looks below his boots to see how microbes, roots, or worms react."),
+    ("Ep 5: Harvest Payoff & Cliffhanger", "Raju Kaka sees the measurable payoff and teases the next season's soil challenge."),
+]
+
 STORY_FORMATS = [
     ("Side-by-Side Split-Screen Trial", "Compare Practice A vs. Practice B with a clear measurable outcome."),
     ("Receipt / Cost-Benefit Breakdown", "Show an itemized farm bill or yield receipt before vs. after 3–6% SOM."),
@@ -375,11 +390,14 @@ def cmd_draft_brief(count: int, region: str | None = None, source_type: str = "a
         key=lambda f: 1 if f[0].split()[0].lower() in recent_text else 0,
     )
 
-    print(f"Creative Draft Briefs ({len(selected)} slots | avoiding tropes from last 10 of {total_entries} days):\n")
+    print(f"Serialized Draft Briefs ({len(selected)} slots | Protagonist: {PROTAGONIST_NAME} | Reference: assets/raju_kaka_character_sheet.jpg):\n")
+    print(f"Frozen Descriptor: {PROTAGONIST_DESCRIPTOR}\n")
     for idx, (_, max_sim, new_nums, chunk) in enumerate(selected):
         fmt_name, fmt_guide = ranked_formats[idx % len(ranked_formats)]
+        ep_name, ep_goal = EPISODE_ARCS[idx % len(EPISODE_ARCS)]
         loc_label = "Row" if chunk.get("source_type") == "practice" else "Page"
-        print(f"--- Slot {idx + 1}: {fmt_name} ---")
+        print(f"--- Slot {idx + 1} [{ep_name}]: {fmt_name} ---")
+        print(f"  Arc Goal    : {ep_goal}")
         print(f"  Format Goal : {fmt_guide}")
         print(f"  Source      : [{chunk.get('region', 'Global')}] {chunk['source']} ({loc_label} {chunk['page']}, overlap={max_sim:.2f})")
         print(f"  New % Stats : {', '.join(new_nums[:5]) if new_nums else 'use concrete number/law from excerpt'}")
@@ -420,8 +438,17 @@ def lint_entries(candidates: list[dict], existing: list[dict]) -> list[str]:
         m_ov = re.search(r'Text overlay\s*:\s*"([^"]+)"', prompt, re.IGNORECASE)
         if m_ov:
             ov_words = len(m_ov.group(1).split())
-            if ov_words > 15:
-                warnings.append(f"[OVERLAY] Day {day}: Text overlay too long ({ov_words} words > 15)")
+            if ov_words > 9:
+                warnings.append(f"[OVERLAY] Day {day}: Text overlay too long for 2s hook ({ov_words} words > 9)")
+
+        if "raju kaka" not in prompt.lower() and "kaka" not in prompt.lower():
+            warnings.append(f"[PROTAGONIST] Day {day}: prompt missing recurring protagonist 'Raju Kaka'")
+
+        if "dialogue:" not in prompt.lower() and not re.search(r'(says|asks|exclaims|whispers)\s*[,:]?\s*"', prompt, re.IGNORECASE):
+            warnings.append(f"[VOICE] Day {day}: prompt lacks spoken Dialogue line for native Veo speech")
+
+        if "?" not in caption and not re.search(r"\b(share|send|comment|tag|save|part|episode|follow)\b", caption, re.IGNORECASE):
+            warnings.append(f"[CTA] Day {day}: caption lacks a question (?) or share/episode CTA")
 
         if not stat or stat == "—" or not re.search(r"\d|law|act|unccd|fao|cap|policy", stat, re.IGNORECASE):
             warnings.append(f"[UNGROUNDED] Day {day}: 'stat' lacks concrete number, law, or case reference")

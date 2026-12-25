@@ -50,7 +50,7 @@ Update this file at the end of every work session so no context or progress is l
 | Global Practices & Anti-Slop Series (Days 251–260)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`251–260`)                            |
 | Global Practices & Anti-Slop Series (Days 261–270)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`261–270`)                            |
 | Global Practices & Anti-Slop Series (Days 271–280)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`271–280`)                           |
-| Global Practices & Anti-Slop Series (Days 281–290)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 4 Generated (`281–284`), 6 Script Ready (`285–290`) |
+| Global Practices & Anti-Slop Series (Days 281–290)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 4 Generated (`281–284`), 6 Raju Kaka Ready (`285–290`) |
 | Bonus Production Reels (Viral 9:16 Packages)           | 2         | `part3.py`                        | Yes                      | Not Started                                         |
 
 ---
@@ -67,6 +67,11 @@ Update this file at the end of every work session so no context or progress is l
 ---
 
 ## 4. Session Log
+
+### 2026-12-25 (Session 48) — Serialized "Raju Kaka" Protagonist & Algorithm Upgrades (`Days 285–290`)
+- **Summary:** Audited `Days 201–290` + Instagram Reels algorithm + Veo 3 character-consistency workflow, cancelled `task-1673`, generated **Raju Kaka**'s Master Character Sheet (`assets/raju_kaka_character_sheet.jpg`), upgraded `scripts/rag_content_planner.py` for 5-episode serialized arcs (`PROTAGONIST_DESCRIPTOR`, `EPISODE_ARCS`, `Dialogue:`, `<=9`-word hook overlay, CTA lint), enabled `ffmpeg` top-hook overlay by default in `scripts/generate_reels.py`, and rewrote **Days 285–290** into **Season 1 ("Raju Kaka's 1-Acre Soil Revival", Parts 1–5)** + **Season 2 Part 1**.
+- **Verification:** `python scripts/rag_content_planner.py lint-batch` (`6/6` passed) and `python scripts/generate_reels.py --days 285 --dry-run` (`1080x1920`, top-hook overlay burned cleanly).
+- **Next Steps:** Generate **Days 285–287** (attaching `assets/raju_kaka_character_sheet.jpg` in each fresh `New chat`) whenever ready.
 
 ### 2026-12-25 (Session 47) — Day 213 Auto-Posted & Generated/Synced Days 282–284
 - **Summary:** Pulled **Day 213**'s Instagram publish (`2e63a4b`), generated and verified **Days 282–284** (`10.0s` each in separate fresh `New chat` sessions, `Create video` -> `Portrait 9:16`), deleted each temporary chat immediately, and uploaded `day_282.mp4`–`day_284.mp4` to `staged-reels`.
