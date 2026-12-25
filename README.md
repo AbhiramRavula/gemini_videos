@@ -37,7 +37,7 @@ The project centers on a **single source of truth** ([`Save_Soil_Reel_Content_Pl
 |    scripts/generate_reels.py --days N --from-latest-download                |
 |         |---> check_video_quality() (2.5-12.5s, luma, motion_mad, volumedetect) |
 |         |---> Duplicate check (SHA-256 + 4-frame dHash)                     |
-|         |---> ffmpeg 1080x1920 H.264/AAC + top-hook overlay + preview.jpg   |
+|         |---> ffmpeg 1080x1920 H.264/AAC +faststart + 3-frame preview.jpg   |
 |         |---> Update CSV status -> "Video Generated"                        |
 |         v                                                                   |
 |    scripts/sync_staged_release.py                                           |
@@ -75,7 +75,7 @@ All scripts read and update [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_C
 ### Stage 2: Anti-Slop Local RAG Content Planner (`scripts/rag_content_planner.py`)
 - **Indexing (`index`):** Cleans NFKC / `\ufffd` encoding artifacts and chunks **8 Save Soil policy PDFs**, **1,196 farmer case studies** (`Practices.csv`), and **13 visual infographic/map cards** ([`Source_documents/infographic_facts.json`](Source_documents/infographic_facts.json)) into `scripts/rag_index.json` (**3,603** BM25 chunks; supports `--source-type infographic`).
 - **Serialized Protagonist & Reference Anchoring:** Future batches (`Days 285+`) follow **Raju Kaka**, a recurring Indian smallholder farmer protagonist, anchored via [`assets/raju_kaka_character_sheet.jpg`](assets/raju_kaka_character_sheet.jpg) + a frozen descriptor block in every `New chat` and structured into 5-episode mini-seasons with spoken `Dialogue:` and share-worthy CTAs.
-- **Top-Hook Overlay Default:** `ffmpeg` burns the concise `On-Screen Text Overlay` (<= 9 words) into the top IG safe zone by default (`--no-overlay` to opt out) so muted scrollers get the hook in 0–2s.
+- **Clean Video Default:** `ffmpeg` burned-in text overlays are **OFF by default** (`--with-overlay` to opt in) so native Veo `Dialogue:` carries the hook without a text box covering the character.
 - **Anti-Slop & Uniqueness Gate (`lint-batch`, `check-unique`):** Rejects AI-slop clichés, repeated cartoon tropes, missing 3-beat arcs (`[0-2s]`, `[2-6s]`, `[6-8s]`, `SFX:`, `Text overlay:`), ungrounded stats, `\ufffd` artifacts, and token Jaccard overlap `>= 0.38`.
 
 ### Stage 3: Video Generation, QA Gate & Release Sync
