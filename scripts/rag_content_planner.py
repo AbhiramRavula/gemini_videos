@@ -30,6 +30,7 @@ except ImportError:
 
 SOURCE_DIR = os.path.join(BASE_DIR, "Source_documents")
 PRACTICES_CSV = os.path.join(SOURCE_DIR, "for farmers Save-Soil", "Practices.csv")
+INFOGRAPHIC_JSON = os.path.join(SOURCE_DIR, "infographic_facts.json")
 INDEX_PATH = os.path.join(SCRIPT_DIR, "rag_index.json")
 
 STOPWORDS = {
@@ -109,6 +110,8 @@ def _current_sources_meta() -> dict[str, int]:
     meta = {os.path.basename(p): int(os.path.getmtime(p)) for p in pdf_files}
     if os.path.exists(PRACTICES_CSV):
         meta["Practices.csv"] = int(os.path.getmtime(PRACTICES_CSV))
+    if os.path.exists(INFOGRAPHIC_JSON):
+        meta["infographic_facts.json"] = int(os.path.getmtime(INFOGRAPHIC_JSON))
     return meta
 
 
@@ -186,6 +189,26 @@ def build_index() -> dict:
                     _add_chunk(f"Practices.csv#r{row_idx}c{sub_idx}", "Practices.csv", "practice", country or "Global", row_idx, chunk)
                 practice_count += 1
 
+    infographic_count = 0
+    if os.path.exists(INFOGRAPHIC_JSON):
+        with open(INFOGRAPHIC_JSON, encoding="utf-8") as f:
+            cards = json.load(f)
+        for card in cards:
+            text_body = (
+                f"{card.get('title', '')}. {card.get('text', '')} "
+                f"Visual metaphor: {card.get('visual_metaphor', '')} "
+                f"Key numbers: {', '.join(card.get('key_numbers', []))}"
+            ).strip()
+            _add_chunk(
+                card.get("id", f"infographic_{infographic_count + 1}"),
+                card.get("source", "infographic_facts.json"),
+                "infographic",
+                card.get("region", "Global"),
+                int(card.get("page", 0)),
+                text_body,
+            )
+            infographic_count += 1
+
     avg_len = sum(c["len"] for c in chunks) / max(1, len(chunks))
     index = {
         "total_chunks": len(chunks),
@@ -196,7 +219,7 @@ def build_index() -> dict:
     }
     with open(INDEX_PATH, "w", encoding="utf-8") as f:
         json.dump(index, f, ensure_ascii=False)
-    print(f"Indexed {len(chunks)} chunks ({len(pdf_files)} PDFs + {practice_count} farmer practices) -> {INDEX_PATH}")
+    print(f"Indexed {len(chunks)} chunks ({len(pdf_files)} PDFs + {practice_count} farmer practices + {infographic_count} infographics) -> {INDEX_PATH}")
     return index
 
 
@@ -466,6 +489,7 @@ def cmd_coverage() -> None:
 
     pdf_counts = Counter(c.get("region", "Global") for c in index["chunks"] if c.get("source_type", "pdf") == "pdf")
     practice_total = sum(1 for c in index["chunks"] if c.get("source_type") == "practice")
+    infographic_total = sum(1 for c in index["chunks"] if c.get("source_type") == "infographic")
     entry_counts = Counter()
     for e in entries:
         reg = e.get("region", "").lower()
@@ -486,7 +510,7 @@ def cmd_coverage() -> None:
         else:
             entry_counts["Global"] += 1
 
-    print(f"RAG Coverage Report ({len(index['sources'])} sources, {index['total_chunks']} chunks | {practice_total} farmer practice chunks | {len(entries)} calendar entries):\n")
+    print(f"RAG Coverage Report ({len(index['sources'])} sources, {index['total_chunks']} chunks | {practice_total} farmer practice chunks | {infographic_total} infographic cards | {len(entries)} calendar entries):\n")
     print(f"{'Region':<16} {'PDF Chunks':>12} {'Calendar Reels':>16}")
     print("-" * 46)
     for region in sorted(set(pdf_counts) | set(entry_counts)):
@@ -568,17 +592,17 @@ def main() -> None:
     q_p.add_argument("text", help="Search query")
     q_p.add_argument("--top", type=int, default=6, help="Number of results")
     q_p.add_argument("--region", help="Optional region/country filter")
-    q_p.add_argument("--source-type", choices=["all", "pdf", "practice"], default="all", help="Filter by source type")
+    q_p.add_argument("--source-type", choices=["all", "pdf", "practice", "infographic"], default="all", help="Filter by source type")
 
     s_p = sub.add_parser("suggest-untapped", help="Surface untapped passages for new 10-day batches")
     s_p.add_argument("--count", type=int, default=10, help="Number of passages to suggest")
     s_p.add_argument("--region", help="Optional region/country filter")
-    s_p.add_argument("--source-type", choices=["all", "pdf", "practice"], default="all", help="Filter by source type")
+    s_p.add_argument("--source-type", choices=["all", "pdf", "practice", "infographic"], default="all", help="Filter by source type")
 
     b_p = sub.add_parser("draft-brief", help="Generate creative draft briefs rotating non-repeating storytelling formats")
     b_p.add_argument("--count", type=int, default=10, help="Number of briefs to generate")
     b_p.add_argument("--region", help="Optional region/country filter")
-    b_p.add_argument("--source-type", choices=["all", "pdf", "practice"], default="all", help="Filter by source type")
+    b_p.add_argument("--source-type", choices=["all", "pdf", "practice", "infographic"], default="all", help="Filter by source type")
 
     l_p = sub.add_parser("lint-batch", help="Run anti-slop, trope-repetition, 3-beat logic, and stat checks on candidate JSON")
     l_p.add_argument("json_path", help="Path to candidate JSON list")

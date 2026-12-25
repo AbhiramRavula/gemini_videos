@@ -1,0 +1,145 @@
+[
+  {
+    "id": "info_sdg_wheel",
+    "source": "Soil Revitalization Global Policy Draft.pdf",
+    "page": 17,
+    "region": "Global",
+    "title": "Figure 4: Increasing SOM Addresses 12 UN SDGs (4 Direct, 8 Indirect)",
+    "chart_type": "Infographic Wheel / Icon Grid",
+    "visual_metaphor": "A soil-rooted wheel splitting into 4 direct SDG pillars (Zero Hunger, Clean Water, Climate Action, Life on Land) and 8 indirect SDGs (No Poverty, Good Health, Gender Equality, Decent Work, Industry/Innovation, Reduced Inequalities, Sustainable Cities, Responsible Consumption).",
+    "key_numbers": ["4 direct SDGs", "8 indirect SDGs", "12 total SDGs", "3-6% SOM"],
+    "text": "Visual Infographic (Figure 4, p.17): Increasing Soil Organic Matter (SOM) to 3-6% directly addresses 4 UN Sustainable Development Goals and indirectly supports 8 more SDGs (12 of 17 global goals). Visual metaphor: one living handful of soil branching into food security, clean water, climate cooling, biodiversity, farmer income, and rural health."
+  },
+  {
+    "id": "info_soil_food_web",
+    "source": "Soil Revitalization Global Policy Draft.pdf",
+    "page": 20,
+    "region": "Global",
+    "title": "Figure 1: The Soil Food Web (5 Trophic Levels, USDA NRCS / Elaine Ingham)",
+    "chart_type": "Ecosystem Food-Web Diagram",
+    "visual_metaphor": "Underground cutaway showing sunlight -> plant roots + exudates -> bacteria & fungi (Level 2 decomposers/mutualists) -> protozoa, nematodes & shredder arthropods (Level 3) -> predator arthropods & nematodes (Level 4) -> birds & mammals (Level 5).",
+    "key_numbers": ["5 trophic levels", "100-300 kg protozoa/ha"],
+    "text": "Visual Infographic (Figure 1, p.20): Dr. Elaine Ingham's Soil Food Web diagram shows 5 underground trophic levels working together without synthetic fertilizers: photosynthesizing plants feed bacteria and fungi via root exudates; protozoa (100-300 kg/ha), nematodes, and arthropods graze microbes and cycle plant-available nutrients while fungi bind aggregates with mycelium nets."
+  },
+  {
+    "id": "info_global_soc_map",
+    "source": "Soil Revitalization Global Policy Draft.pdf",
+    "page": 24,
+    "region": "Global",
+    "title": "Map 1: Global Soil Organic Carbon (2019, tonnes/ha, FAO SOLAW)",
+    "chart_type": "Global Choropleth Map",
+    "visual_metaphor": "World map color-coded by tonnes/ha SOC showing India, Middle East, Africa, Australia, and much of US/Europe in pale yellow/tan (< 0.85% to 1.7% SOM), far below the 3-6% SOM target.",
+    "key_numbers": ["0-20 t/ha SOC = <0.85% SOM", "20-40 t/ha = 0.85-1.7% SOM", "40-70 t/ha = 1.7-2.98% SOM", "SOM = 1.7 x SOC"],
+    "text": "Visual Map (Map 1, p.24, FAO SOLAW 2021): Most agricultural land in India, Africa, MENA, Oceania, and Europe sits at 0-40 tonnes/ha SOC (<0.85% to 1.7% SOM), well below the 3-6% SOM threshold (SOM = 1.7 x SOC). Only northern peatlands and select temperate zones exceed 90 t/ha SOC (>3.83% SOM)."
+  },
+  {
+    "id": "info_desertification_violence_loop",
+    "source": "Soil Revitalization Global Policy Draft.pdf",
+    "page": 52,
+    "region": "Global",
+    "title": "Figure 3: Desertification -> Lack of Food -> Rural Migration -> Civil Unrest Chain",
+    "chart_type": "Causal Flowchart",
+    "visual_metaphor": "Domino chain reaction starting with dead dry farmland -> failed harvest & hunger -> rural-to-urban mass migration -> city unemployment -> civil unrest & regional instability (Stéphane Le Foll trajectory).",
+    "key_numbers": ["5-step causal chain"],
+    "text": "Visual Flowchart (Figure 3, p.52): Former French Agriculture Minister Stéphane Le Foll's causal chain links soil desertification directly to hunger, rural-to-urban mass migration, urban unemployment, civil unrest, and political instability (as seen in Syria)."
+  },
+  {
+    "id": "info_asia_subregions_map",
+    "source": "Asia - Soil Revitalization Global Policy Draft.pdf",
+    "page": 36,
+    "region": "Asia",
+    "title": "Asia Policy Map: Four Distinct Soil Policy Sub-Regions",
+    "chart_type": "Regional Sub-Division Map",
+    "visual_metaphor": "Map of Asia divided into East Asia, South East Asia, South Asia (including India), and Central & West Asia, highlighting tailored soil policies for rice paddies, monsoon croplands, and arid steppes.",
+    "key_numbers": ["4 Asian sub-regions"],
+    "text": "Visual Map (Asia PDF p.36 / Global p.69): Divides Asia into 4 soil-policy zones (East Asia, South East Asia, South Asia, Central & West Asia) because paddy, tropical, and arid soils require locally calibrated SOM strategies rather than one blanket prescription."
+  },
+  {
+    "id": "info_pesticide_pollution_map",
+    "source": "Soil Revitalization Global Policy Draft.pdf",
+    "page": 78,
+    "region": "Global / India",
+    "title": "Figure 2: Global Areas Susceptible to Pesticide Pollution",
+    "chart_type": "Global Risk Hotspot Map",
+    "visual_metaphor": "World map highlighting bright red/orange pesticide-pollution hotspots across India, Eastern China, Western Europe, the US Corn Belt, and Southern Brazil.",
+    "key_numbers": ["5 major global hotspots (incl. India)"],
+    "text": "Visual Map (Figure 2, p.78): Global susceptibility map pinpoints India, Eastern China, Western Europe, US Midwest, and Brazil as 'areas of high concern' for agricultural pesticide pollution—damaging soil microbes and pollinators unless chemical sprays are replaced by healthy SOM biology."
+  },
+  {
+    "id": "info_eu_soc_stock_map",
+    "source": "Soil Revitalization Global Policy Draft.pdf",
+    "page": 98,
+    "region": "Europe",
+    "title": "Map 1: Soil Organic Carbon Stock in EU Agricultural Topsoils (0-30 cm)",
+    "chart_type": "Choropleth Map (t/ha)",
+    "visual_metaphor": "Map of Europe where Mediterranean and arable croplands (Spain, Italy, France, Poland) glow light yellow (<30 to 50 t/ha SOC), contrasting sharply with dark-green northern pastures (>120 t/ha).",
+    "key_numbers": ["<30 to >160 t/ha SOC (0-30 cm)", "~75% EU croplands <2% SOC"],
+    "text": "Visual Map (Europe Map 1, p.98): Shows topsoil (0-30 cm) organic carbon stocks across EU farmland ranging from <30 t/ha in southern arable belts to >160 t/ha in northern grasslands—visually explaining why ~75% of EU croplands sit below 2% SOC."
+  },
+  {
+    "id": "info_eu_water_erosion_map",
+    "source": "Soil Revitalization Global Policy Draft.pdf",
+    "page": 100,
+    "region": "Europe",
+    "title": "Map 2: EU Water Erosion (t/ha/yr) & Severe Erosion (>11 t/ha/yr) Hotspots",
+    "chart_type": "Dual Risk Map",
+    "visual_metaphor": "Side-by-side maps of Europe showing annual water erosion rates and red severe-erosion bands (>11 t/ha/yr) concentrated on sloped bare-tilled Mediterranean hills.",
+    "key_numbers": [">11 t/ha/yr severe erosion threshold", "EU-28"],
+    "text": "Visual Map (Europe Map 2, p.100): Pairs total soil erosion by water (t/ha/yr) with severe erosion hotspots (>11 t/ha/yr) across EU-28, showing sloped tilled farmland losing topsoil fastest during heavy rain."
+  },
+  {
+    "id": "info_eu_soil_biodiversity_threats",
+    "source": "Soil Revitalization Global Policy Draft.pdf",
+    "page": 101,
+    "region": "Europe",
+    "title": "Map 3: Potential Threats to (a) Microorganisms, (b) Soil Fauna, (c) Biological Functions",
+    "chart_type": "3-Panel 500m Threat Map",
+    "visual_metaphor": "Three parallel maps of 27 European countries lighting up red/orange where intensive tillage and chemicals threaten (a) microbes, (b) earthworms/fauna, and (c) nutrient cycling functions.",
+    "key_numbers": ["3 biological threat layers", "27 EU countries", "500 m resolution"],
+    "text": "Visual Map (Europe Map 3, p.101): 500m-resolution 3-panel map across 27 European countries showing parallel high-threat zones for soil microorganisms, soil fauna (like earthworms), and overall biological functions in intensively farmed lowlands."
+  },
+  {
+    "id": "info_eu_subsoil_compaction",
+    "source": "Soil Revitalization Global Policy Draft.pdf",
+    "page": 102,
+    "region": "Europe",
+    "title": "Map 4: Subsoil Compaction (Relative Normalized Density > 1 at 0.25-0.7 m)",
+    "chart_type": "Subsoil Compaction Map",
+    "visual_metaphor": "Map showing red/orange compacted subsoil belts (RND > 1 at 25-70 cm depth) where heavy tractors crushed root channels.",
+    "key_numbers": ["0.25-0.7 m depth", "RND > 1 critical threshold", "~23% soils at critical density"],
+    "text": "Visual Map (Europe Map 4, p.102): Highlights subsoil compaction (Relative Normalized Density > 1 at 0.25-0.7 m depth) affecting ~23% of European soils due to heavy machinery since the 1960s, blocking root penetration and drainage."
+  },
+  {
+    "id": "info_lac_carbon_loss_map",
+    "source": "Soil Revitalization Global Policy Draft.pdf",
+    "page": 136,
+    "region": "LAC",
+    "title": "Figure 1: Organic Carbon Stock in Latin America & Caribbean (Gg/ha)",
+    "chart_type": "Continental Carbon Map",
+    "visual_metaphor": "Map of Latin America & Caribbean from dark-brown/green Amazon high-carbon soils to pale tan degraded Pampas/monocrop belts (Argentina: <10 yrs = 83% SOM, 10-20 yrs = 64% SOM).",
+    "key_numbers": ["83% SOM (<10 yrs cultivation)", "64% SOM (10-20 yrs cultivation)"],
+    "text": "Visual Map (LAC Figure 1, p.136): Maps organic carbon density across Latin America and the Caribbean alongside Argentina data showing cultivation drops SOM to 83% of pristine levels in <10 years and 64% in 10-20 years."
+  },
+  {
+    "id": "info_caribbean_gdp_vs_imports",
+    "source": "Soil Revitalization Global Policy Draft.pdf",
+    "page": 160,
+    "region": "LAC / Caribbean",
+    "title": "Figure 1: Agriculture % of GDP vs. GDP per Capita (Caribbean Food Import Trap)",
+    "chart_type": "Scatter Plot",
+    "visual_metaphor": "Inverse curve scatter plot: low-GDP islands (Haiti ~18% Ag GDP, Dominica ~17%) vs. tourism/service islands (Bahamas/Cayman <1% Ag GDP) spending USD 4-10B/yr on food imports.",
+    "key_numbers": ["USD 4-10 billion/yr food imports", "0.7% min Ag GDP", "25 in 5 plan (cut imports 25% by 2025)"],
+    "text": "Visual Scatter Plot (Caribbean Figure 1, p.160): Plots Agriculture as % of GDP against GDP per capita across Caribbean nations, illustrating why islands spending USD 4-10 billion/year on food imports launched CARICOM's '25 in 5' local-soil food plan."
+  },
+  {
+    "id": "info_wrb_world_soils_map",
+    "source": "Soil Revitalization Global Policy Draft.pdf",
+    "page": 252,
+    "region": "Global",
+    "title": "Map 2: Soils of the World According to FAO WRB (34 Soil Groupings)",
+    "chart_type": "Global Soil Taxonomy Map",
+    "visual_metaphor": "Color-coded global soil taxonomy map (34 WRB groups: Vertisols, Luvisols, Ferralsols, Chernozems, Calcisols, Arenosols, Fluvisols) showing why every region needs soil-specific practices.",
+    "key_numbers": ["34 WRB soil groupings", "14,000-15,000 US soil series"],
+    "text": "Visual Map (Map 2, Global p.252 & all regional PDFs): FAO World Reference Base map illustrating 34 major soil groupings worldwide (e.g., black cracking Vertisols, red tropical Ferralsols, sandy Arenosols, fertile Chernozems)—proving blanket fertilizer prescriptions fail because each soil type has its own equilibrium."
+  }
+]
