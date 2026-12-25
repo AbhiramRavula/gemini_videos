@@ -162,6 +162,7 @@ def publish_to_instagram_graph(
         # Zero-tunnel Resumable Upload directly from local disk to Meta rupload (auto-reencode & retry on 400/5xx)
         payload["upload_type"] = "resumable"
         last_err: Exception | None = None
+        creation_id = ""
         upload_path = video_path
         tmp_reencoded: str | None = None
         try:
