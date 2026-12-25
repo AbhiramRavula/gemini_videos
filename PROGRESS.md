@@ -12,12 +12,12 @@ Update this file at the end of every work session so no context or progress is l
   - [`part1.py`](archive/part1.py): `60` entries (Days `1–60` — `Posted`)
   - [`part2.py`](archive/part2.py): `65` entries (Days `61–125` — `Posted`)
   - [`part3.py`](archive/part3.py): `72` entries (Days `126–155`, Days `161–200` — `Posted`; `Bonus 1`, `Bonus 2` — `Not Started`)
-  - CSV Days `201–290`: `90` entries (Days `201–213` — `Posted (IG)`; Days `214–284` — `Video Generated`; Days `285–290` — `Script Ready` 9:16 animated editorial cartoons from `Source_documents/`)
+  - CSV Days `201–290`: `90` entries (Days `201–213` — `Posted (IG)`; Days `214–287` — `Video Generated`; Days `288–290` — `Script Ready` 9:16 animated editorial cartoons from `Source_documents/`)
 - **Compiled Outputs (Local via `build_excel.py`, `.gitignore`d):**
-  - `Save_Soil_Reel_Content_Plan.xlsx` (`150,917` bytes, 3 sheets)
-  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`374,737` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
-  - `Save_Soil_Reel_Content_Plan.md` (`834,894` bytes, Markdown mirror)
-- **Production Status (Reels Filmed/Generated/Posted):** `208 / 287` marked `Posted` / `Posted (IG)` (`Days 1–155`, `161–213`), `71 / 287` `Video Generated` (`Days 214–284` in `result_videos/`), `6 / 287` `Script Ready` (`Days 285–290`), `2 / 287` `Not Started` (`Bonus 1–2`).
+  - `Save_Soil_Reel_Content_Plan.xlsx` (`151,535` bytes, 3 sheets)
+  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`376,569` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
+  - `Save_Soil_Reel_Content_Plan.md` (`838,948` bytes, Markdown mirror)
+- **Production Status (Reels Filmed/Generated/Posted):** `208 / 287` marked `Posted` / `Posted (IG)` (`Days 1–155`, `161–213`), `74 / 287` `Video Generated` (`Days 214–287` in `result_videos/`), `3 / 287` `Script Ready` (`Days 288–290`), `2 / 287` `Not Started` (`Bonus 1–2`).
 
 ---
 
@@ -50,7 +50,7 @@ Update this file at the end of every work session so no context or progress is l
 | Global Practices & Anti-Slop Series (Days 251–260)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`251–260`)                            |
 | Global Practices & Anti-Slop Series (Days 261–270)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`261–270`)                            |
 | Global Practices & Anti-Slop Series (Days 271–280)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`271–280`)                           |
-| Global Practices & Anti-Slop Series (Days 281–290)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 4 Generated (`281–284`), 6 Raju Kaka Ready (`285–290`) |
+| Global Practices & Anti-Slop Series (Days 281–290)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 7 Generated (`281–287`), 3 Raju Kaka Ready (`288–290`) |
 | Bonus Production Reels (Viral 9:16 Packages)           | 2         | `part3.py`                        | Yes                      | Not Started                                         |
 
 ---
@@ -67,6 +67,14 @@ Update this file at the end of every work session so no context or progress is l
 ---
 
 ## 4. Session Log
+
+### 2026-12-25 (Session 49) — Multimodal Infographic RAG & Generated Raju Kaka Season 1 Parts 1–3 (`Days 285–287`)
+- **Summary:** Extracted 13 unique visual infographic/map cards into `Source_documents/infographic_facts.json` and wired `source_type="infographic"` into `scripts/rag_content_planner.py` (`3,603` total chunks). Generated and verified **Days 285–287** (**Raju Kaka Season 1, Parts 1–3**) in separate fresh `New chat` sessions (`10.0s` each, frozen `PROTAGONIST_DESCRIPTOR`, native `Dialogue:`, default top-hook overlay), and uploaded `day_285.mp4`–`day_287.mp4` to `staged-reels`.
+- **Files Produced / Updated:**
+  - `Source_documents/infographic_facts.json`, `scripts/rag_content_planner.py`, `AGENT.md`, `README.md`.
+  - `result_videos/day_285.mp4`..`day_287.mp4` & `outputs/ready_to_post/day_285`..`day_287` (with `preview.jpg`) — Verified `720x1280` H.264/AAC final reels (`10.0s` each, `0` duplicates).
+  - `Save_Soil_Reel_Content_Plan.csv`, `result_videos/video_fingerprints.json`, `PROGRESS.md` — Synced `287` entries (`74` `Video Generated` `Days 214–287`, `3` `Script Ready` `Days 288–290`).
+- **Next Steps:** Draft **Days 291–300** (including `--source-type infographic` facts + **Raju Kaka Season 2**) and generate **Days 288–290** at the next quota reset (~**9:47 PM IST** today).
 
 ### 2026-12-25 (Session 48) — Serialized "Raju Kaka" Protagonist & Algorithm Upgrades (`Days 285–290`)
 - **Summary:** Audited `Days 201–290` + Instagram Reels algorithm + Veo 3 character-consistency workflow, cancelled `task-1673`, generated **Raju Kaka**'s Master Character Sheet (`assets/raju_kaka_character_sheet.jpg`), upgraded `scripts/rag_content_planner.py` for 5-episode serialized arcs (`PROTAGONIST_DESCRIPTOR`, `EPISODE_ARCS`, `Dialogue:`, `<=9`-word hook overlay, CTA lint), enabled `ffmpeg` top-hook overlay by default in `scripts/generate_reels.py`, and rewrote **Days 285–290** into **Season 1 ("Raju Kaka's 1-Acre Soil Revival", Parts 1–5)** + **Season 2 Part 1**.
