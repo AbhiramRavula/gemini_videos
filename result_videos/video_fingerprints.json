@@ -1129,5 +1129,44 @@
     "resolution": "720x1280",
     "motion_mad": 38.43,
     "file": "day_287.mp4"
+  },
+  "288": {
+    "sha256": "9b520c537cd51459c4c0bf7dd14ff77bfcbc66fd3395dc77591f2cff5bba7175",
+    "dhashes": [
+      "c299192b7f0f0f0e",
+      "5092003113d7b61f",
+      "90d0f4d6d6d352b2",
+      "89cccdc8eca81931"
+    ],
+    "duration": 10.0,
+    "resolution": "720x1280",
+    "motion_mad": 48.25,
+    "file": "day_288.mp4"
+  },
+  "289": {
+    "sha256": "f5db7cd6d137b15d69507ee37a09022a10b5e244a1143793548b0377c9b11b31",
+    "dhashes": [
+      "a703c81999090e08",
+      "a42a6c4e1c9c0c04",
+      "c0a8e01043620000",
+      "c2a8e01443620000"
+    ],
+    "duration": 10.0,
+    "resolution": "720x1280",
+    "motion_mad": 42.28,
+    "file": "day_289.mp4"
+  },
+  "290": {
+    "sha256": "49fe58e31e9aea0479edff8f6d43e0f700f74c5ebbfe5dad58fc187b5e864c4d",
+    "dhashes": [
+      "1c4463c19123c308",
+      "1450c101e1a3c38e",
+      "d0c29ba820a838d0",
+      "98c21e8151713124"
+    ],
+    "duration": 10.0,
+    "resolution": "720x1280",
+    "motion_mad": 36.17,
+    "file": "day_290.mp4"
   }
 }
