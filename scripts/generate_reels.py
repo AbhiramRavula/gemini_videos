@@ -359,6 +359,62 @@ def postprocess_with_ffmpeg(raw_path: str, final_path: str, overlay_text: str, a
         os.remove(overlay_txt_file)
 
 
+def _probe_stream_info(video_path: str) -> tuple[bool, float]:
+    """Return (has_audio, duration_seconds) for a video file using ffprobe."""
+    res = subprocess.run(
+        [
+            "ffprobe", "-v", "error",
+            "-show_entries", "stream=codec_type",
+            "-show_entries", "format=duration",
+            "-of", "json", video_path,
+        ],
+        check=True, capture_output=True, text=True,
+    )
+    info = json.loads(res.stdout)
+    has_audio = any(s.get("codec_type") == "audio" for s in info.get("streams", []))
+    duration = float(info.get("format", {}).get("duration") or 10.0)
+    return has_audio, duration
+
+
+def stitch_videos_with_ffmpeg(src_paths: list[str], out_path: str) -> None:
+    """Concatenate multiple 9:16 clips into a single uniform H.264/AAC MP4."""
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    cmd = ["ffmpeg", "-y"]
+    filter_parts = []
+    concat_inputs = []
+
+    for idx, src in enumerate(src_paths):
+        if not os.path.exists(src):
+            raise FileNotFoundError(f"Source clip for stitching not found: {src}")
+        has_audio, dur = _probe_stream_info(src)
+        cmd.extend(["-i", src])
+        filter_parts.append(
+            f"[{idx}:v]scale=1080:1920:force_original_aspect_ratio=increase,"
+            f"crop=1080:1920,setsar=1,fps=30,format=yuv420p[v{idx}]"
+        )
+        if has_audio:
+            filter_parts.append(
+                f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo[a{idx}]"
+            )
+        else:
+            filter_parts.append(
+                f"anullsrc=r=48000:cl=stereo:d={dur:.3f}[a{idx}]"
+            )
+        concat_inputs.append(f"[v{idx}][a{idx}]")
+
+    filter_parts.append(f"{''.join(concat_inputs)}concat=n={len(src_paths)}:v=1:a=1[v][a]")
+    cmd.extend([
+        "-filter_complex", ";".join(filter_parts),
+        "-map", "[v]", "-map", "[a]",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
+        out_path,
+    ])
+    res = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+    if res.returncode != 0:
+        raise RuntimeError(f"ffmpeg stitch failed ({res.returncode}):\n{res.stderr}")
+
+
 def stage_ready_bundle(
     item: dict,
     final_path: str,
@@ -429,7 +485,7 @@ def _dhash_64(gray_9x8: bytes) -> int:
     return bits
 
 
-def check_video_quality(video_path: str) -> dict:
+def check_video_quality(video_path: str, max_duration: float = 12.5) -> dict:
     """Verify file integrity, duration, dimensions, exposure, and non-static animation motion."""
     if not os.path.exists(video_path):
         raise FileNotFoundError(f"Video not found: {video_path}")
@@ -463,9 +519,9 @@ def check_video_quality(video_path: str) -> dict:
 
     if duration < 2.5:
         raise ValueError(f"Video duration too short ({duration:.2f}s < 2.5s): {video_path}")
-    if duration > 12.5:
+    if duration > max_duration:
         raise ValueError(
-            f"Video duration too long ({duration:.2f}s > 12.5s): {video_path} — "
+            f"Video duration too long ({duration:.2f}s > {max_duration:.1f}s): {video_path} — "
             "likely extended/concatenated in a reused Gemini chat. Use a fresh New chat per video or trim the last 10s."
         )
     if width < 480 or height < 480:
@@ -612,6 +668,7 @@ def main() -> None:
     parser.add_argument("--days", help="Day or range, e.g. '201', '201-205', '201,204'.")
     parser.add_argument("--from-raw", help="Path to a raw .mp4 (or directory of day_<N>.mp4) downloaded from Gemini Chat.")
     parser.add_argument("--from-latest-download", action="store_true", help="Pick the single newest gemini_generated_video_*.mp4 from ~/Downloads (requires exactly 1 day in --days).")
+    parser.add_argument("--stitch", help="Stitch 2+ existing day clips (e.g. '285,286,287' or '285-287') into 1 longer reel (requires exactly 1 target day in --days).")
     parser.add_argument("--all-platforms", action="store_true", help="Also write caption_youtube_shorts.txt and caption_x.txt (off by default).")
     parser.add_argument("--list-models", action="store_true", help="List available Veo / video models for your GEMINI_API_KEY.")
     parser.add_argument("--limit", type=int, default=0, help="Max number of reels to process in this run.")
@@ -659,6 +716,8 @@ def main() -> None:
         target_days = target_days[: args.limit]
     if args.from_latest_download and len(target_days) != 1:
         parser.error("--from-latest-download requires exactly 1 day in --days to prevent timestamp mismatches.")
+    if args.stitch and len(target_days) != 1:
+        parser.error("--stitch requires exactly 1 target day in --days.")
 
     items_by_day = {x["day"]: x for x in load_all_items() if isinstance(x["day"], int)}
     missing = [d for d in target_days if d not in items_by_day]
@@ -688,6 +747,22 @@ def main() -> None:
             os.makedirs(os.path.dirname(raw_path), exist_ok=True)
             shutil.copy2(src_raw, raw_path)
             print(f"  [Browser Raw] Matched latest download {src_raw} -> {raw_path}")
+        elif args.stitch:
+            src_days = parse_day_selection(args.stitch)
+            if len(src_days) < 2:
+                raise ValueError("--stitch requires at least 2 source days.")
+            src_paths = []
+            for sd in src_days:
+                p_res = os.path.join(RESULT_VIDEOS_DIR, f"day_{sd}.mp4")
+                p_raw = os.path.join(RAW_VIDEO_DIR, f"day_{sd}.mp4")
+                if os.path.exists(p_res):
+                    src_paths.append(p_res)
+                elif os.path.exists(p_raw):
+                    src_paths.append(p_raw)
+                else:
+                    raise FileNotFoundError(f"No generated or raw video found for Day {sd} to stitch.")
+            stitch_videos_with_ffmpeg(src_paths, raw_path)
+            print(f"  [Stitch] Merged Days {src_days} -> {raw_path}")
         elif args.from_raw:
             src_raw = args.from_raw
             if os.path.isdir(src_raw):
@@ -703,7 +778,8 @@ def main() -> None:
         fp = None
         quality = None
         if not args.skip_quality_check:
-            quality = check_video_quality(raw_path)
+            max_dur = 90.0 if args.stitch else 12.5
+            quality = check_video_quality(raw_path, max_duration=max_dur)
             vol_str = f" | audio={quality['mean_volume_db']}dB" if quality.get("mean_volume_db") is not None else " | audio=none"
             print(
                 f"  [Quality OK] {quality['width']}x{quality['height']} | {quality['duration']}s | "
