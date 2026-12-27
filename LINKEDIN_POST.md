@@ -10,15 +10,15 @@
 
 ---
 
-### Option A — "200 Manual Reels → Hands-Free at 7:15 AM" (Recommended)
+### Option A — "200 Manual Reels → Hands-Free at 7:15 AM" (Final Ready-to-Post + Pairs with Meme Image)
 
-I posted **200 Instagram Reels by hand** for a cause I care deeply about — until the manual grind almost broke my consistency.
+I posted **200 Instagram Reels by hand** for a cause I believe in — until the manual grind almost broke my consistency.
 
 Now, at **7:15 AM IST**, a new animated Reel goes live on my page while I'm completely hands-free. 🌍🌱
 
-I didn't start this page for views, reviews, or to chase creator fame. I started because **#SaveSoil** is something that genuinely matters to me personally. For 200 days, I sat down, prompted **Gemini + Veo** manually, downloaded clips, wrote captions, and hit post myself. One reel even crossed **~50K views** — and more importantly, the content kept getting better.
+I didn't start this page for views, reviews, or to chase creator fame. I started because **#SaveSoil** felt like an all-round solution to almost everything — from climate change to water scarcity — and one of the rare places where **ecology and economy actually work together**.
 
-But willpower doesn't scale at 7 AM every single morning. So instead of quitting, I engineered the boring parts away:
+For 200 days, I prompted **Gemini + Veo** manually, downloaded clips, wrote captions, and hit post myself. One reel crossed **~50K views**, and the quality kept improving. But willpower doesn't scale at 7 AM every single morning — so I engineered the repetitive work away:
 
 🔹 **The Brain (Multimodal RAG + Anti-Slop Linter):** Indexed `3,603` chunks from Save Soil policy PDFs, farmer economics data, and **13 visual infographic cards** — then gave the series a recurring cartoon farmer protagonist (**Raju Kaka**) so every reel tells a connected story instead of random AI facts.
 🔹 **The Quality Gate (`ffmpeg` + `dHash`):** Every clip goes through automated resolution, brightness, motion, audio loudness, and perceptual duplicate checks (and `--stitch` can merge 10s beats into 30s–50s episodes).
