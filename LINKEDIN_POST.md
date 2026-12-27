@@ -6,7 +6,7 @@
 
 ## 1. Ready-to-Paste LinkedIn Post
 
-I built an end-to-end AI + DevOps pipeline that turns dense agricultural policy PDFs and soil science manuals into daily **9:16 Instagram Reels** — automatically scripted, generated, quality-checked, and published every morning at **7:15 AM IST**. 🌍🌱
+I started by manually prompting **Gemini + Veo** and posting **200 #SaveSoil Instagram Reels** by hand. Once the manual prompting, downloading, and 7:15 AM posting became a bottleneck, I built an end-to-end AI + DevOps pipeline that now scripts, generates, quality-checks, and publishes **9:16 Reels** automatically every morning at **7:15 AM IST** (covering **Days 201–302+**). 🌍🌱
 
 Most "AI content pipelines" fail in two places:
 1. They generate generic AI slop with hallucinated stats.
@@ -29,7 +29,7 @@ Here is how I engineered around both for the **#SaveSoil** movement:
 - Because GitHub Actions' native `cron` can drift 15–60+ minutes on the free tier, an external **`cron-job.org`** webhook triggers `workflow_dispatch` at **7:15 AM IST** sharp.
 - The runner pulls the next staged reel, uploads it via Meta's `rupload.facebook.com` + Instagram Graph API (with automatic re-encoding fallback on `ProcessingFailedError`), logs the live permalink, prunes the posted release asset, and commits the updated status back to `main`.
 
-**Current Scale:** `297` structured reel episodes (`Days 1–302`), running daily with zero manual uploading.
+**Current Scale:** `200` manual Gemini/Veo reels shipped + `97` automated pipeline episodes (`Days 201–302`) scripted/staged (`297` total entries), running daily with zero manual uploading.
 
 If you're building AI media pipelines or automating social distribution, happy to share what worked (and what broke) along the way! 👇
 
@@ -112,9 +112,9 @@ sequenceDiagram
 > You can export these 5 slides in Canva / Figma / PowerPoint as a PDF carousel to pair with the LinkedIn post above.
 
 ### Slide 1 — Title Hook
-- **Headline:** *How I Automated 300+ Days of Daily Instagram Reels Using AI, RAG & GitHub Actions*
-- **Subhead:** *From dense agricultural policy PDFs to a 7:15 AM IST daily Reel — with zero manual uploads.*
-- **Key Stat Badges:** `3,603 RAG Chunks` | `297 Scripted Days` | `7:15 AM IST Auto-Post`
+- **Headline:** *How I Went From 200 Manual AI Reels to a Fully Automated Daily Instagram Pipeline*
+- **Subhead:** *Turning manual Gemini + Veo prompting into an automated RAG, QA, and 7:15 AM IST GitHub Actions publishing system.*
+- **Key Stat Badges:** `200 Manual Reels -> Automated` | `3,603 RAG Chunks` | `7:15 AM IST Auto-Post`
 
 ### Slide 2 — The 3 Problems I Had to Solve
 1. **AI Slop & Repetition:** Generic prompts repeat clichés and hallucinate numbers → Solved with **BM25 RAG + Anti-Slop Linter + Serialized Protagonist ("Raju Kaka")**.
