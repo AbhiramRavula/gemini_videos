@@ -43,6 +43,8 @@ I'd genuinely love your **honest review and opinions** on this setup:
 - What do you think of this architecture?
 - How would you **improve** it — especially to remove that single **Gemini Student subscription** bottleneck and turn consistent content quality into repeatable viral reach?
 
+Check out the live reels here: https://www.instagram.com/abhiramravula/
+
 Drop your thoughts or roast the stack in the comments! 👇
 
 #AI #Automation #DevOps #GitHubActions #RAG #GenerativeAI #InstagramReels #Python #FFmpeg #SaveSoil #SustainableAgriculture
