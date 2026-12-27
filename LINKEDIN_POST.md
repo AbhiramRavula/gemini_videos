@@ -6,7 +6,7 @@
 
 ## 1. Ready-to-Paste LinkedIn Post
 
-I started by manually prompting **Gemini + Veo** and posting **200 #SaveSoil Instagram Reels** by hand. Once the manual prompting, downloading, and 7:15 AM posting became a bottleneck, I built an end-to-end AI + DevOps pipeline that now scripts, generates, quality-checks, and publishes **9:16 Reels** automatically every morning at **7:15 AM IST** (covering **Days 201–302+**). 🌍🌱
+I started by manually prompting **Gemini + Veo** and posting **200 #SaveSoil Instagram Reels** by hand. Over the last 10 days, I've been building an automated AI + DevOps pipeline to replace that manual bottleneck — still very much a **work in progress**, with **10 automated reels posted** so far and only the **last 3–4 hitting 7:15 AM IST on time** after fixing early scheduler hiccups. 🌍🌱
 
 Most "AI content pipelines" fail in two places:
 1. They generate generic AI slop with hallucinated stats.
@@ -29,7 +29,9 @@ Here is how I engineered around both for the **#SaveSoil** movement:
 - Because GitHub Actions' native `cron` can drift 15–60+ minutes on the free tier, an external **`cron-job.org`** webhook triggers `workflow_dispatch` at **7:15 AM IST** sharp.
 - The runner pulls the next staged reel, uploads it via Meta's `rupload.facebook.com` + Instagram Graph API (with automatic re-encoding fallback on `ProcessingFailedError`), logs the live permalink, prunes the posted release asset, and commits the updated status back to `main`.
 
-**Current Scale:** `200` manual Gemini/Veo reels shipped + `97` automated pipeline episodes (`Days 201–302`) scripted/staged (`297` total entries), running daily with zero manual uploading.
+**Where It Stands Today (Building in Public):**
+- `200` manual Gemini/Veo reels shipped + `10` automated reels live so far (with `81` more generated/staged in the queue).
+- Next focus: leveling up retention and storytelling by introducing **Raju Kaka** — a consistent recurring farmer character with multi-part serialized arcs instead of standalone clips.
 
 If you're building AI media pipelines or automating social distribution, happy to share what worked (and what broke) along the way! 👇
 
@@ -134,6 +136,6 @@ sequenceDiagram
 - **Clean Git Repo:** Heavy `.mp4` files stay out of Git commits and live in **GitHub Releases (`staged-reels`)**, auto-pruned after posting.
 
 ### Slide 5 — Daily Cloud Publish Flow & Results
-- **07:15 AM IST:** `cron-job.org` fires GitHub Actions.
+- **07:15 AM IST:** `cron-job.org` fires GitHub Actions (stabilized over the last 3–4 runs after native GitHub cron drifted).
 - **07:16 AM IST:** Runner downloads `day_<N>.mp4`, uploads to Meta Graph API, verifies `FINISHED`, publishes Reel, and logs the Instagram permalink back to Git.
-- **Takeaway:** *AI generates the raw frames — deterministic engineering (`ffmpeg`, hashing, linters, webhooks) makes it production-ready.*
+- **Next Iteration:** Scaling **Raju Kaka** serialized arcs and 30s–50s `--stitch` compilations while hardening reliability.
