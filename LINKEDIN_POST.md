@@ -31,7 +31,8 @@ Here is how I engineered around both for the **#SaveSoil** movement:
 
 **Where It Stands Today (Building in Public):**
 - `200` manual Gemini/Veo reels shipped + `10` automated reels live so far (with `81` more generated/staged in the queue).
-- Next focus: leveling up retention and storytelling by introducing **Raju Kaka** — a consistent recurring farmer character with multi-part serialized arcs instead of standalone clips.
+- **Reach:** Quality has visibly improved (peaking around **50K views** on a reel), though consistent repeatable virality is still a work in progress — which is why we're introducing **Raju Kaka**, a consistent recurring farmer character with multi-part serialized arcs.
+- **The Real Bottleneck:** Instead of calling a paid Veo API directly with an API key, video generation currently depends on a **browser agent automating Gemini Chat** under a **Google Pro subscription** (~3 videos per 6-hour reset). That single subscription is the main pillar holding up the generation loop right now.
 
 If you're building AI media pipelines or automating social distribution, happy to share what worked (and what broke) along the way! 👇
 
@@ -138,4 +139,4 @@ sequenceDiagram
 ### Slide 5 — Daily Cloud Publish Flow & Results
 - **07:15 AM IST:** `cron-job.org` fires GitHub Actions (stabilized over the last 3–4 runs after native GitHub cron drifted).
 - **07:16 AM IST:** Runner downloads `day_<N>.mp4`, uploads to Meta Graph API, verifies `FINISHED`, publishes Reel, and logs the Instagram permalink back to Git.
-- **Next Iteration:** Scaling **Raju Kaka** serialized arcs and 30s–50s `--stitch` compilations while hardening reliability.
+- **Honest Reality:** Quality is up (~50K peak views), and the biggest bottleneck is relying on a **browser agent + Google Pro subscription** instead of a paid Veo API key. Next up: scaling **Raju Kaka** arcs and 30s–50s `--stitch` compilations.
