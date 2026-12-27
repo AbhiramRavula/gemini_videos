@@ -4,50 +4,84 @@
 
 ---
 
-## 1. Ready-to-Paste LinkedIn Post
+## 1. Story-Driven LinkedIn Post Options (Pick Your Hook)
 
-I started by manually prompting **Gemini + Veo** and posting **200 #SaveSoil Instagram Reels** by hand. Over the last 10 days, I've been building an automated AI + DevOps pipeline to replace that manual bottleneck — still very much a **work in progress**, with **10 automated reels posted** so far and only the **last 3–4 hitting 7:15 AM IST on time** after fixing early scheduler hiccups. 🌍🌱
+> Three narrative-first versions — each grounded in **personal purpose (Save Soil)**, the **200 manual reels → hands-free 7:15 AM IST** shift, the **\$0 stack + 1x Gemini Student subscription** bottleneck, and **Raju Kaka**.
 
-Most "AI content pipelines" fail in two places:
-1. They generate generic AI slop with hallucinated stats.
-2. Their scheduling breaks silently in production.
+---
 
-Here is how I engineered around both for the **#SaveSoil** movement:
+### Option A — "200 Manual Reels → Hands-Free at 7:15 AM" (Recommended)
 
-🔹 **Multimodal RAG + Anti-Slop Linting (`3,603` indexed chunks)**
-- Extracted real policy case studies, farmer ROI data, and **13 visual infographic/map cards** from Save Soil & FAO soil handbooks into a BM25 + semantic-dedup planner.
-- Built a recurring **2D cartoon protagonist ("Raju Kaka")** with serialized 5-episode story arcs instead of disconnected one-off clips.
-- Added an automated **Anti-Slop Linter** that rejects clichés, enforces a strict `[0-2s Hook] -> [2-6s Mechanism + Dialogue] -> [6-8s Payoff + SFX]` structure, and blocks topic repetition.
+I posted **200 Instagram Reels by hand** for a cause I care deeply about — until the manual grind almost broke my consistency.
 
-🔹 **Automated Video Generation + `ffmpeg` QA Gate**
-- Orchestrates fresh **Gemini Veo** 9:16 video sessions (1 brand-new chat per clip to prevent multi-prompt video concatenation bugs).
-- Every downloaded MP4 passes an automated `ffmpeg` / `ffprobe` quality gate: resolution, duration, brightness (`luma`), pixel motion (`motion_mad`), audio loudness (`dB`), plus **SHA-256 + perceptual `dHash`** duplicate detection.
-- Supports `--stitch` mode to merge 10s episodes into **30s / 50s** full story compilations with normalized H.264/AAC audio.
+Now, at **7:15 AM IST**, a new animated Reel goes live on my page while I'm completely hands-free. 🌍🌱
 
-🔹 **Zero-Server Cloud Publishing (GitHub Releases + `cron-job.org` + Meta Graph API)**
-- Processed reels are synced to a **GitHub Release (`staged-reels`)** so heavy `.mp4` binaries never bloat Git history.
-- Because GitHub Actions' native `cron` can drift 15–60+ minutes on the free tier, an external **`cron-job.org`** webhook triggers `workflow_dispatch` at **7:15 AM IST** sharp.
-- The runner pulls the next staged reel, uploads it via Meta's `rupload.facebook.com` + Instagram Graph API (with automatic re-encoding fallback on `ProcessingFailedError`), logs the live permalink, prunes the posted release asset, and commits the updated status back to `main`.
+I didn't start this page for views, reviews, or to chase creator fame. I started because **#SaveSoil** is something that genuinely matters to me personally. For 200 days, I sat down, prompted **Gemini + Veo** manually, downloaded clips, wrote captions, and hit post myself. One reel even crossed **~50K views** — and more importantly, the content kept getting better.
 
-**Where It Stands Today (Building in Public):**
-- `200` manual Gemini/Veo reels shipped + `10` automated reels live so far (with `81` more generated/staged in the queue).
-- **Reach:** Quality has visibly improved (peaking around **50K views** on a reel), though consistent repeatable virality is still a work in progress — which is why we're introducing **Raju Kaka**, a consistent recurring farmer character with multi-part serialized arcs.
-- **The Real Bottleneck:** Instead of calling a paid Veo API directly with an API key, video generation currently depends on a **browser agent automating Gemini Chat** under a **Gemini Student subscription** (~3 videos per 6-hour reset). That single subscription is the main pillar holding up the generation loop right now.
+But willpower doesn't scale at 7 AM every single morning. So instead of quitting, I engineered the boring parts away:
 
-🔹 **Why This Beats Paid APIs & SaaS Tools (Almost \$0 Cost)**
-- **Near-free stack:** Local Python + BM25 RAG + `ffmpeg` + GitHub Actions + GitHub Releases + `cron-job.org` + Meta Graph API all run for **free**. The **only** paid piece is the **Gemini Student subscription**.
-- **No per-second video API burn:** Paid video generation APIs charge per second of rendered video, which adds up fast across 100+ reels.
-- **Full control vs. black-box SaaS:** Unlike Zapier/Make/Buffer-style tools, every step — anti-slop linting, `dHash` duplicate blocking, `--stitch` compilation, and Meta `rupload` retry/re-encode fallback — lives in versioned Python code I own.
+🔹 **The Brain (Multimodal RAG + Anti-Slop Linter):** Indexed `3,603` chunks from Save Soil policy PDFs, farmer economics data, and **13 visual infographic cards** — then gave the series a recurring cartoon farmer protagonist (**Raju Kaka**) so every reel tells a connected story instead of random AI facts.
+🔹 **The Quality Gate (`ffmpeg` + `dHash`):** Every clip goes through automated resolution, brightness, motion, audio loudness, and perceptual duplicate checks (and `--stitch` can merge 10s beats into 30s–50s episodes).
+🔹 **The Hands-Free Publisher:** Heavy `.mp4`s live in **GitHub Releases**, an external **`cron-job.org`** webhook triggers **GitHub Actions** at **7:15 AM IST**, and Python publishes via the **Meta Graph API** — logging the live link back to Git.
 
-I'd genuinely love your **honest review and opinions** on this setup:
-- What do you think of this architecture?
-- How would you **improve** it — especially to remove that single **Gemini Student subscription** bottleneck and turn consistent content quality into repeatable viral reach?
+**The honest reality (still a work in progress):**
+- Over the last 10 days, **10 automated reels** have gone live — and the last **3–4 hit 7:15 AM IST right on schedule**.
+- Almost **everything runs for free** (Python, `ffmpeg`, GitHub Actions, `cron-job.org`, Meta Graph API).
+- The **only paid piece** — and the single pillar holding up video generation right now — is **1x Gemini Student subscription** driven by a browser agent instead of a paid Veo API key.
 
-Check out the live reels here: https://www.instagram.com/abhiramravula/
+It's imperfect, held together by engineering grit and a student plan — but it lets me keep showing up for a cause I care about without burning out.
 
-Drop your thoughts or roast the stack in the comments! 👇
+Live reels: https://www.instagram.com/abhiramravula/
 
-#AI #Automation #DevOps #GitHubActions #RAG #GenerativeAI #InstagramReels #Python #FFmpeg #SaveSoil #SustainableAgriculture
+What do you think of this kind of near-free automation setup — and how would you remove that single-pillar bottleneck? 👇
+
+#SaveSoil #Automation #AI #DevOps #GitHubActions #Python #RAG #BuildInPublic #SustainableAgriculture
+
+---
+
+### Option B — "The One-Pillar Confession" (Best Paired with the Stack Meme Image)
+
+Every morning at **7:15 AM IST**, a brand-new animated Reel publishes to my Instagram — **completely hands-free**.
+
+And yes, this entire automation stack is precariously balanced on **one Gemini Student subscription**. 😅
+
+What started as pure personal satisfaction — sharing **#SaveSoil** stories because the mission matters to me — turned into **200 manually prompted Gemini + Veo reels** (with one hitting **~50K views**). I didn't want to stop, I just wanted my mornings back.
+
+So I built a nearly **\$0** pipeline using tools I already owned:
+- **BM25 RAG + 13 Infographic Cards** (`3,603` chunks) + an **Anti-Slop Linter**
+- **Raju Kaka** — a recurring 2D farmer character with multi-part storylines
+- **`ffmpeg` + perceptual `dHash`** quality & duplicate checks
+- **GitHub Releases + `cron-job.org` + GitHub Actions + Meta Graph API** for 7:15 AM IST publishing
+
+**Where it's at:** 10 automated reels posted over the last 10 days (last 3–4 right on time at 7:15 AM IST). Still a work in progress — and because I don't pay for per-second video APIs, a browser agent automating Gemini Chat on a student plan is literally the single pillar keeping the whole stack standing.
+
+Live page: https://www.instagram.com/abhiramravula/
+
+Roast the architecture or tell me how you'd level it up! 👇
+
+#BuildInPublic #AI #Python #GitHubActions #Automation #SaveSoil #GenerativeAI
+
+---
+
+### Option C — "Purpose First, Engineering Second" (Short & Punchy)
+
+I didn't build an Instagram automation system to game an algorithm.
+I built it because **#SaveSoil** mattered to me personally — and after **200 manual reels**, I needed a way to keep going without burning out.
+
+Today, my page runs on a near-free pipeline (**Python, local RAG, `ffmpeg`, GitHub Actions, `cron-job.org`, Meta Graph API**) with just **one Gemini Student subscription** powering the video generation.
+
+The result so far:
+- **200 manual reels** shipped + **10 automated reels** live (last 3–4 hitting **7:15 AM IST** sharp)
+- **~50K peak views** on a single reel
+- A new recurring protagonist (**Raju Kaka**) turning dry soil policy into serialized stories
+
+It's still rough around the edges — especially relying on a browser agent instead of a paid Veo API — but watching technology quietly handle the repetitive work for a cause you care about is unbeatable.
+
+See it in action: https://www.instagram.com/abhiramravula/
+
+Would love your honest thoughts on the stack and how you'd improve it! 👇
+
+#SaveSoil #Automation #DevOps #AI #Python #BuildInPublic
 
 ---
 
