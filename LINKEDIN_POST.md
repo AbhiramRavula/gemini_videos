@@ -32,7 +32,12 @@ Here is how I engineered around both for the **#SaveSoil** movement:
 **Where It Stands Today (Building in Public):**
 - `200` manual Gemini/Veo reels shipped + `10` automated reels live so far (with `81` more generated/staged in the queue).
 - **Reach:** Quality has visibly improved (peaking around **50K views** on a reel), though consistent repeatable virality is still a work in progress — which is why we're introducing **Raju Kaka**, a consistent recurring farmer character with multi-part serialized arcs.
-- **The Real Bottleneck:** Instead of calling a paid Veo API directly with an API key, video generation currently depends on a **browser agent automating Gemini Chat** under a **Google Pro subscription** (~3 videos per 6-hour reset). That single subscription is the main pillar holding up the generation loop right now.
+- **The Real Bottleneck:** Instead of calling a paid Veo API directly with an API key, video generation currently depends on a **browser agent automating Gemini Chat** under a **Gemini Student subscription** (~3 videos per 6-hour reset). That single subscription is the main pillar holding up the generation loop right now.
+
+🔹 **Why This Beats Paid APIs & SaaS Tools (Almost \$0 Cost)**
+- **Near-free stack:** Local Python + BM25 RAG + `ffmpeg` + GitHub Actions + GitHub Releases + `cron-job.org` + Meta Graph API all run for **free**. The **only** paid piece is the **Gemini Student subscription**.
+- **No per-second video API burn:** Paid video generation APIs charge per second of rendered video, which adds up fast across 100+ reels.
+- **Full control vs. black-box SaaS:** Unlike Zapier/Make/Buffer-style tools, every step — anti-slop linting, `dHash` duplicate blocking, `--stitch` compilation, and Meta `rupload` retry/re-encode fallback — lives in versioned Python code I own.
 
 If you're building AI media pipelines or automating social distribution, happy to share what worked (and what broke) along the way! 👇
 
@@ -139,4 +144,4 @@ sequenceDiagram
 ### Slide 5 — Daily Cloud Publish Flow & Results
 - **07:15 AM IST:** `cron-job.org` fires GitHub Actions (stabilized over the last 3–4 runs after native GitHub cron drifted).
 - **07:16 AM IST:** Runner downloads `day_<N>.mp4`, uploads to Meta Graph API, verifies `FINISHED`, publishes Reel, and logs the Instagram permalink back to Git.
-- **Honest Reality:** Quality is up (~50K peak views), and the biggest bottleneck is relying on a **browser agent + Google Pro subscription** instead of a paid Veo API key. Next up: scaling **Raju Kaka** arcs and 30s–50s `--stitch` compilations.
+- **Honest Reality:** Quality is up (~50K peak views), and everything runs **nearly free** (except the **Gemini Student subscription**), though relying on a browser agent instead of a paid Veo API key is the single bottleneck. Next up: scaling **Raju Kaka** arcs and 30s–50s `--stitch` compilations.
