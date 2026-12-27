@@ -39,7 +39,11 @@ Here is how I engineered around both for the **#SaveSoil** movement:
 - **No per-second video API burn:** Paid video generation APIs charge per second of rendered video, which adds up fast across 100+ reels.
 - **Full control vs. black-box SaaS:** Unlike Zapier/Make/Buffer-style tools, every step — anti-slop linting, `dHash` duplicate blocking, `--stitch` compilation, and Meta `rupload` retry/re-encode fallback — lives in versioned Python code I own.
 
-If you're building AI media pipelines or automating social distribution, happy to share what worked (and what broke) along the way! 👇
+I'd genuinely love your **honest review and opinions** on this setup:
+- What do you think of this architecture?
+- How would you **improve** it — especially to remove that single **Gemini Student subscription** bottleneck and turn consistent content quality into repeatable viral reach?
+
+Drop your thoughts or roast the stack in the comments! 👇
 
 #AI #Automation #DevOps #GitHubActions #RAG #GenerativeAI #InstagramReels #Python #FFmpeg #SaveSoil #SustainableAgriculture
 
