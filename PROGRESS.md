@@ -7,17 +7,17 @@ Update this file at the end of every work session so no context or progress is l
 
 ## 1. Current Baseline & Inventory
 
-- **Last Updated:** 2026-12-28
+- **Last Updated:** 2026-12-29
 - **Total Structured Entries:** **307** (`307` numbered days; `Save_Soil_Reel_Content_Plan.csv` is single source of truth; former `Bonus 1–2` promoted to `Days 301–302`)
   - [`part1.py`](archive/part1.py): `60` entries (Days `1–60` — `Posted`)
   - [`part2.py`](archive/part2.py): `65` entries (Days `61–125` — `Posted`)
   - [`part3.py`](archive/part3.py): `70` entries (Days `126–155`, Days `161–200` — `Posted`)
-  - CSV Days `201–312`: `112` entries (Days `201–216` — `Posted (IG)`; Days `217–305` — `Video Generated`; Days `306–312` — `Script Ready` 9:16 animated editorial cartoons from `Source_documents/` & `infographic_facts.json`)
+  - CSV Days `201–312`: `112` entries (Days `201–217` — `Posted (IG)`; Days `218–308` — `Video Generated`; Days `309–312` — `Script Ready` 9:16 animated editorial cartoons from `Source_documents/` & `infographic_facts.json`)
 - **Compiled Outputs (Local via `build_excel.py`, `.gitignore`d):**
   - `Save_Soil_Reel_Content_Plan.xlsx` (`160,237` bytes, 3 sheets)
-  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`407,058` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
-  - `Save_Soil_Reel_Content_Plan.md` (`906,043` bytes, Markdown mirror)
-- **Production Status (Reels Filmed/Generated/Posted):** `211 / 307` marked `Posted` / `Posted (IG)` (`Days 1–155`, `161–216`), `89 / 307` `Video Generated` (`Days 217–305` in `result_videos/`), `7 / 307` `Script Ready` (`Days 306–312`).
+  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`407,063` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
+  - `Save_Soil_Reel_Content_Plan.md` (`906,053` bytes, Markdown mirror)
+- **Production Status (Reels Filmed/Generated/Posted):** `212 / 307` marked `Posted` / `Posted (IG)` (`Days 1–155`, `161–217`), `91 / 307` `Video Generated` (`Days 218–308` in `result_videos/`), `4 / 307` `Script Ready` (`Days 309–312`).
 
 ---
 
@@ -43,7 +43,7 @@ Update this file at the end of every work session so no context or progress is l
 | Global Policy, Carbon & Micro-Heroes (Days 161–180)    | 20        | `part3.py`                        | Yes                      | Posted                                              |
 | Untapped Science & Policy Narratives (Days 181–190)    | 10        | `part3.py`                        | Yes                      | Posted                                              |
 | Untapped Soil, Food & Policy Angles (Days 191–200)     | 10        | `part3.py`                        | Yes                      | Posted                                              |
-| Global & Asia Policy Cartoon Reels (Days 201–220)      | 20        | `part4.py`                        | Yes                      | 16 Posted (`201–216`), 4 Generated (`217–220`)      |
+| Global & Asia Policy Cartoon Reels (Days 201–220)      | 20        | `part4.py`                        | Yes                      | 17 Posted (`201–217`), 3 Generated (`218–220`)      |
 | Global Policy & Regional Soil Insights (Days 221–230)  | 10        | `part4.py`                        | Yes                      | 10 Generated (`221–230`)                            |
 | Farmer Practices & Regional Policy Wins (Days 231–240) | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`231–240`)                            |
 | Creative Formats & Farmer Case Studies (Days 241–250)  | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`241–250`)                            |
@@ -52,7 +52,7 @@ Update this file at the end of every work session so no context or progress is l
 | Global Practices & Anti-Slop Series (Days 271–280)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`271–280`)                           |
 | Global Practices & Anti-Slop Series (Days 281–290)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`281–290`)                               |
 | Global Practices & Anti-Slop Series (Days 291–302)     | 12        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 12 Generated (`291–302`)                                |
-| Global Practices & Anti-Slop Series (Days 303–312)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 3 Generated (`303–305`), 7 Ready (`306–312`)           |
+| Global Practices & Anti-Slop Series (Days 303–312)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 6 Generated (`303–308`), 4 Ready (`309–312`)           |
 | Bonus Production Reels (Viral 9:16 Packages)           | 0         | `part3.py` -> CSV                 | Yes                      | Promoted to `Days 301–302` (Season 4 Parts 2–3)     |
 
 ---
@@ -70,6 +70,13 @@ Update this file at the end of every work session so no context or progress is l
 
 ## 4. Session Log
 
+### 2026-12-29 (Session 58) — Day 217 Auto-Posted & Generated/Synced Days 306–308
+- **Summary:** Pulled **Day 217**'s automated 7:15 AM IST Instagram publish (`b05d8d3`). Generated **Days 306–308** (Raju Kaka Season 5 Parts 2–4) in separate fresh `New chat` sessions (`Portrait 9:16`, frozen `PROTAGONIST_DESCRIPTOR`, overlay-free default), deleted each temporary chat immediately, and synced `day_306.mp4`–`day_308.mp4` to `staged-reels`.
+- **Files Produced / Updated:**
+  - `result_videos/day_306.mp4`..`day_308.mp4` & `outputs/ready_to_post/day_306`..`day_308` — Verified `720x1280` H.264/AAC final reels (`10.0s` each, `0` duplicates).
+  - `Save_Soil_Reel_Content_Plan.csv`, `result_videos/video_fingerprints.json`, `PROGRESS.md` — Synced `307` entries (`212` `Posted`/`Posted (IG)`, `91` `Video Generated` `Days 218–308`, `4` `Script Ready` `Days 309–312`).
+- **Next Steps:** Generate **Days 309–311** after the ~6-hour quota reset window.
+
 ### 2026-12-28 (Session 57) — Generated & Synced Days 303–305 (Raju Kaka Seasons 4–5)
 - **Summary:** Generated **Days 303–305** (Raju Kaka Season 4 Parts 4–5 + Season 5 Opener) in separate fresh `New chat` sessions (`Portrait 9:16`, frozen `PROTAGONIST_DESCRIPTOR`, overlay-free default), deleted each temporary chat immediately, and synced `day_303.mp4`–`day_305.mp4` to `staged-reels`.
 - **Files Produced / Updated:**
@@ -78,10 +85,12 @@ Update this file at the end of every work session so no context or progress is l
 - **Next Steps:** Generate **Days 306–308** after the ~6-hour quota reset window.
 
 ### 2026-12-28 (Session 56) — Drafted & Linted Days 303–312 (Raju Kaka Seasons 4–6)
+
 - **Summary:** Drafted, linted (`Lint issues: []`), and appended **Days 303–312** (Raju Kaka Season 4 Parts 4–5, Season 5 Parts 1–5, Season 6 Parts 1–3 from `Practices.csv`) to `Save_Soil_Reel_Content_Plan.csv` (`307` total entries), and rebuilt `Save_Soil_Reel_Content_Plan.xlsx` & `.md`.
 - **Next Steps:** Once Chrome remote debugging is active (`chrome://inspect/#remote-debugging`), generate **Days 303–305** in fresh `New chat` sessions.
 
 ### 2026-12-28 (Session 55) — Day 216 Auto-Posted & Generated/Synced Days 300–302
+
 - **Summary:** Pulled **Day 216**'s automated 7:15 AM IST Instagram publish (`2a20a43`). Generated **Days 300–302** (Raju Kaka Season 4 Parts 1–3, including promoted Bonus 1–2) in separate fresh `New chat` sessions (`Portrait 9:16`, frozen `PROTAGONIST_DESCRIPTOR`, overlay-free default), deleted each temporary chat immediately, and synced `day_300.mp4`–`day_302.mp4` to `staged-reels`. All **297** planned entries are now `Posted` (`211`) or `Video Generated` (`86`).
 - **Files Produced / Updated:**
   - `result_videos/day_300.mp4`..`day_302.mp4` & `outputs/ready_to_post/day_300`..`day_302` — Verified `720x1280` H.264/AAC final reels (`10.0s` each, `0` duplicates).
@@ -89,6 +98,7 @@ Update this file at the end of every work session so no context or progress is l
 - **Next Steps:** Draft **Days 303–312** via `rag_content_planner.py` and generate **Days 303–305** after the ~6-hour quota reset window.
 
 ### 2026-12-27 (Session 54) — Generated/Synced Days 297–299, LinkedIn Kit & IG `--analytics`
+
 - **Summary:** Generated **Days 297–299** (Raju Kaka Season 3 Parts 3–5) in separate fresh `New chat` sessions (`Portrait 9:16`, frozen `PROTAGONIST_DESCRIPTOR`, overlay-free default) and synced `day_297.mp4`–`day_299.mp4` to `staged-reels`. Also added `--analytics` to `scripts/publish_instagram.py` (`Day 202`: `260` likes, `Day 207`: `106` likes), created `LINKEDIN_POST.md` (Option A + architecture diagrams + carousel blueprint), and generated `assets/ai_reels_stack_meme_infographic.jpg`.
 - **Files Produced / Updated:**
   - `result_videos/day_297.mp4`..`day_299.mp4` & `outputs/ready_to_post/day_297`..`day_299` — Verified `720x1280` H.264/AAC final reels (`10.0s` each, `0` duplicates).
@@ -96,9 +106,11 @@ Update this file at the end of every work session so no context or progress is l
 - **Next Steps:** Generate **Days 300–302** after the ~6-hour quota reset window (and draft **Days 303+**).
 
 ### 2026-12-27 (Session 53) — Promoted `Bonus 1` & `Bonus 2` into `Days 301–302`
-- **Summary:** `Bonus 1` (*Soil Is a Bank Account*) and `Bonus 2` (*The 1,000-Year Terra Preta & Biochar Secret*) were skipped by `generate_reels.py`, `sync_staged_release.py`, and `publish_instagram.py` because their `Day` values were non-integer strings and their status was `Not Started`. Converted both into numbered **Days 301–302** (Raju Kaka Season 4 Parts 2–3) with `Script Ready` status, 10s `[0-2s]/[2-6s]/[6-8s]` prompts, `Dialogue:`, `SFX:`, and `<=9`-word overlays, and rebuilt `Save_Soil_Reel_Content_Plan.xlsx` & `.md`.
+
+- **Summary:** `Bonus 1` (_Soil Is a Bank Account_) and `Bonus 2` (_The 1,000-Year Terra Preta & Biochar Secret_) were skipped by `generate_reels.py`, `sync_staged_release.py`, and `publish_instagram.py` because their `Day` values were non-integer strings and their status was `Not Started`. Converted both into numbered **Days 301–302** (Raju Kaka Season 4 Parts 2–3) with `Script Ready` status, 10s `[0-2s]/[2-6s]/[6-8s]` prompts, `Dialogue:`, `SFX:`, and `<=9`-word overlays, and rebuilt `Save_Soil_Reel_Content_Plan.xlsx` & `.md`.
 
 ### 2026-12-27 (Session 52) — Day 215 Auto-Posted & Generated/Synced Days 294–296
+
 - **Summary:** Pulled **Day 215**'s automated 7:15 AM IST Instagram publish (`74ffccc`). Generated **Days 294–296** (Raju Kaka Season 2 Finale + Season 3 Parts 1–2) in separate fresh `New chat` sessions (`Portrait 9:16`, frozen `PROTAGONIST_DESCRIPTOR`, overlay-free default), deleted each temporary chat immediately, and synced `day_294.mp4`–`day_296.mp4` to `staged-reels`.
 - **Files Produced / Updated:**
   - `result_videos/day_294.mp4`..`day_296.mp4` & `outputs/ready_to_post/day_294`..`day_296` — Verified `720x1280` H.264/AAC final reels (`10.0s` each, `0` duplicates).
@@ -106,6 +118,7 @@ Update this file at the end of every work session so no context or progress is l
 - **Next Steps:** Generate **Days 297–299** after the ~6-hour quota reset window.
 
 ### 2026-12-26 (Session 51) — Generated/Synced Days 291–293 & Added `--stitch` Mode
+
 - **Summary:** Added `--stitch` mode (`stitch_videos_with_ffmpeg()`) to `scripts/generate_reels.py` for 30s multi-clip reels (`3a0a3e2`). Generated **Days 291–293** (Raju Kaka Season 2 Parts 2–4) in separate fresh `New chat` sessions (`Portrait 9:16`, frozen `PROTAGONIST_DESCRIPTOR`, overlay-free default), deleted each temporary chat immediately, and synced `day_291.mp4`–`day_293.mp4` to `staged-reels`.
 - **Files Produced / Updated:**
   - `result_videos/day_291.mp4`..`day_293.mp4` & `outputs/ready_to_post/day_291`..`day_293` — Verified `720x1280` H.264/AAC final reels (`10.0s` each, `0` duplicates).
@@ -113,6 +126,7 @@ Update this file at the end of every work session so no context or progress is l
 - **Next Steps:** Generate **Days 294–296** after the ~6-hour quota reset window.
 
 ### 2026-12-26 (Session 50) — Drafted Days 291–300 & Generated/Synced Days 288–290
+
 - **Summary:** Pulled **Day 214**'s automated 7:15 AM IST Instagram publish (`ed32de1`), drafted & linted **Days 291–300** (`10/10` passed `check-unique` + `lint-batch`, including Season 2 Parts 2–5, Season 3 Visual Soil Atlas from `infographic_facts.json`, and Season 4 Part 1), generated **Days 288–290** in separate fresh `New chat` sessions (`Portrait 9:16`, frozen `PROTAGONIST_DESCRIPTOR`, overlay-free default), deleted each temporary chat immediately, and synced `day_288.mp4`–`day_290.mp4` to `staged-reels`.
 - **Files Produced / Updated:**
   - `result_videos/day_288.mp4`..`day_290.mp4` & `outputs/ready_to_post/day_288`..`day_290` — Verified `720x1280` H.264/AAC final reels (`10.0s` each, `0` duplicates).
@@ -120,6 +134,7 @@ Update this file at the end of every work session so no context or progress is l
 - **Next Steps:** Generate **Days 291–293** after the ~6-hour quota reset window.
 
 ### 2026-12-25 (Session 49) — Multimodal Infographic RAG & Generated Raju Kaka Season 1 Parts 1–3 (`Days 285–287`)
+
 - **Summary:** Extracted 13 unique visual infographic/map cards into `Source_documents/infographic_facts.json` and wired `source_type="infographic"` into `scripts/rag_content_planner.py` (`3,603` total chunks). Generated and verified **Days 285–287** (**Raju Kaka Season 1, Parts 1–3**) in separate fresh `New chat` sessions (`10.0s` each, frozen `PROTAGONIST_DESCRIPTOR`, native `Dialogue:`, default top-hook overlay), and uploaded `day_285.mp4`–`day_287.mp4` to `staged-reels`.
 - **Files Produced / Updated:**
   - `Source_documents/infographic_facts.json`, `scripts/rag_content_planner.py`, `AGENT.md`, `README.md`.
@@ -128,11 +143,13 @@ Update this file at the end of every work session so no context or progress is l
 - **Next Steps:** Draft **Days 291–300** (including `--source-type infographic` facts + **Raju Kaka Season 2**) and generate **Days 288–290** at the next quota reset (~**9:47 PM IST** today).
 
 ### 2026-12-25 (Session 48) — Serialized "Raju Kaka" Protagonist & Algorithm Upgrades (`Days 285–290`)
+
 - **Summary:** Audited `Days 201–290` + Instagram Reels algorithm + Veo 3 character-consistency workflow, cancelled `task-1673`, generated **Raju Kaka**'s Master Character Sheet (`assets/raju_kaka_character_sheet.jpg`), upgraded `scripts/rag_content_planner.py` for 5-episode serialized arcs (`PROTAGONIST_DESCRIPTOR`, `EPISODE_ARCS`, `Dialogue:`, `<=9`-word hook overlay, CTA lint), enabled `ffmpeg` top-hook overlay by default in `scripts/generate_reels.py`, and rewrote **Days 285–290** into **Season 1 ("Raju Kaka's 1-Acre Soil Revival", Parts 1–5)** + **Season 2 Part 1**.
 - **Verification:** `python scripts/rag_content_planner.py lint-batch` (`6/6` passed) and `python scripts/generate_reels.py --days 285 --dry-run` (`1080x1920`, top-hook overlay burned cleanly).
 - **Next Steps:** Generate **Days 285–287** (attaching `assets/raju_kaka_character_sheet.jpg` in each fresh `New chat`) whenever ready.
 
 ### 2026-12-25 (Session 47) — Day 213 Auto-Posted & Generated/Synced Days 282–284
+
 - **Summary:** Pulled **Day 213**'s Instagram publish (`2e63a4b`), generated and verified **Days 282–284** (`10.0s` each in separate fresh `New chat` sessions, `Create video` -> `Portrait 9:16`), deleted each temporary chat immediately, and uploaded `day_282.mp4`–`day_284.mp4` to `staged-reels`.
 - **Files Produced / Updated:**
   - `result_videos/day_282.mp4`..`day_284.mp4` & `outputs/ready_to_post/day_282`..`day_284` (with `preview.jpg`) — Verified `720x1280` H.264/AAC final reels (`10.0s` each, `0` duplicates).
@@ -140,6 +157,7 @@ Update this file at the end of every work session so no context or progress is l
 - **Next Steps:** Resume with **Days 285–287** at the next quota reset (~**3:38 PM IST** today).
 
 ### 2026-12-24 (Session 46) — Generated & Synced Days 279–281
+
 - **Summary:** Generated and verified **Days 279–281** (`10.0s` each in separate fresh `New chat` sessions, `Create video` -> `Portrait 9:16`), deleted each temporary chat immediately, and uploaded `day_279.mp4`–`day_281.mp4` to `staged-reels`.
 - **Files Produced / Updated:**
   - `result_videos/day_279.mp4`..`day_281.mp4` & `outputs/ready_to_post/day_279`..`day_281` (with `preview.jpg`) — Verified `720x1280` H.264/AAC final reels (`10.0s` each, `0` duplicates).
@@ -147,6 +165,7 @@ Update this file at the end of every work session so no context or progress is l
 - **Next Steps:** Resume with **Days 282–284** at the next quota reset.
 
 ### 2026-12-24 (Session 45) — Day 212 Auto-Posted (7:15 AM IST), Drafted Days 281–290 & Generated Days 277–278
+
 - **Summary:** Pulled **Day 212**'s `7:15 AM IST` `cron-job.org` Instagram publish (`b3f86af`), drafted **Days 281–290** via `rag_content_planner.py`, generated and verified **Days 277–278** (`10.0s` each in separate fresh `New chat` sessions), uploaded `day_277.mp4`–`day_278.mp4` to `staged-reels`, and armed a 2-hour retry timer after **Day 279** stalled >4 min.
 - **Files Produced / Updated:**
   - `result_videos/day_277.mp4`..`day_278.mp4` & `outputs/ready_to_post/day_277`..`day_278` (with `preview.jpg`) — Verified `720x1280` H.264/AAC final reels (`motion_mad`: `77.75`, `44.11`; `audio`: `-16.5dB`, `-36.6dB`; `0` duplicates).
@@ -154,6 +173,7 @@ Update this file at the end of every work session so no context or progress is l
 - **Next Steps:** Retry **Days 279–281** at the 2-hour timer (`task-1590`, ~**8:12 PM IST**).
 
 ### 2026-12-23 (Session 44) — Generated & Synced Days 274–276
+
 - **Summary:** Recovered **Day 274** and generated **Days 275–276** in separate fresh `New chat` sessions (`10.0s` each, `Create video` -> `Portrait 9:16`), deleted each temporary chat immediately, and uploaded `day_274.mp4`–`day_276.mp4` to `staged-reels`.
 - **Files Produced / Updated:**
   - `result_videos/day_274.mp4`..`day_276.mp4` & `outputs/ready_to_post/day_274`..`day_276` (with `preview.jpg`) — Verified `720x1280` H.264/AAC final reels (`10.0s` each, `0` duplicates).
