@@ -669,6 +669,8 @@ def main() -> None:
     parser.add_argument("--from-raw", help="Path to a raw .mp4 (or directory of day_<N>.mp4) downloaded from Gemini Chat.")
     parser.add_argument("--from-latest-download", action="store_true", help="Pick the single newest gemini_generated_video_*.mp4 from ~/Downloads (requires exactly 1 day in --days).")
     parser.add_argument("--stitch", help="Stitch 2+ existing day clips (e.g. '285,286,287' or '285-287') into 1 longer reel (requires exactly 1 target day in --days).")
+    parser.add_argument("--save-part", type=int, choices=[1, 2, 3], help="Save a 10s sub-scene clip as outputs/raw/day_<N>_p<part>.mp4 and run quality check without finalizing the day.")
+    parser.add_argument("--stitch-parts", action="store_true", help="Merge outputs/raw/day_<N>_p1..p3.mp4 into a single 30s reel for --days <N>.")
     parser.add_argument("--all-platforms", action="store_true", help="Also write caption_youtube_shorts.txt and caption_x.txt (off by default).")
     parser.add_argument("--list-models", action="store_true", help="List available Veo / video models for your GEMINI_API_KEY.")
     parser.add_argument("--limit", type=int, default=0, help="Max number of reels to process in this run.")
@@ -718,6 +720,8 @@ def main() -> None:
         parser.error("--from-latest-download requires exactly 1 day in --days to prevent timestamp mismatches.")
     if args.stitch and len(target_days) != 1:
         parser.error("--stitch requires exactly 1 target day in --days.")
+    if (args.save_part or args.stitch_parts) and len(target_days) != 1:
+        parser.error("--save-part and --stitch-parts require exactly 1 target day in --days.")
 
     items_by_day = {x["day"]: x for x in load_all_items() if isinstance(x["day"], int)}
     missing = [d for d in target_days if d not in items_by_day]
@@ -739,9 +743,33 @@ def main() -> None:
         print(f"  Overlay: {overlay}")
         print(f"  Sanitized Veo Prompt: {veo_prompt[:140]}...")
 
+        if args.save_part:
+            part_path = os.path.join(RAW_VIDEO_DIR, f"day_{day}_p{args.save_part}.mp4")
+            src_raw = _find_latest_gemini_download() if args.from_latest_download else args.from_raw
+            if not src_raw or not os.path.exists(src_raw):
+                raise FileNotFoundError(f"Provide --from-latest-download or valid --from-raw for --save-part {args.save_part}.")
+            os.makedirs(os.path.dirname(part_path), exist_ok=True)
+            shutil.copy2(src_raw, part_path)
+            print(f"  [Part {args.save_part}] Saved raw clip -> {part_path}")
+            if not args.skip_quality_check:
+                q = check_video_quality(part_path)
+                vol_str = f" | audio={q['mean_volume_db']}dB" if q.get("mean_volume_db") is not None else " | audio=none"
+                print(
+                    f"  [Part {args.save_part} Quality OK] {q['width']}x{q['height']} | {q['duration']}s | "
+                    f"luma={q['mean_luma']} | motion_mad={q['motion_mad']}{vol_str}"
+                )
+            return
+
         if args.dry_run:
             create_synthetic_test_clip(raw_path, duration=3)
             print(f"  [Dry-Run] Created synthetic 9:16 clip -> {raw_path}")
+        elif args.stitch_parts:
+            part_paths = [os.path.join(RAW_VIDEO_DIR, f"day_{day}_p{idx}.mp4") for idx in (1, 2, 3)]
+            missing_parts = [p for p in part_paths if not os.path.exists(p)]
+            if missing_parts:
+                raise FileNotFoundError(f"Missing sub-scene clip(s) for Day {day}: {missing_parts}")
+            stitch_videos_with_ffmpeg(part_paths, raw_path)
+            print(f"  [Stitch Parts] Merged 3 scenes -> {raw_path}")
         elif args.from_latest_download:
             src_raw = _find_latest_gemini_download()
             os.makedirs(os.path.dirname(raw_path), exist_ok=True)
@@ -778,7 +806,7 @@ def main() -> None:
         fp = None
         quality = None
         if not args.skip_quality_check:
-            max_dur = 90.0 if args.stitch else 12.5
+            max_dur = 90.0 if (args.stitch or args.stitch_parts) else 12.5
             quality = check_video_quality(raw_path, max_duration=max_dur)
             vol_str = f" | audio={quality['mean_volume_db']}dB" if quality.get("mean_volume_db") is not None else " | audio=none"
             print(
