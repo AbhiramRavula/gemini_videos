@@ -669,8 +669,8 @@ def main() -> None:
     parser.add_argument("--from-raw", help="Path to a raw .mp4 (or directory of day_<N>.mp4) downloaded from Gemini Chat.")
     parser.add_argument("--from-latest-download", action="store_true", help="Pick the single newest gemini_generated_video_*.mp4 from ~/Downloads (requires exactly 1 day in --days).")
     parser.add_argument("--stitch", help="Stitch 2+ existing day clips (e.g. '285,286,287' or '285-287') into 1 longer reel (requires exactly 1 target day in --days).")
-    parser.add_argument("--save-part", type=int, choices=[1, 2, 3], help="Save a 10s sub-scene clip as outputs/raw/day_<N>_p<part>.mp4 and run quality check without finalizing the day.")
-    parser.add_argument("--stitch-parts", action="store_true", help="Merge outputs/raw/day_<N>_p1..p3.mp4 into a single 30s reel for --days <N>.")
+    parser.add_argument("--save-part", type=int, help="Save a 10s sub-scene clip (1..18) as outputs/raw/day_<N>_p<part>.mp4 and run quality check without finalizing the day.")
+    parser.add_argument("--stitch-parts", action="store_true", help="Merge all outputs/raw/day_<N>_p1..pK.mp4 scenes into a single 30s-180s reel for --days <N>.")
     parser.add_argument("--all-platforms", action="store_true", help="Also write caption_youtube_shorts.txt and caption_x.txt (off by default).")
     parser.add_argument("--list-models", action="store_true", help="List available Veo / video models for your GEMINI_API_KEY.")
     parser.add_argument("--limit", type=int, default=0, help="Max number of reels to process in this run.")
@@ -722,6 +722,8 @@ def main() -> None:
         parser.error("--stitch requires exactly 1 target day in --days.")
     if (args.save_part or args.stitch_parts) and len(target_days) != 1:
         parser.error("--save-part and --stitch-parts require exactly 1 target day in --days.")
+    if args.save_part is not None and not (1 <= args.save_part <= 18):
+        parser.error("--save-part must be between 1 and 18 (up to 3 minutes).")
 
     items_by_day = {x["day"]: x for x in load_all_items() if isinstance(x["day"], int)}
     missing = [d for d in target_days if d not in items_by_day]
@@ -764,12 +766,17 @@ def main() -> None:
             create_synthetic_test_clip(raw_path, duration=3)
             print(f"  [Dry-Run] Created synthetic 9:16 clip -> {raw_path}")
         elif args.stitch_parts:
-            part_paths = [os.path.join(RAW_VIDEO_DIR, f"day_{day}_p{idx}.mp4") for idx in (1, 2, 3)]
-            missing_parts = [p for p in part_paths if not os.path.exists(p)]
-            if missing_parts:
-                raise FileNotFoundError(f"Missing sub-scene clip(s) for Day {day}: {missing_parts}")
+            part_paths = []
+            for idx in range(1, 19):
+                p_idx = os.path.join(RAW_VIDEO_DIR, f"day_{day}_p{idx}.mp4")
+                if os.path.exists(p_idx):
+                    part_paths.append(p_idx)
+                elif part_paths:
+                    break
+            if len(part_paths) < 2:
+                raise FileNotFoundError(f"Need at least 2 sequential sub-scene clips (day_{day}_p1.mp4, _p2.mp4...) to stitch.")
             stitch_videos_with_ffmpeg(part_paths, raw_path)
-            print(f"  [Stitch Parts] Merged 3 scenes -> {raw_path}")
+            print(f"  [Stitch Parts] Merged {len(part_paths)} scenes -> {raw_path}")
         elif args.from_latest_download:
             src_raw = _find_latest_gemini_download()
             os.makedirs(os.path.dirname(raw_path), exist_ok=True)
@@ -806,7 +813,7 @@ def main() -> None:
         fp = None
         quality = None
         if not args.skip_quality_check:
-            max_dur = 90.0 if (args.stitch or args.stitch_parts) else 12.5
+            max_dur = 185.0 if (args.stitch or args.stitch_parts) else 12.5
             quality = check_video_quality(raw_path, max_duration=max_dur)
             vol_str = f" | audio={quality['mean_volume_db']}dB" if quality.get("mean_volume_db") is not None else " | audio=none"
             print(
