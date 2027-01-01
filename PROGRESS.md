@@ -12,12 +12,12 @@ Update this file at the end of every work session so no context or progress is l
   - [`part1.py`](archive/part1.py): `60` entries (Days `1–60` — `Posted`)
   - [`part2.py`](archive/part2.py): `65` entries (Days `61–125` — `Posted`)
   - [`part3.py`](archive/part3.py): `70` entries (Days `126–155`, Days `161–200` — `Posted`)
-  - CSV Days `201–332`: `132` entries (Days `201–220` — `Posted (IG)`; Days `221–326` — `Video Generated` [Days 324–326 are 30s 3-scene stories]; Days `327–332` — `Script Ready` 9:16 animated editorial cartoons from `Source_documents/` & `infographic_facts.json`)
+  - CSV Days `201–332`: `132` entries (Days `201–220` — `Posted (IG)`; Days `221–327` — `Video Generated` [Days 324–327 are 30s 3-scene stories]; Days `328–332` — `Script Ready` 9:16 animated editorial cartoons from `Source_documents/` & `infographic_facts.json`)
 - **Compiled Outputs (Local via `build_excel.py`, `.gitignore`d):**
-  - `Save_Soil_Reel_Content_Plan.xlsx` (`170,265` bytes, 3 sheets)
-  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`440,173` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
-  - `Save_Soil_Reel_Content_Plan.md` (`978,202` bytes, Markdown mirror)
-- **Production Status (Reels Filmed/Generated/Posted):** `215 / 327` marked `Posted` / `Posted (IG)` (`Days 1–155`, `161–220`), `106 / 327` `Video Generated` (`Days 221–326` in `result_videos/`), `6 / 327` `Script Ready` (`Days 327–332`).
+  - `Save_Soil_Reel_Content_Plan.xlsx` (`170,589` bytes, 3 sheets)
+  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`441,738` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
+  - `Save_Soil_Reel_Content_Plan.md` (`981,352` bytes, Markdown mirror)
+- **Production Status (Reels Filmed/Generated/Posted):** `215 / 327` marked `Posted` / `Posted (IG)` (`Days 1–155`, `161–220`), `107 / 327` `Video Generated` (`Days 221–327` in `result_videos/`), `5 / 327` `Script Ready` (`Days 328–332`).
 
 ---
 
@@ -54,7 +54,7 @@ Update this file at the end of every work session so no context or progress is l
 | Global Practices & Anti-Slop Series (Days 291–302)     | 12        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 12 Generated (`291–302`)                                |
 | Global Practices & Anti-Slop Series (Days 303–312)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`303–312`)                               |
 | Global Practices & Anti-Slop Series (Days 313–322)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`313–322`)                               |
-| Global Practices & Anti-Slop Series (Days 323–332)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 4 Generated (`323`, `324–326` [30s]), 6 Ready (`327–332`) |
+| Global Practices & Anti-Slop Series (Days 323–332)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 5 Generated (`323`, `324–327` [30s]), 5 Ready (`328–332`) |
 | Bonus Production Reels (Viral 9:16 Packages)           | 0         | `part3.py` -> CSV                 | Yes                      | Promoted to `Days 301–302` (Season 4 Parts 2–3)     |
 
 ---
@@ -71,6 +71,10 @@ Update this file at the end of every work session so no context or progress is l
 ---
 
 ## 4. Session Log
+
+### 2027-01-01 (Session 67) — Generated & Stitched 30s Day 327 Story Reel
+- **Summary:** Generated all 3 scenes of **Day 327** (*30s Special (S9 Part 3/5): Raju Kaka's 34-Soil Puzzle*) in separate fresh `New chat` sessions, stitched them into `result_videos/day_327.mp4` (`1080x1920 | 30.07s | luma=151.6 | motion_mad=53.43 | audio=-20.5dB`, `0` duplicates), and uploaded to `staged-reels`.
+- **Next Steps:** Rewrite **Day 328** (*Raju Kaka's Domino Chain Warning*) as a 3-scene **30s** story, generate all 3 scenes after the ~6-hour quota reset window, and stitch via `--stitch-parts`.
 
 ### 2027-01-01 (Session 66) — Generated & Stitched 30s Day 326 Story Reel
 - **Summary:** Rewrote **Day 326** (*30s Special (S9 Part 2/5): Raju Kaka's Desert Tomato Trick*) into a continuous 3-scene screenplay, generated all 3 scenes in separate fresh `New chat` sessions, stitched them into `result_videos/day_326.mp4` (`1080x1920 | 30.07s | luma=151.8 | motion_mad=92.38 | audio=-21.5dB`, `0` duplicates), and uploaded to `staged-reels`.
