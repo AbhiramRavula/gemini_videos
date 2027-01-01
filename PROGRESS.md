@@ -7,17 +7,17 @@ Update this file at the end of every work session so no context or progress is l
 
 ## 1. Current Baseline & Inventory
 
-- **Last Updated:** 2026-12-31
+- **Last Updated:** 2027-01-01
 - **Total Structured Entries:** **327** (`327` numbered days; `Save_Soil_Reel_Content_Plan.csv` is single source of truth; former `Bonus 1–2` promoted to `Days 301–302`)
   - [`part1.py`](archive/part1.py): `60` entries (Days `1–60` — `Posted`)
   - [`part2.py`](archive/part2.py): `65` entries (Days `61–125` — `Posted`)
   - [`part3.py`](archive/part3.py): `70` entries (Days `126–155`, Days `161–200` — `Posted`)
-  - CSV Days `201–332`: `132` entries (Days `201–219` — `Posted (IG)`; Days `220–324` — `Video Generated` [Day 324 is 30s 3-scene story]; Days `325–332` — `Script Ready` 9:16 animated editorial cartoons from `Source_documents/` & `infographic_facts.json`)
+  - CSV Days `201–332`: `132` entries (Days `201–220` — `Posted (IG)`; Days `221–325` — `Video Generated` [Days 324–325 are 30s 3-scene stories]; Days `326–332` — `Script Ready` 9:16 animated editorial cartoons from `Source_documents/` & `infographic_facts.json`)
 - **Compiled Outputs (Local via `build_excel.py`, `.gitignore`d):**
-  - `Save_Soil_Reel_Content_Plan.xlsx` (`169,598` bytes, 3 sheets)
-  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`437,248` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
-  - `Save_Soil_Reel_Content_Plan.md` (`972,320` bytes, Markdown mirror)
-- **Production Status (Reels Filmed/Generated/Posted):** `214 / 327` marked `Posted` / `Posted (IG)` (`Days 1–155`, `161–219`), `105 / 327` `Video Generated` (`Days 220–324` in `result_videos/`), `8 / 327` `Script Ready` (`Days 325–332`).
+  - `Save_Soil_Reel_Content_Plan.xlsx` (`169,940` bytes, 3 sheets)
+  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`438,693` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
+  - `Save_Soil_Reel_Content_Plan.md` (`975,222` bytes, Markdown mirror)
+- **Production Status (Reels Filmed/Generated/Posted):** `215 / 327` marked `Posted` / `Posted (IG)` (`Days 1–155`, `161–220`), `105 / 327` `Video Generated` (`Days 221–325` in `result_videos/`), `7 / 327` `Script Ready` (`Days 326–332`).
 
 ---
 
@@ -43,7 +43,7 @@ Update this file at the end of every work session so no context or progress is l
 | Global Policy, Carbon & Micro-Heroes (Days 161–180)    | 20        | `part3.py`                        | Yes                      | Posted                                              |
 | Untapped Science & Policy Narratives (Days 181–190)    | 10        | `part3.py`                        | Yes                      | Posted                                              |
 | Untapped Soil, Food & Policy Angles (Days 191–200)     | 10        | `part3.py`                        | Yes                      | Posted                                              |
-| Global & Asia Policy Cartoon Reels (Days 201–220)      | 20        | `part4.py`                        | Yes                      | 19 Posted (`201–219`), 1 Generated (`220`)          |
+| Global & Asia Policy Cartoon Reels (Days 201–220)      | 20        | `part4.py`                        | Yes                      | 20 Posted (`201–220`)                               |
 | Global Policy & Regional Soil Insights (Days 221–230)  | 10        | `part4.py`                        | Yes                      | 10 Generated (`221–230`)                            |
 | Farmer Practices & Regional Policy Wins (Days 231–240) | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`231–240`)                            |
 | Creative Formats & Farmer Case Studies (Days 241–250)  | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`241–250`)                            |
@@ -54,7 +54,7 @@ Update this file at the end of every work session so no context or progress is l
 | Global Practices & Anti-Slop Series (Days 291–302)     | 12        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 12 Generated (`291–302`)                                |
 | Global Practices & Anti-Slop Series (Days 303–312)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`303–312`)                               |
 | Global Practices & Anti-Slop Series (Days 313–322)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`313–322`)                               |
-| Global Practices & Anti-Slop Series (Days 323–332)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 2 Generated (`323`, `324` [30s]), 8 Ready (`325–332`)   |
+| Global Practices & Anti-Slop Series (Days 323–332)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 3 Generated (`323`, `324–325` [30s]), 7 Ready (`326–332`) |
 | Bonus Production Reels (Viral 9:16 Packages)           | 0         | `part3.py` -> CSV                 | Yes                      | Promoted to `Days 301–302` (Season 4 Parts 2–3)     |
 
 ---
@@ -71,6 +71,10 @@ Update this file at the end of every work session so no context or progress is l
 ---
 
 ## 4. Session Log
+
+### 2027-01-01 (Session 65) — Day 220 Auto-Posted & Generated/Stitched 30s Day 325 Story Reel
+- **Summary:** Pulled **Day 220**'s automated 7:15 AM IST Instagram publish (`939a188`), rewrote **Day 325** (*30s Special (S9 Part 1/5): Raju Kaka's Climate-Fund Key*) into a continuous 3-scene screenplay, generated all 3 scenes in separate fresh `New chat` sessions, stitched them into `result_videos/day_325.mp4` (`1080x1920 | 30.07s | luma=140.8 | motion_mad=51.74 | audio=-20.2dB`, `0` duplicates), and uploaded to `staged-reels`.
+- **Next Steps:** Rewrite **Day 326** as a 3-scene **30s** story, generate all 3 scenes after the ~6-hour quota reset window, and stitch via `--stitch-parts`.
 
 ### 2026-12-31 (Session 64) — First 3-Scene 30s Story Reel (`Day 324`)
 - **Summary:** Added `--save-part <1|2|3>` and `--stitch-parts` to `scripts/generate_reels.py` (`ad910b8`), rewrote **Day 324** (*30s Special (S8 Finale): Raju Kaka's 27-Nation Red-Alert Map*) into a continuous 3-scene screenplay (`[Scene 1]` Hook → `[Scene 2]` Plow & Spray Cause → `[Scene 3]` Green Worm Recovery), generated all 3 scenes in separate fresh `New chat` sessions, stitched them into `result_videos/day_324.mp4` (`1080x1920 | 30.07s | luma=115.7 | motion_mad=88.75 | audio=-21.6dB`, `0` duplicates), and uploaded to `staged-reels`.

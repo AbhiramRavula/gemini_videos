@@ -1610,5 +1610,18 @@
     "resolution": "1080x1920",
     "motion_mad": 88.75,
     "file": "day_324.mp4"
+  },
+  "325": {
+    "sha256": "41b817c5d1f19e16c26f1148ce3ab8f355532e675e3ac4f8367075f8a2e63cf1",
+    "dhashes": [
+      "cc884b4f16d88ccc",
+      "bc333138b1b1b3f2",
+      "f0e4c16161f0f0e0",
+      "4581981947a6c7e3"
+    ],
+    "duration": 30.07,
+    "resolution": "1080x1920",
+    "motion_mad": 51.74,
+    "file": "day_325.mp4"
   }
 }
