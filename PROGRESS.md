@@ -12,12 +12,12 @@ Update this file at the end of every work session so no context or progress is l
   - [`part1.py`](archive/part1.py): `60` entries (Days `1–60` — `Posted`)
   - [`part2.py`](archive/part2.py): `65` entries (Days `61–125` — `Posted`)
   - [`part3.py`](archive/part3.py): `70` entries (Days `126–155`, Days `161–200` — `Posted`)
-  - CSV Days `201–332`: `132` entries (Days `201–221` — `Posted (IG)`; Days `222–328` — `Video Generated` [Days 324–328 are 30s 3-scene stories]; Days `329–332` — `Script Ready` 9:16 animated editorial cartoons from `Source_documents/` & `infographic_facts.json`)
+  - CSV Days `201–332`: `132` entries (Days `201–221` — `Posted (IG)`; Days `222–329` — `Video Generated` [Days 324–329 are 30s 3-scene stories]; Days `330–332` — `Script Ready` 9:16 animated editorial cartoons from `Source_documents/` & `infographic_facts.json`)
 - **Compiled Outputs (Local via `build_excel.py`, `.gitignore`d):**
-  - `Save_Soil_Reel_Content_Plan.xlsx` (`170,888` bytes, 3 sheets)
-  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`442,959` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
-  - `Save_Soil_Reel_Content_Plan.md` (`983,810` bytes, Markdown mirror)
-- **Production Status (Reels Filmed/Generated/Posted):** `216 / 327` marked `Posted` / `Posted (IG)` (`Days 1–155`, `161–221`), `107 / 327` `Video Generated` (`Days 222–328` in `result_videos/`), `4 / 327` `Script Ready` (`Days 329–332`).
+  - `Save_Soil_Reel_Content_Plan.xlsx` (`171,111` bytes, 3 sheets)
+  - [`Save_Soil_Reel_Content_Plan.csv`](Save_Soil_Reel_Content_Plan.csv) (`444,339` bytes, 15-column `Content Calendar` CSV mirror, UTF-8-SIG; `Day`, `Prompt`, `Caption` first)
+  - `Save_Soil_Reel_Content_Plan.md` (`986,590` bytes, Markdown mirror)
+- **Production Status (Reels Filmed/Generated/Posted):** `216 / 327` marked `Posted` / `Posted (IG)` (`Days 1–155`, `161–221`), `108 / 327` `Video Generated` (`Days 222–329` in `result_videos/`), `3 / 327` `Script Ready` (`Days 330–332`).
 
 ---
 
@@ -54,7 +54,7 @@ Update this file at the end of every work session so no context or progress is l
 | Global Practices & Anti-Slop Series (Days 291–302)     | 12        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 12 Generated (`291–302`)                                |
 | Global Practices & Anti-Slop Series (Days 303–312)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`303–312`)                               |
 | Global Practices & Anti-Slop Series (Days 313–322)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 10 Generated (`313–322`)                               |
-| Global Practices & Anti-Slop Series (Days 323–332)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 6 Generated (`323`, `324–328` [30s]), 4 Ready (`329–332`) |
+| Global Practices & Anti-Slop Series (Days 323–332)     | 10        | `Save_Soil_Reel_Content_Plan.csv` | Yes                      | 7 Generated (`323`, `324–329` [30s]), 3 Ready (`330–332`) |
 | Bonus Production Reels (Viral 9:16 Packages)           | 0         | `part3.py` -> CSV                 | Yes                      | Promoted to `Days 301–302` (Season 4 Parts 2–3)     |
 
 ---
@@ -71,6 +71,10 @@ Update this file at the end of every work session so no context or progress is l
 ---
 
 ## 4. Session Log
+
+### 2027-01-02 (Session 69) — Single-Chat 30s Day 329 Story Reel
+- **Summary:** Rewrote **Day 329** (*30s Special (S9 Part 5/5): Raju Kaka's 1.7x Carbon Formula*) into a continuous 3-scene screenplay, generated all 3 scenes inside ONE `New chat` (`10.03s -> 20.03s -> 30.04s` native extension), verified `result_videos/day_329.mp4` (`720x1280 | 30.0s | luma=152.5 | motion_mad=53.06 | audio=-21.2dB`, `0` duplicates), and uploaded to `staged-reels`.
+- **Next Steps:** Rewrite **Day 330** (*Raju Kaka's 18°C Tropical Rule*) as a 3-scene **30s** story, generate all 3 scenes in one single chat after the ~6-hour quota reset window, and sync to `staged-reels`.
 
 ### 2027-01-02 (Session 68) — Day 221 Auto-Posted & Single-Chat 30s Day 328 Story Reel
 - **Summary:** Pulled **Day 221**'s automated 7:15 AM IST Instagram publish (`5d3c14f`). Tested **single-chat 3-scene generation** for **Day 328** (*30s Special (S9 Part 4/5): Raju Kaka's Domino Chain Warning*) in ONE `New chat`: Gemini natively extended `10.03s -> 20.03s -> 30.04s` with continuous character & scene state. Verified `result_videos/day_328.mp4` (`720x1280 | 30.0s | luma=142.4 | motion_mad=29.11 | audio=-18.3dB`, `0` duplicates) and uploaded to `staged-reels`.
